@@ -234,7 +234,9 @@ class Site:
 <link rel="preload" href="{self.yol("site/font/inter-SemiBold.woff2")}" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="{e(ay["veri_url"].split("/", 3)[0] + "//" + urlparse(ay["veri_url"]).netloc)}">
 <link rel="stylesheet" href="{self.yol("site/stil.css")}?v={self.surum}">
-<link rel="icon" href="{self.yol("site/img/ikon.png")}">
+<link rel="icon" href="{self.yol("site/img/favicon.svg")}" type="image/svg+xml">
+<link rel="icon" href="{self.yol("site/img/favicon-32.png")}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{self.yol("site/img/apple-touch-icon.png")}">
 {ek_bas}{"".join(jsonld(s) for s in sema)}
 </head>
 <body>
@@ -558,6 +560,7 @@ def main():
         shutil.rmtree(cikti)
     shutil.copytree(KOK / "site", cikti / "site")
     (cikti / ".nojekyll").touch()
+    shutil.copy(KOK / "site/favicon.ico", cikti / "favicon.ico")
     if (KOK / "yazilar/gorseller").exists():
         shutil.copytree(KOK / "yazilar/gorseller", cikti / "gorseller", ignore=shutil.ignore_patterns(".gitkeep"))
     shutil.copytree(KOK / "admin", cikti / "admin")
