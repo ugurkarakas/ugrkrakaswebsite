@@ -24,7 +24,8 @@
           for (var j = 0; j <= 40; j++) { var t = j / 40, m = 1 - t; n.push([m * m * a[0] + 2 * m * t * cx + t * t * b[0], m * m * a[1] + 2 * m * t * cy + t * t * b[1]]); }
           return n;
         });
-      } else cizgiler = [D.map(function (s) { return s.konum; })];
+      } else if (H.cizgiler) cizgiler = H.cizgiler; // günlere göre ayrı rotalar
+      else cizgiler = [D.map(function (s) { return s.konum; })];
       map.addSource('rota', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'MultiLineString', coordinates: cizgiler } } });
       map.addLayer({ id: 'rota', type: 'line', source: 'rota', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#1D1D1F', 'line-width': 2.5, 'line-dasharray': [2, 2], 'line-opacity': .7 } });
     });

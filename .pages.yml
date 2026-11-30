@@ -80,6 +80,34 @@ content:
           time: true
           format: "yyyy-MM-dd'T'HH:mm"
         description: Yazıyı sonradan önemli ölçüde güncellediysen doldur (Google'a taze içerik sinyali).
+      - name: duraklar
+        label: Haritadaki duraklar (isteğe bağlı)
+        type: object
+        list: true
+        description: "Eklersen yazıda harita ve durak listesi çıkar. Koordinat için Google Haritalar'da yere sağ tıkla, ilk sayı enlem, ikincisi boylam. Yazının içinde [harita] yazdığın yere yerleşir; yazmazsan yazının başına."
+        fields:
+          - name: ad
+            label: Yer adı
+            type: string
+            required: true
+          - name: gun
+            label: Gün (çok günlü rotada)
+            type: number
+          - name: etiket
+            label: Kısa etiket
+            type: string
+            description: "Örn. Gün batımı, Ücretsiz, Pazartesi kapalı"
+          - name: metin
+            label: Kısa açıklama
+            type: text
+          - name: enlem
+            label: Enlem
+            type: number
+            required: true
+          - name: boylam
+            label: Boylam
+            type: number
+            required: true
       - name: seo_baslik
         label: Google başlığı (isteğe bağlı)
         type: string

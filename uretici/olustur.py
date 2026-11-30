@@ -28,6 +28,7 @@ KUCUK = (540, 675)
 GORSEL_MAKS, KUCUK_MAKS = 1600, 600
 ANASAYFA_ADET = 24
 ESKI = datetime(2000, 1, 1, tzinfo=TR)
+GUN_RENK = ["#0A84FF", "#FF9F0A", "#FF375F", "#30B158", "#AF52DE", "#5E5CE6", "#FF453A"]
 
 e = lambda s: html.escape(str(s or ""), quote=True)
 tek = lambda s: re.sub(r"\s*\n\s*", " ", str(s or "")).strip()
@@ -149,6 +150,10 @@ def sosyal_yazilar(veri, ay, simdi):
             "video": V + f"reels/{slug}.mp4" if v.get("tur") == "reels" and f"reels/{slug}.mp4" in dosyalar else None,
             "slaytlar": [V + f for f in sorted(x for x in dosyalar if re.fullmatch(rf"carousel/{re.escape(slug)}/\d+\.jpg", x))] if v.get("tur") == "carousel" else [],
             "etiketler": re.findall(r"#(\w+)", v.get("ilk_yorum") or ""), "kendi": None,
+            "duraklar": [{"ad": s["ad"], "gun": None, "etiket": s.get("etiket", ""), "metin": s.get("metin", ""), "konum": s["konum"],
+                          "renk": ((v["harita"].get("kategoriler") or {}).get(s.get("kat"), {}) or {}).get("renk", "#FF453A")}
+                         for s in v["harita"]["duraklar"]] if v.get("harita") and v["harita"].get("duraklar") and not v["harita"].get("cikis") else [],
+            "sehir": (v.get("harita") or {}).get("sehir") or (v.get("konum") or "").split(",")[0],
         })
     return liste
 
@@ -221,6 +226,14 @@ def kendi_yazilar(ay, simdi, gor):
         if t > simdi:
             continue  # ileri tarihli: zamanı gelince yayınlanır
         seri = v.get("tur") or "Seyahat notu"
+        duraklar = []
+        for d in v.get("duraklar") or []:
+            try:
+                gun = int(d.get("gun") or 0) or None
+                duraklar.append({"ad": tek(d["ad"]), "gun": gun, "etiket": tek(d.get("etiket")) or (f"{gun}. gün" if gun else ""), "metin": tek(d.get("metin")),
+                                 "konum": [float(d["boylam"]), float(d["enlem"])], "renk": GUN_RENK[(gun - 1) % len(GUN_RENK)] if gun else "#FF453A"})
+            except (KeyError, TypeError, ValueError):
+                print(f"uyarı: {p.name} durak okunamadı: {d}", file=sys.stderr)
         a = gor.ad(v.get("kapak"))
         bt = gor.boyut.get(a)
         liste.append({
@@ -231,6 +244,7 @@ def kendi_yazilar(ay, simdi, gor):
             "kapak": gor.url(v.get("kapak")), "kapak_wh": bt[0] if bt else None,
             "kucuk": gor.url(v.get("kapak"), kucuk=True), "kucuk_wh": bt[1] if bt else None, "kapak_alt": tek(v.get("kapak_alt")) or tek(v["baslik"]),
             "video": None, "slaytlar": [], "etiketler": [str(x) for x in (v.get("etiketler") or []) if x], "kendi": v,
+            "duraklar": duraklar, "sehir": tek(v.get("konum")).split(",")[0],
         })
     return liste
 
@@ -493,10 +507,8 @@ class Site:
                 ulkeler.setdefault(slugla(y["dest"]), [y["dest"], 0])[1] += 1
         duraklar = []
         for y in liste:
-            H = y["v"].get("harita") if not y["kendi"] else None
-            if H and H.get("duraklar") and not H.get("cikis"):
-                for s in H["duraklar"]:
-                    duraklar.append((s, y, H.get("sehir") or (y["konum"] or "").split(",")[0]))
+            for s in y["duraklar"]:
+                duraklar.append((s, y, y["sehir"]))
         mozaik = "".join(f'<a href="{self.yol("blog/" + y["slug"] + "/")}" tabindex="-1" aria-hidden="true">{self.resim(y)}</a>' for y in [x for x in liste if x["kucuk"] or x["kapak"]][:3])
         sayilar = f'<li><b>{len(liste)}</b> yazı</li>' + (f'<li><b>{len(ulkeler)}</b> ülke</li>' if ulkeler else "") + (f'<li><b>{len(duraklar)}</b> durak</li>' if duraklar else "")
         filtre = ""
@@ -651,6 +663,9 @@ class Site:
                 bilgi.append(f"Güncelleme: {y['guncel'].date().isoformat()}")
         bilgi += [f"Kategori: {y['seri']}"] + ([f"Konum: {y['konum']}"] if y["konum"] else []) + [f"Adres: {self.tam('blog/' + y['slug'] + '/')}"]
         sat += ["- " + b for b in bilgi] + [""]
+        if y["kendi"] and y["duraklar"]:
+            sat += ["## Haritadaki duraklar", ""] + [f"{i + 1}. **{s['ad']}**" + (f" ({s['etiket']})" if s["etiket"] else "") + f": {s['metin']} [{s['konum'][1]}, {s['konum'][0]}]"
+                                                   for i, s in enumerate(y["duraklar"])] + [""]
         if y["kendi"]:
             govde = re.sub(r"\]\(<?(/gorseller/[^)>\s]+)>?", lambda m: "](" + self.gor.url(m.group(1)) + "", str(y["kendi"].get("body") or "")).strip()
             sat += [govde, ""]
@@ -719,9 +734,8 @@ class Site:
                  "yayin": y["tarih"].isoformat() if y["tarih"] else None, "guncelleme": y["guncel"].isoformat() if y["guncel"] else None,
                  "kapak": y["kapak"], "video": y["video"], "gorseller": y["slaytlar"] or None, "etiketler": y["etiketler"] or None,
                  "kaynak": "blog" if y["kendi"] else "instagram"}
-            H = y["v"].get("harita") if not y["kendi"] else None
-            if H and H.get("duraklar"):
-                k["duraklar"] = [{"ad": s["ad"], "aciklama": s.get("metin"), "etiket": s.get("etiket"), "enlem": s["konum"][1], "boylam": s["konum"][0]} for s in H["duraklar"]]
+            if y["duraklar"]:
+                k["duraklar"] = [{"ad": s["ad"], "aciklama": s["metin"] or None, "etiket": s["etiket"] or None, "gun": s["gun"], "enlem": s["konum"][1], "boylam": s["konum"][0]} for s in y["duraklar"]]
             return {a: b for a, b in k.items() if b is not None}
         self.yaz("api/yazilar.json", json.dumps({"site": ay["site_adi"], "url": self.url, "dil": "tr", "yazar": ay["yazar"]["ad"],
                                                  "guncelleme": max((y["guncel"] for y in Y if y["guncel"]), default=None).isoformat() if Y else None,
@@ -815,8 +829,8 @@ class Site:
         baslik = f'{y["baslik"]} · {y["konum"]}' if y["konum"] and y["konum"].split(",")[0].lower() not in y["baslik"].lower() else y["baslik"]
         if len(baslik) > 58:
             baslik = y["baslik"]
-        baslik = y["seo_baslik"] or baslik
-        self.yaz(yol + "index.html", self.sayfa(yol=yol, baslik=f"{baslik} | {ay['kisa_ad']}", aciklama=acik, govde=govde, gorsel=y["kapak"], gorsel_wh=y["kapak_wh"],
+
+        self.yaz(yol + "index.html", self.sayfa(yol=yol, baslik=y["seo_baslik"] or f"{baslik} | {ay['kisa_ad']}", aciklama=acik, govde=govde, gorsel=y["kapak"], gorsel_wh=y["kapak_wh"],
                                                gorsel_alt=y["kapak_alt"], tur="article", ek_bas=self.ek_meta(y) + ek_bas, sema=[ks, m], aktif=y["kat"], lcp=lcp, tema=self.renk(y["kat"]),
                                                sitemap=(y["guncel"], y["kapak"], vid)))
 
@@ -843,19 +857,43 @@ class Site:
         h = re.sub(r'<a href="(https?://(?!' + re.escape(urlparse(self.url).netloc) + r')[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', h)
         return h, md.toc_tokens
 
+    def harita_bolumu(self, y, baslik="Haritadaki duraklar"):
+        """Kendi yazıları için harita + durak listesi (günlere göre renkli)."""
+        D = y["duraklar"]
+        gm = lambda q: "https://www.google.com/maps/search/?api=1&query=" + quote(q)
+        gunler = sorted({s["gun"] for s in D if s["gun"]})
+        cizgiler = [[s["konum"] for s in D if s["gun"] == g] for g in gunler] if gunler else [[s["konum"] for s in D]]
+        veri = {"duraklar": [{"ad": s["ad"], "konum": s["konum"], "renk": s["renk"]} for s in D], "cizgiler": [c for c in cizgiler if len(c) > 1]}
+        lejant = "".join(f'<span><i style="background:{GUN_RENK[(g - 1) % len(GUN_RENK)]}"></i>{g}. gün</span>' for g in gunler) if len(gunler) > 1 else ""
+        return f"""<section aria-labelledby="duraklar-b" class="harita-bolum">
+<h2 id="duraklar-b">{e(baslik)}</h2>
+<div id="harita" role="img" aria-label="{e(y["baslik"])} haritası"></div>
+<script type="application/json" id="harita-veri">{json.dumps(veri, ensure_ascii=False).replace("</", "<\\/")}</script>
+{f'<p class="lejant">{lejant}</p>' if lejant else ""}
+<ol class="duraklar">{"".join(f'''<li><span class="no" style="background:{e(s["renk"])}">{i + 1}</span>
+<div><h3 class="dad">{e(s["ad"])}</h3>{f'<span class="det">{e(s["etiket"])}</span>' if s["etiket"] else ""}<p class="dmet">{e(s["metin"])}</p></div>
+<a class="git" target="_blank" rel="noopener" href="{e(gm(s["ad"] + ", " + y["sehir"]))}">Haritada aç ↗</a></li>''' for i, s in enumerate(D))}</ol>
+</section>"""
+
     def kendi_yazi(self, y, yol, acik):
         ay, k = self.ay, y["kendi"]
         govde_html, toc = self.markdown_html(k.get("body"))
         kelime = len(re.sub(r"<[^>]+>", " ", govde_html).split())
         icindekiler = ""
         if len(toc) >= 3:
-            icindekiler = '<nav class="icindekiler" aria-label="İçindekiler"><p class="k">İçindekiler</p><ol>' + "".join(
-                f'<li><a href="#{t["id"]}">{e(html.unescape(t["name"]))}</a></li>' for t in toc) + "</ol></nav>"
+            icindekiler = '<nav class="icindekiler" aria-label="İçindekiler"><p class="k">İçindekiler</p><ul>' + "".join(
+                f'<li><a href="#{t["id"]}">{e(html.unescape(t["name"]))}</a></li>' for t in toc) + "</ul></nav>"
         krt, ks = self.kirinti([("Ana sayfa", ""), (y["konu"], f'kategori/{y["kat"]}/'), (y["baslik"], yol)])
         kapak = ""
         if y["kapak"]:
             boy = f' width="{y["kapak_wh"][0]}" height="{y["kapak_wh"][1]}"' if y["kapak_wh"] else ""
             kapak = f'<figure class="kapak"><img src="{e(y["kapak"])}"{boy} alt="{e(y["kapak_alt"])}" fetchpriority="high"></figure>'
+        if y["duraklar"]:
+            hb = self.harita_bolumu(y)
+            if "<p>[harita]</p>" in govde_html:
+                govde_html = govde_html.replace("<p>[harita]</p>", '</div>' + hb + '<div class="yazi">', 1)
+            else:
+                govde_html = '</div>' + hb + '<div class="yazi">' + govde_html
         govde = f"""{krt}
 <article class="makale">
 {self.yazi_basligi(y, kelime)}
@@ -865,9 +903,13 @@ class Site:
 {f'<p class="etiketler">' + "".join(f"<span>#{e(x)}</span>" for x in y["etiketler"]) + "</p>" if y["etiketler"] else ""}
 {self.cta()}
 </article>
-{self.yazi_sonu(y)}"""
+{self.yazi_sonu(y)}
+{f'<script src="{self.yol("site/harita.js")}?v={self.surum}" defer></script>' if y["duraklar"] else ""}"""
         m = self.makale_sema(y, yol, acik, kelime)
-        self.yaz(yol + "index.html", self.sayfa(yol=yol, baslik=f"{y['seo_baslik'] or y['baslik']} | {ay['kisa_ad']}", aciklama=acik, govde=govde, gorsel=y["kapak"], gorsel_wh=y["kapak_wh"],
+        if y["duraklar"]:
+            m["mentions"] = [{"@type": "Place", "name": s["ad"], "geo": {"@type": "GeoCoordinates", "latitude": s["konum"][1], "longitude": s["konum"][0]},
+                              "address": {"@type": "PostalAddress", "addressLocality": y["sehir"], **({"addressCountry": y["dest"]} if y["dest"] else {})}} for s in y["duraklar"]]
+        self.yaz(yol + "index.html", self.sayfa(yol=yol, baslik=y["seo_baslik"] or f"{y['baslik']} | {ay['kisa_ad']}", aciklama=acik, govde=govde, gorsel=y["kapak"], gorsel_wh=y["kapak_wh"],
                                                gorsel_alt=y["kapak_alt"], tur="article", ek_bas=self.ek_meta(y), sema=[ks, m], aktif=y["kat"], lcp=y["kapak"], tema=self.renk(y["kat"]),
                                                sitemap=(y["guncel"], y["kapak"], None)))
 
