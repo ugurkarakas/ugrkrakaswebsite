@@ -1,8 +1,8 @@
 ---
 baslik: "Belgrad'da 3 gün: adım adım gezi rotası"
 ozet: "Eski şehir ve kale, Vračar'ın tapınağı ve müzeleri, Zemun'un Tuna kıyısı: Belgrad'ı üç günde haritalı rotayla gez."
-kapak: /gorseller/belgrad-3-gun-rota-haritasi.jpg
-kapak_alt: "Belgrad'da 3 günlük gezi rotası haritası: Kalemegdan, Vračar, Dedinje, Zemun ve Ada Ciganlija"
+kapak: /gorseller/belgrad-kalesi-tarihi-bina.jpg
+kapak_alt: "Belgrad Kalesi'nin içinde, Kalemegdan Parkı'ndaki beyaz tarihi bina"
 kategori: Gezi & Rota
 ek_kategoriler:
   - Kültür & Tarih
@@ -60,11 +60,9 @@ Buradan şehrin ana yaya caddesi **Knez Mihailova**'ya gir; 19. yüzyıldan kalm
 
 ### Öğleden sonra: Belgrad Kalesi ve Kalemegdan Parkı
 
-**Belgrad Kalesi** şehrin hem en eski hem en sevilen yeri. Surlar, kapılar ve parkın içindeki küçük **Ružica Kilisesi** için birkaç saat ayır. Kale, iki nehrin birleştiği beyaz kayalığın üzerinde yüzyıllar boyunca defalarca yıkılıp yeniden yapılmış; her köşesinde başka bir dönemin izi var.
-
-![Belgrad Kalesi'nin içinde, parkla çevrili beyaz tarihi bina](/gorseller/belgrad-kalesi-tarihi-bina.jpg "Belgrad Kalesi'nin içinde tarihi bir bina")
-
 ![Belgrad'da Kneza Sime Markovića Sokağı'nda kubbeli, süslü cepheli sarı köşe binası](/gorseller/belgrad-kneza-sime-markovica-kubbeli-bina.jpg "Kaleye yakın Kneza Sime Markovića Sokağı")
+
+**Belgrad Kalesi** şehrin hem en eski hem en sevilen yeri. Surlar, kapılar ve parkın içindeki küçük **Ružica Kilisesi** için birkaç saat ayır. Kale, iki nehrin birleştiği beyaz kayalığın üzerinde yüzyıllar boyunca defalarca yıkılıp yeniden yapılmış; her köşesinde başka bir dönemin izi var.
 
 ### Akşam: Pobednik'te gün batımı, Skadarlija'da yemek
 
