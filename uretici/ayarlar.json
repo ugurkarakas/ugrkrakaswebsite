@@ -3,10 +3,16 @@
   "veri_url": "https://ugurkarakas.github.io/ugrkrakas-social/",
   "site_adi": "Uğur Karakaş",
   "kisa_ad": "Uğur Karakaş",
+  "site_turu": "Seyahat Blogu",
   "slogan": "Seyahat blogu: rotalar, haritalar ve seyahat haberleri",
   "aciklama": "Uğur Karakaş'ın seyahat blogu: haritalı rotalar, deneyim rehberleri, sokak lezzetleri, kısa belgeseller ve yoldan yazılar.",
   "dil": "tr",
-  "google_dogrulama": "",
+  "dogrulama": {
+    "google": "",
+    "bing": "",
+    "yandex": ""
+  },
+  "indexnow_anahtari": "e2804134782ce8da4e62516d6f9c598e",
   "yazar": {
     "ad": "Uğur Karakaş",
     "unvan": "Yazılımcı ve gezgin",
@@ -14,6 +20,10 @@
     "instagram": "https://www.instagram.com/ugrkrakas/",
     "diger_adlar": [
       "ugrkrakas"
+    ],
+    "bilgi": "Yazılımcı ve gezgin. Gezdiğim yerleri, rotaları ve yoldan yazılarımı paylaşıyorum.",
+    "sosyal": [
+      "https://www.instagram.com/ugrkrakas/"
     ]
   },
   "hakkimda": [
@@ -34,5 +44,7 @@
     "Mektup": "Yoldan kısa yazılar.",
     "Yazılım": "Yazılım ve frontend üzerine notlar."
   },
-  "site_turu": "Seyahat Blogu"
+  "destinasyon_disi": [
+    "Vizesiz rotalar"
+  ]
 }

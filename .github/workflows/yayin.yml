@@ -1,6 +1,6 @@
 # Siteyi ugrkrakas-social verisinden ve yazilar/ klasöründen üretip GitHub Pages'e yayınlar.
 # Saat başı çalışır: takvimde saati gelen içerik ve ileri tarihli yazılar en geç bir saat içinde yayına girer.
-# Panelden (/admin) kaydedilen yazılar main'e işlendiği için hemen yeniden derlenir.
+# Panelden (Pages CMS) kaydedilen yazılar main'e işlendiği için hemen yeniden derlenir.
 name: Siteyi oluştur ve yayınla
 
 on:
@@ -48,7 +48,7 @@ jobs:
       - run: pip install -r uretici/gereksinimler.txt
 
       - name: Siteyi üret
-        run: python3 uretici/olustur.py --veri _veri --cikti _site
+        run: python3 uretici/olustur.py --veri _veri --cikti _site --indexnow indexnow.txt
 
       - uses: actions/configure-pages@v5
 
@@ -58,6 +58,9 @@ jobs:
 
       - id: yayin
         uses: actions/deploy-pages@v4
+
+      - name: Yeni yazıları arama motorlarına bildir (IndexNow)
+        run: python3 uretici/indexnow.py indexnow.txt
 
       # GitHub, 60 gün commit almayan depolarda zamanlanmış akışları durdurur; bu adım akışı açık tutar.
       - name: Zamanlanmış akışı açık tut

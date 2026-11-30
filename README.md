@@ -2,33 +2,28 @@
 
 https://ugurkarakas.github.io/ugrkrakaswebsite/
 
-Arama motoruna uygun, statik bir seyahat blogu. Her yazı kendi adresinde (`blog/<slug>/`), metni, başlıkları ve şema işaretlemesi (BlogPosting, BreadcrumbList, Person) sayfanın içinde hazır gelir.
+Arama motoruna uygun, statik bir seyahat blogu. Her yazı kendi adresinde (`blog/<slug>/`); metin, başlıklar ve şema işaretlemesi sayfanın içinde hazır gelir.
 
 ## İçerik iki yerden gelir
 
-1. **Instagram içerikleri:** [ugrkrakas-social](https://github.com/ugurkarakas/ugrkrakas-social) deposundan (`takvim.csv`, `icerik/<slug>.json`, `site/ekstra.json`). Bir içerik, takvimdeki paylaşım saati gelince (İstanbul; sabah 10:00, öğle 13:00, akşam 20:00) siteye girer; `taslak` olanlar girmez. Görseller ve videolar o deponun Pages adresinden gösterilir.
-2. **Kendi yazıların:** bu depodaki `yazilar/<slug>.json`, görselleri `yazilar/gorseller/`. Panelden yazılır.
+1. **Instagram içerikleri:** [ugrkrakas-social](https://github.com/ugurkarakas/ugrkrakas-social) deposundan (`takvim.csv`, `icerik/<slug>.json`, `site/ekstra.json`). Bir içerik, takvimdeki paylaşım saati gelince (İstanbul; sabah 10:00, öğle 13:00, akşam 20:00) en geç bir saat içinde siteye girer; `taslak` olanlar girmez. Görseller ve videolar o deponun Pages adresinden gösterilir, bu yüzden o deponun Pages yayını açık kalmalı.
+2. **Kendi yazıların:** bu depodaki `yazilar/<slug>.md` (YAML ön bilgi + Markdown), görselleri `gorseller/`. Panelden yazılır.
 
-## Yazı paneli: `/admin/`
+## Yazı paneli: Pages CMS
 
-https://ugurkarakas.github.io/ugrkrakaswebsite/admin/
+1. https://app.pagescms.org → **Sign in with GitHub**
+2. İlk seferde Pages CMS'in GitHub uygulamasını yükle ve yalnızca `ugrkrakaswebsite` deposuna izin ver.
+3. Depoyu seç → **Yazılarım** → **Add an entry**.
 
-[Sveltia CMS](https://github.com/sveltia/sveltia-cms); sunucu gerekmez, yazılar doğrudan bu depoya kaydedilir.
+Panel ayarları `.pages.yml` dosyasında (alanlar ve kategori listesi). Sitedeki `/admin/` adresi panele yönlendirir.
 
-İlk giriş için bir kez erişim anahtarı oluştur:
-
-1. GitHub → Settings → Developer settings → Personal access tokens → **Fine-grained tokens** → Generate new token
-2. Repository access: **Only select repositories** → `ugrkrakaswebsite`
-3. Permissions → Repository permissions → **Contents: Read and write**
-4. Panelde **Sign In Using Access Token** → anahtarı yapıştır (tarayıcı hatırlar)
-
-Panelde: başlık, kısa özet (Google açıklaması), kapak görseli ve açıklaması, yazı (ara başlıklar, kalın/italik, bağlantı, liste, alıntı, yazı içine görsel), kategori, konum, etiketler, yayın tarihi, taslak.
-Yüklenen fotoğraflar otomatik olarak en fazla 2000 px'e küçültülüp WebP'ye çevrilir. Görsele başlık (title) yazarsan altında açıklama olarak görünür.
-İleri tarihli yazı o saatte, taslak hiç yayınlanmaz. Panel ayarları: `admin/config.yml` (kategori listesi dahil).
+Alanlar: başlık, kısa özet (Google açıklaması), kapak görseli ve açıklaması, kategori, konum (`Şehir, Ülke`; ülke sayfaları buradan oluşur), etiketler, yayın tarihi (İstanbul saati; ileri tarih o saatte yayınlanır), güncellenme tarihi, taslak, yazı.
+Yazıda H2/H3 ara başlıkları, kalın/italik, bağlantı, liste, alıntı ve araya görsel eklenebilir. Görselin başlığı (title) altında açıklama olarak görünür; 3 ve daha fazla H2 başlıkta otomatik içindekiler oluşur.
+Yüklenen fotoğraflar sitede otomatik olarak küçültülür (en fazla 1600 px, kartlar için 600 px).
 
 ## Yayın
 
-`.github/workflows/yayin.yml` saat başı (ve bu depoya her push'ta) siteyi üretip GitHub Pages'e yayınlar.
+`.github/workflows/yayin.yml` saat başı ve bu depoya her push'ta siteyi üretip GitHub Pages'e yayınlar, ardından yeni yazıları IndexNow ile Bing ve Yandex'e bildirir.
 Pages ayarı: Settings → Pages → Source: **GitHub Actions**.
 
 Yerelde üretmek:
@@ -38,30 +33,33 @@ pip install -r uretici/gereksinimler.txt
 python3 uretici/olustur.py --veri ../ugrkrakas-social --cikti _site
 ```
 
-`SIMDI="2026-12-02 21:00"` ile belirli bir saatte sitenin nasıl görüneceği denenebilir; `--site-url http://localhost:8000/` ile yerelde gezilebilir.
+`SIMDI="2026-12-02 21:00"` ile belirli bir saatte sitenin nasıl görüneceği, `--site-url http://localhost:8000/` ile yerelde gezilmesi denenebilir.
 
-## Üretilen dosyalar
+## Alan adı
 
-| Yol | İçerik |
-| --- | --- |
-| `index.html` | Ana sayfa: öne çıkan son yazı + son yazılar |
-| `blog/<slug>/` | Yazı sayfası (harita, duraklar, video/carousel ya da kendi yazın) |
-| `kategori/<kategori>/` | Kategori sayfaları |
-| `hakkimda/` | Hakkımda (metin `uretici/ayarlar.json` > `hakkimda`, fotoğraf `site/img/ugur-karakas.jpg`) |
-| `sitemap.xml`, `news-sitemap.xml` | Google için site haritaları (news: son 2 günün yazıları) |
-| `feed.xml` | RSS |
-| `rota.html` | Eski `rota.html?r=<slug>` bağlantılarını yeni adrese yönlendirir |
-| `404.html`, `robots.txt` | |
+Alan adı alınca:
 
-Site adı, açıklama, kategori açıklamaları, Google Search Console doğrulama kodu (`google_dogrulama`) ve adresler `uretici/ayarlar.json`'da.
-Özel alan adı (ör. ugurkarakas.com) alınırsa `site_url`, `admin/config.yml` içindeki `site_url`/`display_url`/`logo_url` güncellenir ve depoya `CNAME` yerine Pages ayarından alan adı girilir.
+1. `uretici/ayarlar.json` → `site_url`: `"https://alanadin.com/"`
+2. GitHub → Settings → Pages → Custom domain: `alanadin.com` → **Enforce HTTPS**
+3. Alan adı firmasının DNS ayarlarına GitHub Pages kayıtları: `A` kayıtları `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` için `CNAME` → `ugurkarakas.github.io`
 
-## Kaynak dosyalar
+## SEO
+
+- Her sayfada başlık, açıklama, canonical, Open Graph (görsel boyutlarıyla), hreflang
+- Şema: WebSite, Blog, BlogPosting (yazar, tarih, güncellenme, görsel, konum, haritalı yazılarda koordinatlı duraklar, Reels'lerde VideoObject), BreadcrumbList, CollectionPage, ProfilePage, Person
+- Kategori, ülke (`destinasyon/<ülke>/`, tek yazılı olanlar dizine eklenmez), arşiv sayfaları; yazı sonunda yazar kutusu ve ilgili yazılar
+- `sitemap.xml` (görsel ve video uzantılı), `news-sitemap.xml` (son 2 gün), `feed.xml` (RSS), `robots.txt`, `site.webmanifest`
+- IndexNow (Bing, Yandex), Google / Bing / Yandex doğrulama kodları için `ayarlar.json` → `dogrulama`
+- Hız: statik HTML, görsel boyutları, LCP görseline öncelik, harita yalnızca görününce yüklenir
+
+## Dosyalar
 
 | Yol | İçerik |
 | --- | --- |
 | `uretici/olustur.py` | Site üreticisi |
-| `uretici/ayarlar.json` | Site ayarları ve Hakkımda metni |
-| `site/` | Stil, yazı tipi (Inter, SIL OFL), harita betiği, MapLibre GL, görseller |
-| `admin/` | Yazı paneli |
-| `yazilar/` | Kendi yazıların |
+| `uretici/indexnow.py` | IndexNow bildirimi |
+| `uretici/ayarlar.json` | Site ayarları, Hakkımda metni, kategori açıklamaları |
+| `site/` | Stil, yazı tipi (Inter, SIL OFL), harita ve galeri betikleri, MapLibre GL, görseller, favicon |
+| `yazilar/`, `gorseller/` | Kendi yazıların ve görselleri |
+| `.pages.yml` | Panel ayarları |
+| `admin/` | Panele yönlendirme |

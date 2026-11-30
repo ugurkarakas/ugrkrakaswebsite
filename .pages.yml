@@ -1,0 +1,77 @@
+# Yazı paneli: https://app.pagescms.org (GitHub ile giriş). Yazılar yazilar/*.md, görseller gorseller/.
+# Kaydedilen her yazı main'e işlenir; GitHub Actions siteyi birkaç dakika içinde yeniden yayınlar.
+media:
+  input: gorseller
+  output: /gorseller
+  categories: [image]
+  rename: safe
+
+content:
+  - name: yazilar
+    label: Yazılarım
+    type: collection
+    path: yazilar
+    filename: "{primary}.md"
+    view:
+      primary: baslik
+      fields: [baslik, kategori, tarih, taslak]
+      sort: [tarih, baslik]
+      default:
+        sort: tarih
+        order: desc
+    fields:
+      - name: baslik
+        label: Başlık
+        type: string
+        required: true
+        description: Google'da görünen başlık. 60 karakteri geçmemesi iyi olur.
+      - name: ozet
+        label: Kısa özet
+        type: text
+        required: true
+        description: Başlığın altında ve Google sonuçlarında görünür. 120-160 karakter.
+      - name: kapak
+        label: Kapak görseli
+        type: image
+        description: En az 1200 px genişlik önerilir. Büyük fotoğraflar sitede otomatik küçültülür.
+      - name: kapak_alt
+        label: Kapak görselinde ne var?
+        type: string
+        description: Kısa açıklama (Google Görseller ve erişilebilirlik için). Örn. "Gün batımında Luksor Tapınağı"
+      - name: kategori
+        label: Kategori
+        type: select
+        required: true
+        options:
+          values: [Seyahat notları, Haber, Rota, Harita rehberi, Deneyim rehberi, Pratik bilgi, Sokaktan, Belgesel, Yazılım]
+      - name: konum
+        label: Konum
+        type: string
+        description: "Şehir, Ülke biçiminde yaz: Paris, Fransa. Ülke sayfaları buradan oluşur."
+      - name: etiketler
+        label: Etiketler
+        type: string
+        list: true
+      - name: tarih
+        label: Yayın tarihi
+        type: date
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm"
+        description: İstanbul saati. İleri bir tarih seçersen yazı o saatte yayınlanır.
+      - name: guncellendi
+        label: Güncellenme tarihi
+        type: date
+        default: ""
+        options:
+          time: true
+          format: "yyyy-MM-dd'T'HH:mm"
+        description: Yazıyı sonradan önemli ölçüde güncellediysen doldur (Google'a taze içerik sinyali).
+      - name: taslak
+        label: Taslak (yayınlama)
+        type: boolean
+        default: false
+      - name: body
+        label: Yazı
+        type: rich-text
+        description: Ara başlık için H2/H3 kullan; araya görsel ekleyebilirsin. 3 ve üzeri ara başlıkta otomatik içindekiler oluşur.
