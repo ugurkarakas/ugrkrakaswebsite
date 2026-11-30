@@ -68,3 +68,76 @@ h2{font-family:InterDisplay,Inter,sans-serif;font-weight:600;font-size:28px;lett
 .cta b{display:block;font-size:20px;letter-spacing:-.01em;margin-bottom:4px}
 .cta p{color:var(--ink2)}
 footer{border-top:1px solid var(--cizgi);padding:28px 0 40px;color:var(--ink3);font-size:13px}
+/* ---- blog ---- */
+.atla{position:absolute;left:-999px;top:8px;z-index:20;background:var(--ink);color:var(--zemin);padding:8px 14px;border-radius:99px}
+.atla:focus{left:12px}
+.menu{display:flex;align-items:center;gap:18px;font-size:15px}
+.menu a[aria-current]{color:var(--vurgu)}
+.kategoriler{border-top:1px solid var(--cizgi)}
+.kategoriler .kap{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;height:44px;align-items:center;font-size:14px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.kategoriler .kap::-webkit-scrollbar{display:none}
+.kategoriler a[aria-current],.kategoriler a:hover{color:var(--ink)}
+.kategoriler a[aria-current]{box-shadow:inset 0 -2px 0 var(--ink);padding:12px 0}
+.giris.kucuk{padding:28px 0 26px}
+.giris.kucuk h1{font-size:clamp(34px,5vw,52px)}
+.bolum{font-size:24px;margin:48px 0 18px}
+.kart .metin{padding:12px 2px 0}
+.kart .metin h3,.kart .metin h2{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.25;margin:4px 0 4px}
+.kart .metin h3 a:hover,.kart .metin h2 a:hover{text-decoration:underline;text-underline-offset:3px}
+.kart .ust-bilgi{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--vurgu)}
+.kart .ust-bilgi time{color:var(--ink3)}
+.kart .ozet{font-size:15px;color:var(--ink2);margin:0}
+.kart .konum{font-size:13px;color:var(--ink3);margin-top:4px}
+.kart .gor{display:block}
+.kart .gor img{aspect-ratio:4/5;height:auto}
+.kart.buyuk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:center;padding:8px 0 12px}
+.kart.buyuk .gor{aspect-ratio:4/5;max-height:620px}
+.kart.buyuk .metin h2{font-family:InterDisplay,Inter,sans-serif;font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.03em;margin:10px 0 14px}
+.kart.buyuk .ozet{font-size:19px}
+@media (max-width:760px){.kart.buyuk{grid-template-columns:1fr;gap:4px}}
+.kirinti ol{list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--ink2);margin:22px 0 0}
+.kirinti li+li:before{content:"›";margin-right:6px;color:var(--ink3)}
+.kirinti li[aria-current]{color:var(--ink3);max-width:46ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rbas .k a:hover{text-decoration:underline}
+.imza{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:15px;color:var(--ink2)}
+.imza img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.imza a{color:var(--ink);font-weight:600}
+.vid>img{border-radius:var(--r);width:100%;height:auto}
+.duraklar .no{margin-top:2px}
+.dad{display:inline;font-size:18px}
+.dmet{margin:2px 0 0}
+.yazi h2{font-size:26px;margin:34px 0 10px}
+.yazi h3{font-size:20px}
+.yazi ol,.yazi ul{margin:0 0 16px 1.3em}
+.yazi li{margin:0 0 8px;padding-left:4px}
+.yazi a{color:var(--vurgu);text-decoration:underline;text-underline-offset:3px}
+.yazi img{border-radius:14px;margin:8px 0;height:auto}
+.yazi figure{margin:26px 0}
+.yazi figcaption{font-size:14px;color:var(--ink2);margin-top:8px;text-align:center}
+.yazi blockquote{border-left:3px solid var(--vurgu);padding:2px 0 2px 18px;margin:22px 0;font-size:20px;color:var(--ink)}
+/* kendi yazıları: tek sütun makale */
+.makale{max-width:740px;margin:0 auto;padding-bottom:40px}
+.makale .rbas{text-align:left}
+.makale .kapak{margin:6px 0 34px}
+.makale .kapak img{width:100%;height:auto;border-radius:var(--r)}
+.makale .kapak figcaption{font-size:13px;color:var(--ink3);margin-top:8px}
+.makale .yazi{font-size:18px;line-height:1.7}
+/* hakkımda */
+.hakkimda{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:48px;align-items:center;padding:30px 0 20px}
+.portre{width:100%;height:auto;border-radius:var(--r);aspect-ratio:800/986;object-fit:cover}
+.hakkimda h1{margin-top:10px}
+@media (max-width:760px){.hakkimda{grid-template-columns:1fr;gap:22px}.portre{max-width:380px}}
+footer p{margin:0 0 6px}
+footer a:hover{color:var(--ink)}
+.makale .kapak img{max-height:680px;object-fit:cover}
+@media (max-width:600px){
+  .logo span{display:none}
+  .menu{gap:14px}
+  .izgara{grid-template-columns:1fr 1fr;gap:22px 12px}
+  .kart .metin h3{font-size:15px}
+  .izgara .kart .ozet{display:none}
+  .izgara .kart .ust-bilgi{font-size:10px;letter-spacing:.04em}
+  .izgara .kart .tarih{display:none}
+  .rozet{font-size:11px;padding:4px 9px;left:8px;top:8px}
+  .giris{padding:36px 0 24px}
+}

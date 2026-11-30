@@ -1,0 +1,67 @@
+# Siteyi ugrkrakas-social verisinden ve yazilar/ klasöründen üretip GitHub Pages'e yayınlar.
+# Saat başı çalışır: takvimde saati gelen içerik ve ileri tarihli yazılar en geç bir saat içinde yayına girer.
+# Panelden (/admin) kaydedilen yazılar main'e işlendiği için hemen yeniden derlenir.
+name: Siteyi oluştur ve yayınla
+
+on:
+  schedule:
+    - cron: "5 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  yayin:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: İçerik deposunu çek (yalnızca veri dosyaları)
+        uses: actions/checkout@v4
+        with:
+          repository: ugurkarakas/ugrkrakas-social
+          path: _veri
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            takvim.csv
+            icerik/
+            site/ekstra.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install -r uretici/gereksinimler.txt
+
+      - name: Siteyi üret
+        run: python3 uretici/olustur.py --veri _veri --cikti _site
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: yayin
+        uses: actions/deploy-pages@v4
+
+      # GitHub, 60 gün commit almayan depolarda zamanlanmış akışları durdurur; bu adım akışı açık tutar.
+      - name: Zamanlanmış akışı açık tut
+        if: github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/yayin.yml/enable" || true

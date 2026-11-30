@@ -1,0 +1,39 @@
+{
+  "site_url": "https://ugurkarakas.github.io/ugrkrakaswebsite/",
+  "veri_url": "https://ugurkarakas.github.io/ugrkrakas-social/",
+  "site_adi": "Uğur Karakaş",
+  "kisa_ad": "Uğur Karakaş",
+  "slogan": "Seyahat blogu: rotalar, haritalar ve seyahat haberleri",
+  "aciklama": "Uğur Karakaş'ın seyahat blogu: haritalı rotalar, deneyim rehberleri, sokak lezzetleri, kısa belgeseller ve yoldan yazılar.",
+  "dil": "tr",
+  "google_dogrulama": "",
+  "yazar": {
+    "ad": "Uğur Karakaş",
+    "unvan": "Yazılımcı ve gezgin",
+    "foto": "site/img/ugur-karakas.jpg",
+    "instagram": "https://www.instagram.com/ugrkrakas/",
+    "diger_adlar": [
+      "ugrkrakas"
+    ]
+  },
+  "hakkimda": [
+    "Ben Uğur. Gündüzleri yazılım geliştiriyorum, fırsat buldukça yola çıkıyorum.",
+    "Yaklaşık beş yıldır frontend geliştiricisiyim; e-ticaret sitelerinin arayüzlerini kodluyorum. Aynı merakı seyahatte de taşıyorum: bir yere gitmeden önce rotayı, ulaşımı ve gözden kaçan durakları araştırıyorum.",
+    "Bu blogda o araştırmaların sonucunu paylaşıyorum: haritalı rotalar, deneyim rehberleri, sokak lezzetleri, kısa belgeseller ve yoldan kendi yazılarım. Kısa videoları önce Instagram'da paylaşıyorum.",
+    "Bir rota hakkında sorun ya da önerin varsa Instagram'dan yazabilirsin."
+  ],
+  "kategoriler": {
+    "Seyahat notları": "Yoldan kendi yazılarım: gözlemler, ipuçları ve hikâyeler.",
+    "Haber": "Seyahati etkileyen yenilikler: vize, ulaşım, etkinlik ve açılışlar.",
+    "Rota": "Şehir şehir, adım adım gezi rotaları.",
+    "Harita rehberi": "Tek haritada toplanmış duraklar: adres, öneri ve nasıl gidilir.",
+    "Deneyim rehberi": "Listede olması gereken deneyimler ve nasıl ayarlanacakları.",
+    "Belgesel": "Yerlerin hikâyesini anlatan kısa belgeseller.",
+    "Pratik bilgi": "Vize, ulaşım ve planlama için işe yarayan bilgiler.",
+    "Sokaktan": "Sokak hayatı ve sokak lezzetleri.",
+    "Kendi çekimim": "Kendi gezilerimden çektiğim videolar.",
+    "Mektup": "Yoldan kısa yazılar.",
+    "Yazılım": "Yazılım ve frontend üzerine notlar."
+  },
+  "site_turu": "Seyahat Blogu"
+}
