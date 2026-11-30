@@ -31,20 +31,160 @@
     "Burada gezdiğim yerleri, rotaları ve yoldan yazılarımı paylaşıyorum.",
     "Bir rota hakkında sorun ya da önerin varsa Instagram'dan yazabilirsin."
   ],
-  "kategoriler": {
-    "Seyahat notları": "Yoldan kendi yazılarım: gözlemler, ipuçları ve hikâyeler.",
-    "Haber": "Seyahati etkileyen yenilikler: vize, ulaşım, etkinlik ve açılışlar.",
-    "Rota": "Şehir şehir, adım adım gezi rotaları.",
-    "Harita rehberi": "Tek haritada toplanmış duraklar: adres, öneri ve nasıl gidilir.",
-    "Deneyim rehberi": "Listede olması gereken deneyimler ve nasıl ayarlanacakları.",
-    "Belgesel": "Yerlerin hikâyesini anlatan kısa belgeseller.",
-    "Pratik bilgi": "Vize, ulaşım ve planlama için işe yarayan bilgiler.",
-    "Sokaktan": "Sokak hayatı ve sokak lezzetleri.",
-    "Kendi çekimim": "Kendi gezilerimden çektiğim videolar.",
-    "Mektup": "Yoldan kısa yazılar.",
-    "Yazılım": "Yazılım ve frontend üzerine notlar."
-  },
   "destinasyon_disi": [
     "Vizesiz rotalar"
-  ]
+  ],
+  "konular": [
+    {
+      "ad": "Gezi & Rota",
+      "renk": "#0A84FF",
+      "h1": "Gezi ve rota rehberleri",
+      "aciklama": "Şehir şehir, adım adım gezi rotaları; nereden başlanır, neler görülür, nasıl gidilir.",
+      "duraklar": "Rotadaki duraklar"
+    },
+    {
+      "ad": "Yeme-İçme",
+      "renk": "#FF9F0A",
+      "h1": "Yeme-içme rehberi",
+      "aciklama": "Dünyanın dört bir yanından lezzet durakları: pastaneler, sokak lezzetleri ve unutulmaz restoranlar.",
+      "duraklar": "Lezzet durakları"
+    },
+    {
+      "ad": "Eğlence & Deneyim",
+      "renk": "#FF375F",
+      "h1": "Eğlence ve deneyim rehberi",
+      "aciklama": "Listede olması gereken deneyimler, etkinlikler ve gece hayatı; nasıl ayarlanır, ne zaman gidilir.",
+      "duraklar": "Deneyim noktaları"
+    },
+    {
+      "ad": "Kültür & Tarih",
+      "renk": "#AF52DE",
+      "h1": "Kültür ve tarih rehberi",
+      "aciklama": "Tapınaklar, antik kentler ve hikâyesi olan yerler; kısa belgeseller ve sokaktan kareler.",
+      "duraklar": "Tarihi duraklar"
+    },
+    {
+      "ad": "Doğa & Macera",
+      "renk": "#30B158",
+      "h1": "Doğa ve macera rehberi",
+      "aciklama": "Kuzey ışıklarından çöllere, doğa harikaları ve açık hava maceraları.",
+      "duraklar": "Doğa durakları"
+    },
+    {
+      "ad": "Pratik Bilgi",
+      "renk": "#5AC8FA",
+      "h1": "Seyahat için pratik bilgiler",
+      "aciklama": "Vize, ulaşım ve planlama: yola çıkmadan önce bilmen gerekenler.",
+      "duraklar": "Duraklar"
+    },
+    {
+      "ad": "Haber",
+      "renk": "#FF453A",
+      "h1": "Seyahat haberleri",
+      "aciklama": "Seyahati etkileyen yenilikler: vize kuralları, ulaşım, etkinlikler ve açılışlar.",
+      "duraklar": "Duraklar"
+    },
+    {
+      "ad": "Yazılım",
+      "renk": "#5E5CE6",
+      "h1": "Yazılım notları",
+      "aciklama": "Yazılım ve frontend üzerine notlar.",
+      "duraklar": "Duraklar"
+    }
+  ],
+  "konu_eslesme": {
+    "afganistan-bamyan": [
+      "Kültür & Tarih"
+    ],
+    "afrikanin-4-dogal-harikasi": [
+      "Doğa & Macera"
+    ],
+    "amsterdam-harita": [
+      "Gezi & Rota"
+    ],
+    "angkor-wat-belgesel": [
+      "Kültür & Tarih"
+    ],
+    "avrupanin-esrarengiz-yerleri": [
+      "Kültür & Tarih",
+      "Gezi & Rota"
+    ],
+    "dakka-vapurlari": [
+      "Kültür & Tarih",
+      "Gezi & Rota"
+    ],
+    "fas-mavi-sehirden-sahraya": [
+      "Gezi & Rota"
+    ],
+    "hindistan-altin-ucgen": [
+      "Gezi & Rota",
+      "Kültür & Tarih"
+    ],
+    "hindistan-trenleri": [
+      "Gezi & Rota",
+      "Pratik Bilgi"
+    ],
+    "kapadokya-balon": [
+      "Eğlence & Deneyim",
+      "Doğa & Macera"
+    ],
+    "lahor-sokak-lezzetleri": [
+      "Yeme-İçme"
+    ],
+    "laponya-kuzey-isiklari": [
+      "Doğa & Macera",
+      "Eğlence & Deneyim"
+    ],
+    "luksor-tapinagi-rotasi": [
+      "Kültür & Tarih",
+      "Gezi & Rota"
+    ],
+    "luksor-tapinagi-vlog": [
+      "Kültür & Tarih"
+    ],
+    "paris-en-iyi-tatlicilar": [
+      "Yeme-İçme"
+    ],
+    "paris-kacamak-harita": [
+      "Gezi & Rota"
+    ],
+    "paris-kacirilan-3-an": [
+      "Eğlence & Deneyim",
+      "Gezi & Rota"
+    ],
+    "paris-mektup": [
+      "Gezi & Rota"
+    ],
+    "paris-tatlicilar-harita": [
+      "Yeme-İçme"
+    ],
+    "roma-unutulmaz-5-deneyim": [
+      "Eğlence & Deneyim",
+      "Yeme-İçme"
+    ],
+    "tiflis-hafta-sonu": [
+      "Gezi & Rota"
+    ],
+    "tokyo-ilk-gece": [
+      "Eğlence & Deneyim",
+      "Gezi & Rota"
+    ],
+    "viyana-noel-pazarlari": [
+      "Eğlence & Deneyim"
+    ],
+    "vizesiz-kis-rotalari": [
+      "Pratik Bilgi"
+    ]
+  },
+  "seri_konu": {
+    "Rota": "Gezi & Rota",
+    "Harita rehberi": "Gezi & Rota",
+    "Kendi çekimim": "Gezi & Rota",
+    "Mektup": "Gezi & Rota",
+    "Seyahat notları": "Gezi & Rota",
+    "Deneyim rehberi": "Eğlence & Deneyim",
+    "Belgesel": "Kültür & Tarih",
+    "Sokaktan": "Kültür & Tarih",
+    "Pratik bilgi": "Pratik Bilgi"
+  }
 }

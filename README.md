@@ -21,6 +21,20 @@ Alanlar: başlık, kısa özet (Google açıklaması), kapak görseli ve açıkl
 Yazıda H2/H3 ara başlıkları, kalın/italik, bağlantı, liste, alıntı ve araya görsel eklenebilir. Görselin başlığı (title) altında açıklama olarak görünür; 3 ve daha fazla H2 başlıkta otomatik içindekiler oluşur.
 Yüklenen fotoğraflar sitede otomatik olarak küçültülür (en fazla 1600 px, kartlar için 600 px).
 
+## Kategoriler
+
+Konu kategorileri `uretici/ayarlar.json` → `konular` listesinde (ad, renk, sayfa başlığı, açıklama): Gezi & Rota, Yeme-İçme, Eğlence & Deneyim, Kültür & Tarih, Doğa & Macera, Pratik Bilgi, Haber, Yazılım.
+Her kategorinin kendi rengi ve sayfası var: renkli giriş, sayılar (yazı / ülke / durak), görsel mozaik, ülkeye göre süzme, öne çıkan yazı, haritalı yazılardaki tüm duraklar (Yeme-İçme'de "Lezzet durakları").
+Bir yazı birden fazla kategoride olabilir; ilki ana kategoridir (adres yolu ve renk ondan gelir). "Harita rehberi", "Deneyim rehberi" gibi etiketler yazının türü olarak kalır.
+
+- Panel: Kategori + Ek kategoriler + Yazı türü
+- Instagram içerikleri: `icerik/<slug>.json` içine `"site": {"konu": ["Yeme-İçme"]}`; yoksa `ayarlar.json` → `konu_eslesme`, o da yoksa `seri_konu` tahmini
+- Yeni kategori eklemek için `konular` listesine ve `.pages.yml` içindeki iki listeye eklenir.
+
+## Google önizlemesi
+
+Panelde isteğe bağlı **Google başlığı** ve **Google açıklaması** alanları var; boşsa başlık ve kısa özet kullanılır. Instagram içerikleri için `"site": {"seo_baslik": "...", "seo_aciklama": "..."}`.
+
 ## Yayın
 
 `.github/workflows/yayin.yml` saat başı ve bu depoya her push'ta siteyi üretip GitHub Pages'e yayınlar, ardından yeni yazıları IndexNow ile Bing ve Yandex'e bildirir.

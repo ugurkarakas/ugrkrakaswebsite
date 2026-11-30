@@ -43,7 +43,20 @@ content:
         type: select
         required: true
         options:
-          values: [Seyahat notları, Haber, Rota, Harita rehberi, Deneyim rehberi, Pratik bilgi, Sokaktan, Belgesel, Yazılım]
+          values: [Gezi & Rota, Yeme-İçme, Eğlence & Deneyim, Kültür & Tarih, Doğa & Macera, Pratik Bilgi, Haber, Yazılım]
+      - name: ek_kategoriler
+        label: Ek kategoriler
+        type: select
+        description: Yazı başka kategorilerde de listelensin (isteğe bağlı).
+        options:
+          multiple: true
+          values: [Gezi & Rota, Yeme-İçme, Eğlence & Deneyim, Kültür & Tarih, Doğa & Macera, Pratik Bilgi, Haber, Yazılım]
+      - name: tur
+        label: Yazı türü
+        type: select
+        description: Başlığın üstünde küçük etiket olarak görünür.
+        options:
+          values: [Seyahat notu, Rehber, Liste, Harita rehberi, Deneyim, Haber, İnceleme]
       - name: konum
         label: Konum
         type: string
@@ -67,6 +80,14 @@ content:
           time: true
           format: "yyyy-MM-dd'T'HH:mm"
         description: Yazıyı sonradan önemli ölçüde güncellediysen doldur (Google'a taze içerik sinyali).
+      - name: seo_baslik
+        label: Google başlığı (isteğe bağlı)
+        type: string
+        description: "Boş bırakırsan yazı başlığı kullanılır. 50-60 karakter; sayı, yıl ve aranan kelime tıklanmayı artırır. Örnek – Paris'te 5 Tatlıcı, Adresleriyle 2026 Rehberi"
+      - name: seo_aciklama
+        label: Google açıklaması (isteğe bağlı)
+        type: text
+        description: Boş bırakırsan kısa özet kullanılır. 140-160 karakter; ne öğreneceğini söyle ve merak uyandır.
       - name: taslak
         label: Taslak (yayınlama)
         type: boolean

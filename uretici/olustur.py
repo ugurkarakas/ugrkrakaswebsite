@@ -76,6 +76,26 @@ def destinasyon(konum, ay):
     return None if not d or d in ay.get("destinasyon_disi", []) else d
 
 
+def konular_bul(ay, slug, v, seri, panel=None):
+    """Yazının konu kategorileri. Öncelik: panelde seçilen > içerik JSON'undaki site.konu > ayarlar.konu_eslesme > seri'den tahmin."""
+    gecerli = [k["ad"] for k in ay["konular"]]
+    aday = panel or (v.get("site") or {}).get("konu") or ay.get("konu_eslesme", {}).get(slug) or [ay.get("seri_konu", {}).get(seri, "Gezi & Rota")]
+    if isinstance(aday, str):
+        aday = [aday]
+    eski = {"Seyahat notları": "Gezi & Rota", "Rota": "Gezi & Rota", "Harita rehberi": "Gezi & Rota", "Deneyim rehberi": "Eğlence & Deneyim",
+            "Pratik bilgi": "Pratik Bilgi", "Sokaktan": "Kültür & Tarih", "Belgesel": "Kültür & Tarih"}
+    sonuc = []
+    for k in aday:
+        k = eski.get(k, k)
+        if k in gecerli and k not in sonuc:
+            sonuc.append(k)
+    return sonuc or ["Gezi & Rota"]
+
+
+def konu_alanlari(konular):
+    return {"konular": konular, "konu": konular[0], "kat": slugla(konular[0]), "katlar": [slugla(k) for k in konular]}
+
+
 # ---------- veri ----------
 
 def dosya_listesi(veri):
@@ -121,7 +141,8 @@ def sosyal_yazilar(veri, ay, simdi):
         kapak = f"post/{slug}.jpg" if f"post/{slug}.jpg" in dosyalar else (f"carousel/{slug}/01.jpg" if f"carousel/{slug}/01.jpg" in dosyalar else None)
         kucuk = f"site/kucuk/{slug}.jpg" if f"site/kucuk/{slug}.jpg" in dosyalar else None
         liste.append({
-            "slug": slug, "v": v, "tarih": t, "guncel": t, "seri": seri, "kat": slugla(seri), "baslik": tek(v["baslik"]),
+            "slug": slug, "v": v, "tarih": t, "guncel": t, "seri": seri, **konu_alanlari(konular_bul(ay, slug, v, seri)), "baslik": tek(v["baslik"]),
+            "seo_baslik": tek((v.get("site") or {}).get("seo_baslik")), "seo_aciklama": tek((v.get("site") or {}).get("seo_aciklama")),
             "ozet": v.get("alt_baslik") or "", "konum": v.get("konum") or "", "dest": destinasyon(v.get("konum"), ay),
             "kapak": V + kapak if kapak else None, "kapak_wh": POST,
             "kucuk": V + kucuk if kucuk else None, "kucuk_wh": KUCUK, "kapak_alt": tek(v["baslik"]),
@@ -199,11 +220,13 @@ def kendi_yazilar(ay, simdi, gor):
             continue
         if t > simdi:
             continue  # ileri tarihli: zamanı gelince yayınlanır
-        seri = v.get("kategori") or "Seyahat notları"
+        seri = v.get("tur") or "Seyahat notu"
         a = gor.ad(v.get("kapak"))
         bt = gor.boyut.get(a)
         liste.append({
-            "slug": slugla(v.get("slug") or p.stem), "v": {}, "tarih": t, "guncel": max(t, g) if g else t, "seri": seri, "kat": slugla(seri),
+            "slug": slugla(v.get("slug") or p.stem), "v": {}, "tarih": t, "guncel": max(t, g) if g else t, "seri": seri,
+            **konu_alanlari(konular_bul(ay, p.stem, {}, seri, panel=[v.get("kategori")] + list(v.get("ek_kategoriler") or []) if v.get("kategori") else None)),
+            "seo_baslik": tek(v.get("seo_baslik")), "seo_aciklama": tek(v.get("seo_aciklama")),
             "baslik": tek(v["baslik"]), "ozet": tek(v.get("ozet")), "konum": tek(v.get("konum")), "dest": destinasyon(v.get("konum"), ay),
             "kapak": gor.url(v.get("kapak")), "kapak_wh": bt[0] if bt else None,
             "kucuk": gor.url(v.get("kapak"), kucuk=True), "kucuk_wh": bt[1] if bt else None, "kapak_alt": tek(v.get("kapak_alt")) or tek(v["baslik"]),
@@ -231,6 +254,8 @@ def paragraflar(v):
 
 
 def aciklama(y):
+    if y.get("seo_aciklama"):
+        return kisalt(y["seo_aciklama"], 160)
     if y["kendi"]:
         return kisalt(y["ozet"] or y["baslik"], 158)
     ilk = next((m if isinstance(m, str) else " ".join(m) for t, m in paragraflar(y["v"]) if t in ("p", "ol", "ul")), "")
@@ -253,7 +278,12 @@ class Site:
         self.ay, self.yazilar, self.cikti, self.surum, self.gor = ay, yazilar, cikti, surum, gor
         self.url = ay["site_url"]
         self.base = urlparse(self.url).path
-        self.kategoriler = self._grupla("kat", "seri", list(ay.get("kategoriler", {}).keys()))
+        self.konu = {slugla(k["ad"]): k for k in ay["konular"]}
+        sayac = {}
+        for y in yazilar:
+            for k in y["katlar"]:
+                sayac[k] = sayac.get(k, 0) + 1
+        self.kategoriler = [(k, [self.konu[k]["ad"], sayac[k]]) for k in self.konu if k in sayac]
         self.destinasyonlar = self._grupla("dest", "dest", [])
         self.sayfalar = []  # sitemap: (yol, lastmod, görsel, video)
 
@@ -265,6 +295,7 @@ class Site:
                 g.setdefault(k, [y[ad], 0])[1] += 1
         return sorted(g.items(), key=lambda kv: (sira.index(kv[1][0]) if kv[1][0] in sira else 99, -kv[1][1], kv[0]))
 
+    renk = lambda self, k: self.konu.get(k, {}).get("renk", "#FF453A")
     yol = lambda self, p="": self.base + p
     tam = lambda self, p="": self.url + p
 
@@ -275,7 +306,7 @@ class Site:
 
     # ----- iskelet -----
     def sayfa(self, *, yol, baslik, aciklama, govde, gorsel=None, gorsel_wh=None, gorsel_alt="", tur="website", ek_bas="", sema=(), aktif="",
-              index=True, lcp=None, sitemap=None):
+              index=True, lcp=None, sitemap=None, tema=None):
         ay = self.ay
         kanonik = self.tam(yol)
         if not gorsel and self.yazilar:
@@ -283,7 +314,7 @@ class Site:
             gorsel, gorsel_wh, gorsel_alt = y0["kapak"], y0["kapak_wh"], y0["kapak_alt"]
         if index and sitemap is not False:
             self.sayfalar.append((yol,) + (sitemap or (None, None, None)))
-        nav = "".join(f'<a href="{self.yol("kategori/" + k + "/")}"{" aria-current=page" if aktif == k else ""}>{e(ad)}</a>' for k, (ad, n) in self.kategoriler)
+        nav = "".join(f'<a href="{self.yol("kategori/" + k + "/")}" style="--tema:{self.renk(k)}"{" aria-current=page" if aktif == k else ""}><i></i>{e(ad)}</a>' for k, (ad, n) in self.kategoriler)
         dg = ay.get("dogrulama", {})
         og_g = ""
         if gorsel:
@@ -323,7 +354,7 @@ class Site:
 <link rel="manifest" href="{self.yol("site.webmanifest")}">
 {ek_bas}{"".join(jsonld(s) for s in sema)}
 </head>
-<body>
+<body{f' style="--tema:{tema}"' if tema else ""}>
 <a class="atla" href="#ana">İçeriğe geç</a>
 <header class="ust"><div class="kap">
   <a class="logo" href="{self.yol()}">{e(ay["kisa_ad"])} <span>· {e(ay.get("site_turu", "Blog"))}</span></a>
@@ -362,10 +393,10 @@ class Site:
         link = self.yol("blog/" + y["slug"] + "/")
         rozet = '<span class="rozet">Harita</span>' if y["v"].get("harita") else ('<span class="rozet">Video</span>' if y["video"] else "")
         h = "h2" if buyuk else "h3"
-        return f"""<article class="kart{" buyuk" if buyuk else ""}">
+        return f"""<article class="kart{" buyuk" if buyuk else ""}" data-ulke="{e(slugla(y["dest"] or ""))}">
   <a class="gor" href="{link}" tabindex="-1" aria-hidden="true">{self.resim(y, buyuk)}{rozet}</a>
   <div class="metin">
-    <p class="ust-bilgi"><a class="cip" href="{self.yol("kategori/" + y["kat"] + "/")}">{e(y["seri"])}</a>{t}</p>
+    <p class="ust-bilgi"><a class="cip" style="--tema:{self.renk(y["kat"])}" href="{self.yol("kategori/" + y["kat"] + "/")}"><i></i>{e(y["konu"])}</a>{t}</p>
     <{h} class="baslik"><a href="{link}">{e(y["baslik"])}</a></{h}>
     <p class="ozet">{e(kart_ozet(y))}</p>
     {f'<p class="konum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>{e(y["konum"])}</p>' if y["konum"] else ""}
@@ -403,7 +434,7 @@ class Site:
 
     def ilgili(self, y):
         aday = [x for x in self.yazilar if x is not y and y["dest"] and x["dest"] == y["dest"]]
-        aday += [x for x in self.yazilar if x is not y and x["kat"] == y["kat"] and x not in aday]
+        aday += [x for x in self.yazilar if x is not y and set(x["katlar"]) & set(y["katlar"]) and x not in aday]
         aday += [x for x in self.yazilar if x is not y and x not in aday]
         return aday[:3]
 
@@ -451,10 +482,60 @@ class Site:
                                                 gorsel=y0["kapak"], gorsel_wh=y0["kapak_wh"], gorsel_alt=y0["kapak_alt"], sitemap=(y0["guncel"], None, None)))
 
     def kategori(self, k, ad):
-        liste = [y for y in self.yazilar if y["kat"] == k]
-        acik = self.ay.get("kategoriler", {}).get(ad) or f"{ad} yazıları."
-        self.liste_sayfasi(yol=f"kategori/{k}/", ust="Kategori", baslik_h1=ad, acik=f"{acik} {len(liste)} yazı.", liste=liste, aktif=k, ad_kirinti=ad,
-                           title=f'{ad} · {self.ay["site_adi"]} Seyahat Blogu')
+        """Konu kategorisi sayfası: renkli giriş, sayılar, görsel mozaik, ülke filtresi, öne çıkan yazı, ızgara, haritalı yazılardaki duraklar."""
+        ay, K = self.ay, self.konu[k]
+        liste = [y for y in self.yazilar if k in y["katlar"]]
+        yol = f"kategori/{k}/"
+        renk = K["renk"]
+        ulkeler = {}
+        for y in liste:
+            if y["dest"]:
+                ulkeler.setdefault(slugla(y["dest"]), [y["dest"], 0])[1] += 1
+        duraklar = []
+        for y in liste:
+            H = y["v"].get("harita") if not y["kendi"] else None
+            if H and H.get("duraklar") and not H.get("cikis"):
+                for s in H["duraklar"]:
+                    duraklar.append((s, y, H.get("sehir") or (y["konum"] or "").split(",")[0]))
+        mozaik = "".join(f'<a href="{self.yol("blog/" + y["slug"] + "/")}" tabindex="-1" aria-hidden="true">{self.resim(y)}</a>' for y in [x for x in liste if x["kucuk"] or x["kapak"]][:3])
+        sayilar = f'<li><b>{len(liste)}</b> yazı</li>' + (f'<li><b>{len(ulkeler)}</b> ülke</li>' if ulkeler else "") + (f'<li><b>{len(duraklar)}</b> durak</li>' if duraklar else "")
+        filtre = ""
+        if len(ulkeler) > 1:
+            filtre = '<div class="filtre" role="group" aria-label="Ülkeye göre süz"><button type="button" class="on" data-u="">Hepsi</button>' + "".join(
+                f'<button type="button" data-u="{u}">{e(a_)} <span>{n}</span></button>' for u, (a_, n) in sorted(ulkeler.items(), key=lambda x: -x[1][1])) + "</div>"
+        durak_html = ""
+        if duraklar:
+            gm = lambda q: "https://www.google.com/maps/search/?api=1&query=" + quote(q)
+            durak_html = f'''<section aria-labelledby="duraklar-b" class="konu-duraklar"><h2 id="duraklar-b" class="bolum">{e(K.get("duraklar", "Duraklar"))}</h2>
+<ol class="duraklar">{"".join(f'''<li data-ulke="{e(slugla(y["dest"] or ""))}"><span class="no">{i + 1}</span>
+<div><h3 class="dad">{e(s["ad"])}</h3>{f'<span class="det">{e(s["etiket"])}</span>' if s.get("etiket") else ""}<p class="dmet">{e(s.get("metin", ""))} <a class="kaynak" href="{self.yol("blog/" + y["slug"] + "/")}">{e(y["baslik"])} →</a></p></div>
+<a class="git" target="_blank" rel="noopener" href="{e(gm(s["ad"] + ", " + sehir))}">Haritada aç ↗</a></li>''' for i, (s, y, sehir) in enumerate(duraklar))}</ol></section>'''
+        diger = "".join(f'<a href="{self.yol("kategori/" + kk + "/")}" style="--tema:{self.renk(kk)}"><i></i>{e(a_)} <span>{n}</span></a>' for kk, (a_, n) in self.kategoriler if kk != k)
+        krt, ks = self.kirinti([("Ana sayfa", ""), (ad, yol)])
+        govde = f"""{krt}
+<section class="konu-giris">
+  <div>
+    <p class="k">Kategori · {e(ad)}</p>
+    <h1>{e(K.get("h1", ad))}</h1>
+    <p class="alt">{e(K["aciklama"])}</p>
+    <ul class="sayilar">{sayilar}</ul>
+  </div>
+  <div class="mozaik n{min(3, len(liste))}">{mozaik}</div>
+</section>
+{filtre}
+{self.kart(liste[0], buyuk=True)}
+{f'<section aria-labelledby="hepsi" class="konu-liste"><h2 id="hepsi" class="bolum">Tüm {e(ad.lower())} yazıları</h2>{self.izgara(liste[1:])}</section>' if len(liste) > 1 else ""}
+{durak_html}
+{f'<section aria-labelledby="diger"><h2 id="diger" class="bolum">Diğer kategoriler</h2><div class="ulkeler konu-cipler">{diger}</div></section>' if diger else ""}
+{'''<script>(function(){var f=document.querySelector('.filtre');if(!f)return;f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;f.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});var u=b.dataset.u;document.querySelectorAll('[data-ulke]').forEach(function(k){k.hidden=!!u&&k.dataset.ulke!==u})})})();</script>''' if filtre else ""}"""
+        acik = f'{K["aciklama"]} {len(liste)} yazı' + (f', {len(ulkeler)} ülke' if ulkeler else "") + "."
+        sema = [ks, {"@context": "https://schema.org", "@type": "CollectionPage", "name": K.get("h1", ad), "description": acik, "url": self.tam(yol), "inLanguage": "tr-TR",
+                     "isPartOf": {"@id": self.tam("#site")}, "about": {"@type": "Thing", "name": ad},
+                     "mainEntity": {"@type": "ItemList", "numberOfItems": len(liste), "itemListElement": [
+                         {"@type": "ListItem", "position": i + 1, "url": self.tam("blog/" + y["slug"] + "/"), "name": y["baslik"]} for i, y in enumerate(liste)]}}]
+        y0 = liste[0]
+        self.yaz(yol + "index.html", self.sayfa(yol=yol, baslik=f'{K.get("h1", ad).capitalize()} · {ay["site_adi"]}', aciklama=kisalt(acik, 158), govde=govde, sema=sema,
+                                                aktif=k, tema=renk, gorsel=y0["kapak"], gorsel_wh=y0["kapak_wh"], gorsel_alt=y0["kapak_alt"], sitemap=(y0["guncel"], None, None)))
 
     def destinasyon(self, k, ad):
         liste = [y for y in self.yazilar if y["dest"] and slugla(y["dest"]) == k]
@@ -485,7 +566,7 @@ class Site:
             gruplar.setdefault(f'{AYLAR[y["tarih"].month - 1]} {y["tarih"].year}' if y["tarih"] else "Daha eski", []).append(y)
         for ay_ad, liste in gruplar.items():
             h += f'<h2 class="bolum">{e(ay_ad)}</h2><ul class="arsiv">' + "".join(
-                f'<li><time datetime="{y["tarih"].isoformat() if y["tarih"] else ""}">{y["tarih"].day if y["tarih"] else ""}</time><a href="{self.yol("blog/" + y["slug"] + "/")}">{e(y["baslik"])}</a><span>{e(y["seri"])}{" · " + e(y["konum"]) if y["konum"] else ""}</span></li>'
+                f'<li><time datetime="{y["tarih"].isoformat() if y["tarih"] else ""}">{y["tarih"].day if y["tarih"] else ""}</time><a href="{self.yol("blog/" + y["slug"] + "/")}">{e(y["baslik"])}</a><span>{e(y["konu"])}{" · " + e(y["konum"]) if y["konum"] else ""}</span></li>'
                 for y in liste) + "</ul>"
         govde = f'{krt}<section class="giris kucuk"><p class="k">Arşiv</p><h1>Tüm yazılar</h1><p class="alt">{len(self.yazilar)} yazı, en yeniden eskiye.</p></section>{h}'
         self.yaz("arsiv/index.html", self.sayfa(yol="arsiv/", baslik=f"Tüm yazılar · {self.ay['site_adi']} Seyahat Blogu", aciklama=f"{self.ay['site_adi']} seyahat blogundaki tüm yazılar, tarihe göre.",
@@ -512,7 +593,7 @@ class Site:
 
     def makale_sema(self, y, yol, acik, kelime=None):
         m = {"@context": "https://schema.org", "@type": "BlogPosting", "@id": self.tam(yol + "#yazi"), "mainEntityOfPage": {"@type": "WebPage", "@id": self.tam(yol)},
-             "url": self.tam(yol), "headline": kisalt(y["baslik"], 110), "description": acik, "inLanguage": "tr-TR", "articleSection": y["seri"],
+             "url": self.tam(yol), "headline": kisalt(y["baslik"], 110), "description": acik, "inLanguage": "tr-TR", "articleSection": y["konular"], "genre": y["seri"],
              "author": self.kisi(), "publisher": {"@id": self.tam("hakkimda/#kisi")}, "isPartOf": {"@type": "Blog", "@id": self.tam("#blog"), "name": self.ay["site_adi"]}}
         if y["kapak"]:
             img = {"@type": "ImageObject", "url": y["kapak"]}
@@ -538,7 +619,7 @@ class Site:
         dest = f' · <a href="{self.yol("destinasyon/" + slugla(y["dest"]) + "/")}">{e(y["konum"])}</a>' if y["dest"] else (f" · {e(y['konum'])}" if y["konum"] else "")
         guncel = f' · Güncellendi: <time datetime="{y["guncel"].isoformat()}">{tarih_tr(y["guncel"])}</time>' if t and y["guncel"].date() > t.date() else ""
         return f"""<header class="rbas">
-  <p class="k"><a href="{self.yol("kategori/" + y["kat"] + "/")}">{e(y["seri"])}</a>{dest}</p>
+  <p class="k"><a href="{self.yol("kategori/" + y["kat"] + "/")}">{e(y["konu"])}</a> · {e(y["seri"])}{dest}</p>
   <h1>{e(y["baslik"])}</h1>
   {f'<p class="alt">{e(y["ozet"])}</p>' if y["ozet"] else ""}
   <p class="imza"><img src="{self.yol(ay["yazar"]["foto"])}" width="36" height="36" alt="" loading="lazy"><span><a href="{self.yol("hakkimda/")}" rel="author">{e(ay["yazar"]["ad"])}</a>{f' · <time datetime="{t.isoformat()}">{tarih_tr(t)}</time>' if t else ""}{guncel}{" · " + self.okuma(kelime) if kelime else ""}</span></p>
@@ -552,7 +633,7 @@ class Site:
     def ek_meta(self, y):
         t = y["tarih"]
         return (f'<meta property="article:published_time" content="{t.isoformat()}"><meta property="article:modified_time" content="{y["guncel"].isoformat()}">' if t else "") + \
-               f'<meta property="article:author" content="{self.tam("hakkimda/")}"><meta property="article:section" content="{e(y["seri"])}">' + \
+               f'<meta property="article:author" content="{self.tam("hakkimda/")}"><meta property="article:section" content="{e(y["konu"])}">' + \
                "".join(f'<meta property="article:tag" content="{e(x)}">' for x in y["etiketler"][:6]) + \
                f'<link rel="alternate" type="text/markdown" title="Markdown" href="{self.tam("blog/" + y["slug"] + "/index.md")}">'
 
@@ -612,7 +693,7 @@ class Site:
              "## Yazılar", ""]
         s += [f"- [{y['baslik']}]({self.tam('blog/' + y['slug'] + '/index.md')}): {aciklama(y)}" for y in Y]
         s += ["", "## Ülkeler", ""] + [f"- [{ad}]({self.tam('destinasyon/' + k + '/')}): {n} yazı" for k, (ad, n) in self.destinasyonlar]
-        s += ["", "## Kategoriler", ""] + [f"- [{ad}]({self.tam('kategori/' + k + '/')}): {ay.get('kategoriler', {}).get(ad, '')}".rstrip(": ") for k, (ad, n) in self.kategoriler]
+        s += ["", "## Kategoriler", ""] + [f"- [{ad}]({self.tam('kategori/' + k + '/')}): {self.konu[k]['aciklama']}" for k, (ad, n) in self.kategoriler]
         s += ["", "## Optional", "", f"- [Hakkımda]({self.tam('hakkimda/')}): {ay['yazar'].get('bilgi', '')}",
               f"- [Tüm yazılar (JSON)]({self.tam('api/yazilar.json')})", f"- [JSON Feed]({self.tam('feed.json')})", f"- [RSS]({self.tam('feed.xml')})",
               f"- [Site haritası]({self.tam('sitemap.xml')})", f"- [Instagram]({ay['yazar']['instagram']})"]
@@ -623,7 +704,7 @@ class Site:
         oge = lambda y: {k: v for k, v in {
             "id": self.tam("blog/" + y["slug"] + "/"), "url": self.tam("blog/" + y["slug"] + "/"), "title": y["baslik"], "summary": aciklama(y),
             "content_text": md[y["slug"]], "image": y["kapak"], "date_published": y["tarih"].isoformat() if y["tarih"] else None,
-            "date_modified": y["guncel"].isoformat() if y["guncel"] else None, "tags": [y["seri"]] + y["etiketler"], "language": "tr"}.items() if v}
+            "date_modified": y["guncel"].isoformat() if y["guncel"] else None, "tags": y["konular"] + [y["seri"]] + y["etiketler"], "language": "tr"}.items() if v}
         self.yaz("feed.json", json.dumps({"version": "https://jsonfeed.org/version/1.1", "title": f"{ay['site_adi']} · {ay.get('site_turu', '')}",
                                           "home_page_url": self.url, "feed_url": self.tam("feed.json"), "description": ay["aciklama"], "language": "tr",
                                           "icon": self.tam("site/img/ikon-512.png"), "favicon": self.tam("site/img/favicon-32.png"),
@@ -633,7 +714,7 @@ class Site:
         # Tüm yazılar: yapılandırılmış veri
         def kayit(y):
             k = {"slug": y["slug"], "url": self.tam("blog/" + y["slug"] + "/"), "markdown": self.tam("blog/" + y["slug"] + "/index.md"), "baslik": y["baslik"],
-                 "ozet": y["ozet"] or None, "aciklama": aciklama(y), "kategori": y["seri"], "kategori_url": self.tam("kategori/" + y["kat"] + "/"),
+                 "ozet": y["ozet"] or None, "aciklama": aciklama(y), "kategori": y["konular"], "tur": y["seri"], "kategori_url": self.tam("kategori/" + y["kat"] + "/"),
                  "konum": y["konum"] or None, "ulke": y["dest"], "ulke_url": self.tam("destinasyon/" + slugla(y["dest"]) + "/") if y["dest"] else None,
                  "yayin": y["tarih"].isoformat() if y["tarih"] else None, "guncelleme": y["guncel"].isoformat() if y["guncel"] else None,
                  "kapak": y["kapak"], "video": y["video"], "gorseller": y["slaytlar"] or None, "etiketler": y["etiketler"] or None,
@@ -705,7 +786,7 @@ class Site:
         if v.get("soru"):
             parcalar.append(f'<p class="soru">{e(v["soru"])}</p>')
 
-        krt, ks = self.kirinti([("Ana sayfa", ""), (y["seri"], f'kategori/{y["kat"]}/'), (y["baslik"], yol)])
+        krt, ks = self.kirinti([("Ana sayfa", ""), (y["konu"], f'kategori/{y["kat"]}/'), (y["baslik"], yol)])
         govde = f"""{krt}
 <article class="yazi-sayfa">
 {self.yazi_basligi(y)}
@@ -734,8 +815,9 @@ class Site:
         baslik = f'{y["baslik"]} · {y["konum"]}' if y["konum"] and y["konum"].split(",")[0].lower() not in y["baslik"].lower() else y["baslik"]
         if len(baslik) > 58:
             baslik = y["baslik"]
+        baslik = y["seo_baslik"] or baslik
         self.yaz(yol + "index.html", self.sayfa(yol=yol, baslik=f"{baslik} | {ay['kisa_ad']}", aciklama=acik, govde=govde, gorsel=y["kapak"], gorsel_wh=y["kapak_wh"],
-                                               gorsel_alt=y["kapak_alt"], tur="article", ek_bas=self.ek_meta(y) + ek_bas, sema=[ks, m], aktif=y["kat"], lcp=lcp,
+                                               gorsel_alt=y["kapak_alt"], tur="article", ek_bas=self.ek_meta(y) + ek_bas, sema=[ks, m], aktif=y["kat"], lcp=lcp, tema=self.renk(y["kat"]),
                                                sitemap=(y["guncel"], y["kapak"], vid)))
 
     def markdown_html(self, metin):
@@ -769,7 +851,7 @@ class Site:
         if len(toc) >= 3:
             icindekiler = '<nav class="icindekiler" aria-label="İçindekiler"><p class="k">İçindekiler</p><ol>' + "".join(
                 f'<li><a href="#{t["id"]}">{e(html.unescape(t["name"]))}</a></li>' for t in toc) + "</ol></nav>"
-        krt, ks = self.kirinti([("Ana sayfa", ""), (y["seri"], f'kategori/{y["kat"]}/'), (y["baslik"], yol)])
+        krt, ks = self.kirinti([("Ana sayfa", ""), (y["konu"], f'kategori/{y["kat"]}/'), (y["baslik"], yol)])
         kapak = ""
         if y["kapak"]:
             boy = f' width="{y["kapak_wh"][0]}" height="{y["kapak_wh"][1]}"' if y["kapak_wh"] else ""
@@ -785,8 +867,8 @@ class Site:
 </article>
 {self.yazi_sonu(y)}"""
         m = self.makale_sema(y, yol, acik, kelime)
-        self.yaz(yol + "index.html", self.sayfa(yol=yol, baslik=f"{y['baslik']} | {ay['kisa_ad']}", aciklama=acik, govde=govde, gorsel=y["kapak"], gorsel_wh=y["kapak_wh"],
-                                               gorsel_alt=y["kapak_alt"], tur="article", ek_bas=self.ek_meta(y), sema=[ks, m], aktif=y["kat"], lcp=y["kapak"],
+        self.yaz(yol + "index.html", self.sayfa(yol=yol, baslik=f"{y['seo_baslik'] or y['baslik']} | {ay['kisa_ad']}", aciklama=acik, govde=govde, gorsel=y["kapak"], gorsel_wh=y["kapak_wh"],
+                                               gorsel_alt=y["kapak_alt"], tur="article", ek_bas=self.ek_meta(y), sema=[ks, m], aktif=y["kat"], lcp=y["kapak"], tema=self.renk(y["kat"]),
                                                sitemap=(y["guncel"], y["kapak"], None)))
 
     # ----- ekler -----
@@ -853,7 +935,7 @@ class Site:
             yeni = [y for y in Y if y["guncel"] and timedelta(0) <= simdi - y["guncel"] <= timedelta(minutes=75)]
             urller = [self.tam("blog/" + y["slug"] + "/") for y in yeni]
             if urller:
-                urller += [self.url] + sorted({self.tam(f"kategori/{y['kat']}/") for y in yeni})
+                urller += [self.url] + sorted({self.tam(f"kategori/{k}/") for y in yeni for k in y["katlar"]})
             Path(indexnow_dosya).write_text("\n".join(urller), encoding="utf-8")
 
 
