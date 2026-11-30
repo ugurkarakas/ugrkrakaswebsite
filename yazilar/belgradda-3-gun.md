@@ -58,21 +58,19 @@ Güne şehrin buluşma noktası **Cumhuriyet Meydanı** (Trg Republike) ile baş
 
 Buradan şehrin ana yaya caddesi **Knez Mihailova**'ya gir; 19. yüzyıldan kalma binalar, kitapçılar ve kafeler arasında yürüyerek kaleye kadar ulaşırsın. Ara sokaklara da göz at; eski şehirde süslü cepheli, kubbeli köşe binalarına sık rastlarsın.
 
-![Belgrad'da Kneza Sime Markovića Sokağı'nda kubbeli, süslü cepheli sarı köşe binası](/gorseller/belgrad-kneza-sime-markovica-kubbeli-bina.jpg "Kneza Sime Markovića Sokağı'nda kubbeli köşe binası")
-
 ### Öğleden sonra: Belgrad Kalesi ve Kalemegdan Parkı
 
 **Belgrad Kalesi** şehrin hem en eski hem en sevilen yeri. Surlar, kapılar ve parkın içindeki küçük **Ružica Kilisesi** için birkaç saat ayır. Kale, iki nehrin birleştiği beyaz kayalığın üzerinde yüzyıllar boyunca defalarca yıkılıp yeniden yapılmış; her köşesinde başka bir dönemin izi var.
 
+![Kalemegdan surlarından Sava ile Tuna'nın birleştiği yerin sisli manzarası](/gorseller/belgrad-kalemegdan-sava-tuna-manzarasi.jpg "Kalemegdan surlarından Sava ve Tuna manzarası")
+
 ![Belgrad Kalesi'nin içinde, parkla çevrili beyaz tarihi bina](/gorseller/belgrad-kalesi-tarihi-bina.jpg "Belgrad Kalesi'nin içinde tarihi bir bina")
+
+![Belgrad'da Kneza Sime Markovića Sokağı'nda kubbeli, süslü cepheli sarı köşe binası](/gorseller/belgrad-kneza-sime-markovica-kubbeli-bina.jpg "Kaleye yakın Kneza Sime Markovića Sokağı")
 
 ### Akşam: Pobednik'te gün batımı, Skadarlija'da yemek
 
-Gün batımına doğru **Pobednik (Zafer) Anıtı**'nın önüne geç. Sava ile Tuna'nın kavuştuğu manzara buradan en güzel görünüyor ve akşamları Belgradlılar da burada toplanıyor.
-
-![Kalemegdan surlarından Sava ile Tuna'nın birleştiği yerin sisli manzarası](/gorseller/belgrad-kalemegdan-sava-tuna-manzarasi.jpg "Kalemegdan surlarından Sava ve Tuna manzarası")
-
-Akşam yemeği için yürüyerek **Skadarlija**'ya in: Arnavut kaldırımlı bu bohem sokak geleneksel Sırp lokantaları (kafana) ve masalar arasında dolaşan müzisyenleriyle şehrin en keyifli akşam adresi.
+Gün batımına doğru **Pobednik (Zafer) Anıtı**'nın önüne geç. Sava ile Tuna'nın kavuştuğu manzara buradan en güzel görünüyor ve akşamları Belgradlılar da burada toplanıyor. Akşam yemeği için yürüyerek **Skadarlija**'ya in: Arnavut kaldırımlı bu bohem sokak geleneksel Sırp lokantaları (kafana) ve masalar arasında dolaşan müzisyenleriyle şehrin en keyifli akşam adresi.
 
 ## 2. gün: Yugoslavya Müzesi, Aziz Sava ve Tesla
 
@@ -121,9 +119,9 @@ Sırp mutfağı ızgara ve hamur işi ağırlıklı, porsiyonlar büyük. Listen
 
 ### Vize ve giriş
 
-Türk vatandaşları Sırbistan'a turistik ziyaret için **vizesiz** girebiliyor; kalış süresi ilk girişten itibaren 6 ayda toplam 90 günü geçmemeli. Yeni tip çipli kimlik kartıyla giriş yapılabildiği de yazılıyor, ancak Dışişleri Bakanlığı'nın sayfasında bu belirtilmiyor; en garantisi **pasaportla** gitmek.
-
 ![Belgrad'da Kneza Miloša Caddesi üzerindeki Türkiye Büyükelçiliği binası](/gorseller/belgrad-turkiye-buyukelciligi-kneza-milosa.jpg "Türkiye'nin Belgrad Büyükelçiliği, Kneza Miloša Caddesi")
+
+Türk vatandaşları Sırbistan'a turistik ziyaret için **vizesiz** girebiliyor; kalış süresi ilk girişten itibaren 6 ayda toplam 90 günü geçmemeli. Yeni tip çipli kimlik kartıyla giriş yapılabildiği de yazılıyor, ancak Dışişleri Bakanlığı'nın sayfasında bu belirtilmiyor; en garantisi **pasaportla** gitmek.
 
 ### Havalimanından şehre
 

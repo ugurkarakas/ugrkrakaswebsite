@@ -854,6 +854,14 @@ class Site:
         h = re.sub(r"<img [^>]*>", img, h)
         h = re.sub(r'<p>(<img [^>]*?title="([^"]*)"[^>]*>)</p>', r"<figure>\1<figcaption>\2</figcaption></figure>", h)
         h = re.sub(r"<p>(<img [^>]*>)</p>", r"<figure>\1</figure>", h)
+        # Art arda üç görsel: mozaik (ilki büyük, diğer ikisi yanında üst üste); iki görsel yan yana (ikili);
+        # tek görseller sırayla sağa/sola, yazı yanından akar.
+        h = re.sub(r"<figure>((?:(?!</figure>).)*)</figure>\s*<figure>((?:(?!</figure>).)*)</figure>\s*<figure>((?:(?!</figure>).)*)</figure>",
+                   r'<div class="uclu"><figure class="cift">\1</figure><figure class="cift">\2</figure><figure class="cift">\3</figure></div>', h, flags=re.S)
+        h = re.sub(r"<figure>((?:(?!</figure>).)*)</figure>\s*<figure>((?:(?!</figure>).)*)</figure>",
+                   r'<div class="ikili"><figure class="cift">\1</figure><figure class="cift">\2</figure></div>', h, flags=re.S)
+        sira = iter(range(10**6))
+        h = re.sub(r"<figure>", lambda m: f'<figure class="yan {"sag" if next(sira) % 2 == 0 else "sol"}">', h)
         h = re.sub(r'<a href="(https?://(?!' + re.escape(urlparse(self.url).netloc) + r')[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', h)
         return h, md.toc_tokens
 
@@ -904,7 +912,8 @@ class Site:
 {self.cta()}
 </article>
 {self.yazi_sonu(y)}
-{f'<script src="{self.yol("site/harita.js")}?v={self.surum}" defer></script>' if y["duraklar"] else ""}"""
+{f'<script src="{self.yol("site/harita.js")}?v={self.surum}" defer></script>' if y["duraklar"] else ""}
+{f'<script src="{self.yol("site/buyut.js")}?v={self.surum}" defer></script>' if "<figure" in govde_html else ""}"""
         m = self.makale_sema(y, yol, acik, kelime)
         if y["duraklar"]:
             m["mentions"] = [{"@type": "Place", "name": s["ad"], "geo": {"@type": "GeoCoordinates", "latitude": s["konum"][1], "longitude": s["konum"][0]},
