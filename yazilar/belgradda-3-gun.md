@@ -50,15 +50,29 @@ Bu rota şehri üç bölgeye ayırıyor: ilk gün eski şehir ve kale, ikinci g�
 
 ### Sabah: Cumhuriyet Meydanı ve Knez Mihailova
 
-Güne şehrin buluşma noktası **Cumhuriyet Meydanı** (Trg Republike) ile başla. Ulusal Müze ve Ulusal Tiyatro meydanın iki yanında duruyor. Buradan şehrin ana yaya caddesi **Knez Mihailova**'ya gir; 19. yüzyıldan kalma binalar, kitapçılar ve kafeler arasında yürüyerek kaleye kadar ulaşırsın.
+Güne şehrin buluşma noktası **Cumhuriyet Meydanı** (Trg Republike) ile başla. Ulusal Müze ve Ulusal Tiyatro meydanın iki yanında duruyor. Vaktin varsa **Ulusal Müze**'ye de gir: Roma dönemi heykellerinden 19. yüzyıl tablolarına kadar geniş bir koleksiyonu var.
+
+![Sırbistan Ulusal Müzesi'nde Roma dönemi mermer heykelleri](/gorseller/belgrad-ulusal-muze-roma-heykelleri.jpg "Ulusal Müze'de Roma dönemi heykelleri")
+
+![Sırbistan Ulusal Müzesi'nde altın çerçeveli 19. yüzyıl tablosu](/gorseller/belgrad-ulusal-muze-tablo.jpg "Ulusal Müze'nin resim galerisinden")
+
+Buradan şehrin ana yaya caddesi **Knez Mihailova**'ya gir; 19. yüzyıldan kalma binalar, kitapçılar ve kafeler arasında yürüyerek kaleye kadar ulaşırsın. Ara sokaklara da göz at; eski şehirde süslü cepheli, kubbeli köşe binalarına sık rastlarsın.
+
+![Belgrad'da Kneza Sime Markovića Sokağı'nda kubbeli, süslü cepheli sarı köşe binası](/gorseller/belgrad-kneza-sime-markovica-kubbeli-bina.jpg "Kneza Sime Markovića Sokağı'nda kubbeli köşe binası")
 
 ### Öğleden sonra: Belgrad Kalesi ve Kalemegdan Parkı
 
 **Belgrad Kalesi** şehrin hem en eski hem en sevilen yeri. Surlar, kapılar ve parkın içindeki küçük **Ružica Kilisesi** için birkaç saat ayır. Kale, iki nehrin birleştiği beyaz kayalığın üzerinde yüzyıllar boyunca defalarca yıkılıp yeniden yapılmış; her köşesinde başka bir dönemin izi var.
 
+![Belgrad Kalesi'nin içinde, parkla çevrili beyaz tarihi bina](/gorseller/belgrad-kalesi-tarihi-bina.jpg "Belgrad Kalesi'nin içinde tarihi bir bina")
+
 ### Akşam: Pobednik'te gün batımı, Skadarlija'da yemek
 
-Gün batımına doğru **Pobednik (Zafer) Anıtı**'nın önüne geç. Sava ile Tuna'nın kavuştuğu manzara buradan en güzel görünüyor ve akşamları Belgradlılar da burada toplanıyor. Akşam yemeği için yürüyerek **Skadarlija**'ya in: Arnavut kaldırımlı bu bohem sokak geleneksel Sırp lokantaları (kafana) ve masalar arasında dolaşan müzisyenleriyle şehrin en keyifli akşam adresi.
+Gün batımına doğru **Pobednik (Zafer) Anıtı**'nın önüne geç. Sava ile Tuna'nın kavuştuğu manzara buradan en güzel görünüyor ve akşamları Belgradlılar da burada toplanıyor.
+
+![Kalemegdan surlarından Sava ile Tuna'nın birleştiği yerin sisli manzarası](/gorseller/belgrad-kalemegdan-sava-tuna-manzarasi.jpg "Kalemegdan surlarından Sava ve Tuna manzarası")
+
+Akşam yemeği için yürüyerek **Skadarlija**'ya in: Arnavut kaldırımlı bu bohem sokak geleneksel Sırp lokantaları (kafana) ve masalar arasında dolaşan müzisyenleriyle şehrin en keyifli akşam adresi.
 
 ## 2. gün: Yugoslavya Müzesi, Aziz Sava ve Tesla
 
@@ -109,6 +123,8 @@ Sırp mutfağı ızgara ve hamur işi ağırlıklı, porsiyonlar büyük. Listen
 
 Türk vatandaşları Sırbistan'a turistik ziyaret için **vizesiz** girebiliyor; kalış süresi ilk girişten itibaren 6 ayda toplam 90 günü geçmemeli. Yeni tip çipli kimlik kartıyla giriş yapılabildiği de yazılıyor, ancak Dışişleri Bakanlığı'nın sayfasında bu belirtilmiyor; en garantisi **pasaportla** gitmek.
 
+![Belgrad'da Kneza Miloša Caddesi üzerindeki Türkiye Büyükelçiliği binası](/gorseller/belgrad-turkiye-buyukelciligi-kneza-milosa.jpg "Türkiye'nin Belgrad Büyükelçiliği, Kneza Miloša Caddesi")
+
 ### Havalimanından şehre
 
 Nikola Tesla Havalimanı şehir merkezine yaklaşık 18 km uzaklıkta. Seçenekler:
@@ -123,7 +139,11 @@ Para birimi Sırp dinarı (RSD). Şehirde kart yaygın ama bazı müzeler ve kü
 
 ### Ne zaman gidilir?
 
-İlkbahar ve sonbahar yürüyerek gezmek için en rahat mevsimler. Yazın nehir kıyıları ve Ada Ciganlija canlanır; kışın ise şehir sakin, Kalemegdan'da gün batımı erken ve yine çok güzel.
+İlkbahar ve sonbahar yürüyerek gezmek için en rahat mevsimler. Yazın nehir kıyıları ve Ada Ciganlija canlanır; kışın ise şehir sakin, Kalemegdan'da gün batımı erken ve yine çok güzel. Aralıkta ise şehir yılbaşı ışıkları ve süslemeleriyle bambaşka bir havaya bürünüyor.
+
+![Belgrad'da ışıklı ağaçlar arasında beyaz ahşap evlerden oluşan yılbaşı köyü](/gorseller/belgrad-yilbasi-koyu.jpg "Aralıkta ışıl ışıl bir yılbaşı köyü")
+
+![Belgrad'daki yılbaşı köyünde Noel Baba ile hatıra fotoğrafı](/gorseller/belgrad-yilbasi-noel-baba.jpg "Yılbaşı köyünde Noel Baba ile")
 
 **2027 notu:** Belgrad 15 Mayıs - 15 Ağustos 2027 arasında **Expo 2027**'ye ev sahipliği yapacak. Fuar alanı havalimanının hemen yanında, Surčin'de. Bu tarihlerde gideceksen konaklamayı erken ayarla.
 
