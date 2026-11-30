@@ -312,6 +312,7 @@ class Site:
 {f'<meta name="google-site-verification" content="{e(dg["google"])}">' if dg.get("google") else ""}{f'<meta name="msvalidate.01" content="{e(dg["bing"])}">' if dg.get("bing") else ""}{f'<meta name="yandex-verification" content="{e(dg["yandex"])}">' if dg.get("yandex") else ""}
 <meta name="theme-color" content="#ffffff">
 <link rel="alternate" type="application/rss+xml" title="{e(ay["site_adi"])}" href="{self.tam("feed.xml")}">
+<link rel="alternate" type="application/feed+json" title="{e(ay["site_adi"])}" href="{self.tam("feed.json")}">
 <link rel="preconnect" href="{e("https://" + urlparse(ay["veri_url"]).netloc)}">
 <link rel="preload" href="{self.yol("site/font/inter-SemiBold.woff2")}" as="font" type="font/woff2" crossorigin>
 {f'<link rel="preload" as="image" href="{e(lcp)}" fetchpriority="high">' if lcp else ""}
@@ -335,7 +336,7 @@ class Site:
 </main>
 <footer><div class="kap">
   <p class="f-ad"><b>{e(ay["site_adi"])}</b> · {e(ay["slogan"])}</p>
-  <nav aria-label="Alt menü"><a href="{self.yol("hakkimda/")}">Hakkımda</a><a href="{self.yol("destinasyon/")}">Ülkeler</a><a href="{self.yol("arsiv/")}">Arşiv</a><a href="{self.tam("feed.xml")}">RSS</a><a href="{e(ay["yazar"]["instagram"])}" rel="noopener me">Instagram</a></nav>
+  <nav aria-label="Alt menü"><a href="{self.yol("hakkimda/")}">Hakkımda</a><a href="{self.yol("destinasyon/")}">Ülkeler</a><a href="{self.yol("arsiv/")}">Arşiv</a><a href="{self.tam("feed.xml")}">RSS</a><a href="{self.tam("llms.txt")}">llms.txt</a><a href="{e(ay["yazar"]["instagram"])}" rel="noopener me">Instagram</a></nav>
   <p>© {datetime.now(TR).year} {e(ay["yazar"]["ad"])} · Harita verisi © OpenStreetMap katkıcıları, OpenFreeMap</p>
 </div></footer>
 </body>
@@ -552,7 +553,98 @@ class Site:
         t = y["tarih"]
         return (f'<meta property="article:published_time" content="{t.isoformat()}"><meta property="article:modified_time" content="{y["guncel"].isoformat()}">' if t else "") + \
                f'<meta property="article:author" content="{self.tam("hakkimda/")}"><meta property="article:section" content="{e(y["seri"])}">' + \
-               "".join(f'<meta property="article:tag" content="{e(x)}">' for x in y["etiketler"][:6])
+               "".join(f'<meta property="article:tag" content="{e(x)}">' for x in y["etiketler"][:6]) + \
+               f'<link rel="alternate" type="text/markdown" title="Markdown" href="{self.tam("blog/" + y["slug"] + "/index.md")}">'
+
+    # ----- yapay zekâ ve makine okunur içerik -----
+    def yazi_md(self, y):
+        """Yazının sade Markdown hali (llms-full.txt, blog/<slug>/index.md, api)."""
+        ay = self.ay
+        sat = [f"# {y['baslik']}", ""]
+        if y["ozet"]:
+            sat += [f"> {tek(y['ozet'])}", ""]
+        bilgi = [f"Yazar: {ay['yazar']['ad']}"]
+        if y["tarih"]:
+            bilgi.append(f"Yayın: {y['tarih'].date().isoformat()}")
+            if y["guncel"].date() > y["tarih"].date():
+                bilgi.append(f"Güncelleme: {y['guncel'].date().isoformat()}")
+        bilgi += [f"Kategori: {y['seri']}"] + ([f"Konum: {y['konum']}"] if y["konum"] else []) + [f"Adres: {self.tam('blog/' + y['slug'] + '/')}"]
+        sat += ["- " + b for b in bilgi] + [""]
+        if y["kendi"]:
+            govde = re.sub(r"\]\(<?(/gorseller/[^)>\s]+)>?", lambda m: "](" + self.gor.url(m.group(1)) + "", str(y["kendi"].get("body") or "")).strip()
+            sat += [govde, ""]
+        else:
+            v = y["v"]
+            H = v.get("harita")
+            if H and H.get("duraklar"):
+                sat += [f"## {len(H['duraklar'])} durak", ""]
+                for i, s in enumerate(H["duraklar"]):
+                    ek = f" ({s['etiket']})" if s.get("etiket") else ""
+                    sat.append(f"{i + 1}. **{s['ad']}**{ek}: {s.get('metin', '')} [{s['konum'][1]}, {s['konum'][0]}]")
+                sat.append("")
+            for tur_, m in paragraflar(v):
+                if tur_ == "h":
+                    sat += [f"## {m}", ""]
+                elif tur_ == "ol":
+                    sat += [f"{i + 1}. {x}" for i, x in enumerate(m)] + [""]
+                elif tur_ == "ul":
+                    sat += [f"- {x}" for x in m] + [""]
+                else:
+                    sat += [m, ""]
+            if v.get("soru"):
+                sat += [v["soru"], ""]
+            if y["video"]:
+                sat += [f"Video: {y['video']}", ""]
+            if v.get("fotograf_kredisi"):
+                sat += [f"_{v['fotograf_kredisi']}_", ""]
+        return "\n".join(sat).strip() + "\n"
+
+    def makine_okunur(self):
+        ay, Y = self.ay, self.yazilar
+        md = {y["slug"]: self.yazi_md(y) for y in Y}
+        for y in Y:
+            self.yaz(f"blog/{y['slug']}/index.md", md[y["slug"]])
+
+        # llms.txt (llmstxt.org biçimi)
+        s = [f"# {ay['site_adi']} · {ay.get('site_turu', '')}".strip(), "", f"> {ay['aciklama']}", "",
+             f"{ay['yazar']['ad']} ({ay['yazar']['unvan'].lower()}) gezdiği yerleri, haritalı rotaları ve yoldan yazılarını Türkçe paylaşıyor. "
+             f"Her yazının sade Markdown hali yazı adresinin sonuna `index.md` eklenerek alınabilir; tüm metinler tek dosyada: {self.tam('llms-full.txt')}", "",
+             "## Yazılar", ""]
+        s += [f"- [{y['baslik']}]({self.tam('blog/' + y['slug'] + '/index.md')}): {aciklama(y)}" for y in Y]
+        s += ["", "## Ülkeler", ""] + [f"- [{ad}]({self.tam('destinasyon/' + k + '/')}): {n} yazı" for k, (ad, n) in self.destinasyonlar]
+        s += ["", "## Kategoriler", ""] + [f"- [{ad}]({self.tam('kategori/' + k + '/')}): {ay.get('kategoriler', {}).get(ad, '')}".rstrip(": ") for k, (ad, n) in self.kategoriler]
+        s += ["", "## Optional", "", f"- [Hakkımda]({self.tam('hakkimda/')}): {ay['yazar'].get('bilgi', '')}",
+              f"- [Tüm yazılar (JSON)]({self.tam('api/yazilar.json')})", f"- [JSON Feed]({self.tam('feed.json')})", f"- [RSS]({self.tam('feed.xml')})",
+              f"- [Site haritası]({self.tam('sitemap.xml')})", f"- [Instagram]({ay['yazar']['instagram']})"]
+        self.yaz("llms.txt", "\n".join(s) + "\n")
+        self.yaz("llms-full.txt", f"# {ay['site_adi']} · {ay.get('site_turu', '')}\n\n> {ay['aciklama']}\n\n" + "\n---\n\n".join(md[y["slug"]] for y in Y))
+
+        # JSON Feed 1.1
+        oge = lambda y: {k: v for k, v in {
+            "id": self.tam("blog/" + y["slug"] + "/"), "url": self.tam("blog/" + y["slug"] + "/"), "title": y["baslik"], "summary": aciklama(y),
+            "content_text": md[y["slug"]], "image": y["kapak"], "date_published": y["tarih"].isoformat() if y["tarih"] else None,
+            "date_modified": y["guncel"].isoformat() if y["guncel"] else None, "tags": [y["seri"]] + y["etiketler"], "language": "tr"}.items() if v}
+        self.yaz("feed.json", json.dumps({"version": "https://jsonfeed.org/version/1.1", "title": f"{ay['site_adi']} · {ay.get('site_turu', '')}",
+                                          "home_page_url": self.url, "feed_url": self.tam("feed.json"), "description": ay["aciklama"], "language": "tr",
+                                          "icon": self.tam("site/img/ikon-512.png"), "favicon": self.tam("site/img/favicon-32.png"),
+                                          "authors": [{"name": ay["yazar"]["ad"], "url": self.tam("hakkimda/"), "avatar": self.tam(ay["yazar"]["foto"])}],
+                                          "items": [oge(y) for y in Y[:50]]}, ensure_ascii=False, indent=1))
+
+        # Tüm yazılar: yapılandırılmış veri
+        def kayit(y):
+            k = {"slug": y["slug"], "url": self.tam("blog/" + y["slug"] + "/"), "markdown": self.tam("blog/" + y["slug"] + "/index.md"), "baslik": y["baslik"],
+                 "ozet": y["ozet"] or None, "aciklama": aciklama(y), "kategori": y["seri"], "kategori_url": self.tam("kategori/" + y["kat"] + "/"),
+                 "konum": y["konum"] or None, "ulke": y["dest"], "ulke_url": self.tam("destinasyon/" + slugla(y["dest"]) + "/") if y["dest"] else None,
+                 "yayin": y["tarih"].isoformat() if y["tarih"] else None, "guncelleme": y["guncel"].isoformat() if y["guncel"] else None,
+                 "kapak": y["kapak"], "video": y["video"], "gorseller": y["slaytlar"] or None, "etiketler": y["etiketler"] or None,
+                 "kaynak": "blog" if y["kendi"] else "instagram"}
+            H = y["v"].get("harita") if not y["kendi"] else None
+            if H and H.get("duraklar"):
+                k["duraklar"] = [{"ad": s["ad"], "aciklama": s.get("metin"), "etiket": s.get("etiket"), "enlem": s["konum"][1], "boylam": s["konum"][0]} for s in H["duraklar"]]
+            return {a: b for a, b in k.items() if b is not None}
+        self.yaz("api/yazilar.json", json.dumps({"site": ay["site_adi"], "url": self.url, "dil": "tr", "yazar": ay["yazar"]["ad"],
+                                                 "guncelleme": max((y["guncel"] for y in Y if y["guncel"]), default=None).isoformat() if Y else None,
+                                                 "adet": len(Y), "yazilar": [kayit(y) for y in Y]}, ensure_ascii=False, indent=1))
 
     def yazi(self, y):
         yol = f"blog/{y['slug']}/"
@@ -706,7 +798,7 @@ class Site:
 """)
         self.yaz("404.html", self.sayfa(yol="404.html", baslik=f"Sayfa bulunamadı · {ay['site_adi']}", aciklama=ay["aciklama"], index=False,
                                         govde=f'<section class="giris kucuk"><p class="k">404</p><h1>Bu sayfa bulunamadı</h1><p class="alt">Aradığın yazı taşınmış ya da henüz yayınlanmamış olabilir.</p><a class="btn" href="{self.yol()}">Son yazılara dön</a></section>{self.izgara(Y[:4])}'))
-        self.yaz("robots.txt", f"User-agent: *\nAllow: /\nDisallow: {self.yol('admin/')}\n\nSitemap: {self.tam('sitemap.xml')}\nSitemap: {self.tam('news-sitemap.xml')}\n")
+        self.yaz("robots.txt", f"# Arama motorları ve yapay zekâ tarayıcıları serbest. Yapay zekâ için özet: {self.tam('llms.txt')}\nUser-agent: *\nAllow: /\nDisallow: {self.yol('admin/')}\n\nSitemap: {self.tam('sitemap.xml')}\nSitemap: {self.tam('news-sitemap.xml')}\n")
         self.yaz("site.webmanifest", json.dumps({"name": f'{ay["site_adi"]} · {ay.get("site_turu", "")}', "short_name": ay["kisa_ad"], "lang": "tr", "start_url": self.yol(),
                                                  "display": "browser", "background_color": "#ffffff", "theme_color": "#ffffff",
                                                  "icons": [{"src": self.yol("site/img/apple-touch-icon.png"), "sizes": "180x180", "type": "image/png"},
@@ -810,6 +902,7 @@ def main():
     for y in yazilar:
         s.yazi(y)
     s.ekler(simdi, g.indexnow)
+    s.makine_okunur()
     print(f"{len(yazilar)} yazı ({len(kendi)} kendi), {len(s.kategoriler)} kategori, {len(s.destinasyonlar)} ülke -> {cikti}")
 
 

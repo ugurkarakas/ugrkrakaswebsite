@@ -49,6 +49,7 @@ Alan adı alınca:
 - Şema: WebSite, Blog, BlogPosting (yazar, tarih, güncellenme, görsel, konum, haritalı yazılarda koordinatlı duraklar, Reels'lerde VideoObject), BreadcrumbList, CollectionPage, ProfilePage, Person
 - Kategori, ülke (`destinasyon/<ülke>/`, tek yazılı olanlar dizine eklenmez), arşiv sayfaları; yazı sonunda yazar kutusu ve ilgili yazılar
 - `sitemap.xml` (görsel ve video uzantılı), `news-sitemap.xml` (son 2 gün), `feed.xml` (RSS), `robots.txt`, `site.webmanifest`
+- Yapay zekâ ve makineler için: `llms.txt` (site özeti + açıklamalı yazı listesi), `llms-full.txt` (tüm yazıların metni), her yazının Markdown hali `blog/<slug>/index.md`, `feed.json` (JSON Feed 1.1), `api/yazilar.json` (tüm yazılar, haritalı yazılarda durak koordinatlarıyla)
 - IndexNow (Bing, Yandex), Google / Bing / Yandex doğrulama kodları için `ayarlar.json` → `dogrulama`
 - Hız: statik HTML, görsel boyutları, LCP görseline öncelik, harita yalnızca görününce yüklenir
 
