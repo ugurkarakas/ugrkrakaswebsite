@@ -264,3 +264,29 @@ footer a:hover{color:var(--ink)}
 .lejant span{display:inline-flex;align-items:center;gap:7px}
 .lejant i{width:10px;height:10px;border-radius:50%}
 .makale .duraklar{font-size:16px;line-height:1.5}
+/* rota bölümü (kendi yazıları): gün sekmeleri + zaman çizelgesi gibi durak listesi */
+.rota .sekmeler{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding:2px}
+.rota .sekmeler::-webkit-scrollbar{display:none}
+.rota .sekmeler button{flex:none;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--cizgi);background:var(--zemin);color:var(--ink);font:inherit;font-size:15px;font-weight:600;padding:9px 16px;border-radius:99px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.rota .sekmeler button i{width:9px;height:9px;border-radius:50%;background:var(--g)}
+.rota .sekmeler button small{font-size:12px;font-weight:500;color:var(--ink3)}
+.rota .sekmeler button:hover{border-color:var(--ink3)}
+.rota .sekmeler button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:var(--zemin)}
+.rota .sekmeler button[aria-selected=true] small{color:inherit;opacity:.7}
+.rota .gunler{margin-top:22px;display:grid;gap:26px}
+.rota .gun-bas{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;letter-spacing:-.01em;margin:0 0 6px}
+.rota .gun-bas i{width:12px;height:12px;border-radius:50%;background:var(--g)}
+.rota .gun-bas span{font-size:13px;font-weight:500;color:var(--ink3)}
+.rota.tek-gun .gun-bas{display:none}
+.rota-liste{list-style:none;padding:0;margin:0}
+.rota-liste li{position:relative;display:grid;grid-template-columns:32px 1fr auto;gap:14px;align-items:start;padding:12px 10px 12px 0;border-radius:14px}
+.rota-liste li:not(:last-child)::before{content:"";position:absolute;left:15px;top:44px;bottom:-12px;border-left:2px dashed var(--cizgi)}
+.rota-liste .no{width:32px;height:32px;border-radius:50%;margin:0;position:relative;z-index:1;box-shadow:0 0 0 4px var(--zemin)}
+.rota-liste .dad{display:inline;font-size:17px;font-weight:600;letter-spacing:-.01em;margin:0}
+.rota-liste .det{font-size:12px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.rota-liste .dmet{font-size:15px;line-height:1.5;margin-top:3px}
+.rota-liste .islem{display:flex;gap:6px;margin-top:-1px}
+.rota-liste .islem a,.rota-liste .islem button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--gri);color:var(--ink2);border:0;cursor:pointer;transition:background .2s,color .2s}
+.rota-liste .islem a:hover,.rota-liste .islem button:hover{background:var(--ink);color:var(--zemin)}
+.pin.soluk{opacity:.3!important;filter:grayscale(.7)}
+@media (max-width:600px){.rota .sekmeler{gap:6px}.rota .sekmeler button{font-size:14px;padding:8px 12px;gap:6px}.rota .sekmeler button small{display:none}.rota-liste li{gap:11px;padding-right:0}.rota-liste .islem{flex-direction:column}.rota-liste .islem a,.rota-liste .islem button{width:34px;height:34px}.rota-liste .dad{font-size:16px}}

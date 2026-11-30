@@ -866,21 +866,49 @@ class Site:
         return h, md.toc_tokens
 
     def harita_bolumu(self, y, baslik="Haritadaki duraklar"):
-        """Kendi yazıları için harita + durak listesi (günlere göre renkli)."""
+        """Kendi yazıları için harita + durak listesi. Çok günlü rotada gün sekmeleri; numaralar her gün 1'den başlar."""
         D = y["duraklar"]
         gm = lambda q: "https://www.google.com/maps/search/?api=1&query=" + quote(q)
         gunler = sorted({s["gun"] for s in D if s["gun"]})
-        cizgiler = [[s["konum"] for s in D if s["gun"] == g] for g in gunler] if gunler else [[s["konum"] for s in D]]
-        veri = {"duraklar": [{"ad": s["ad"], "konum": s["konum"], "renk": s["renk"]} for s in D], "cizgiler": [c for c in cizgiler if len(c) > 1]}
-        lejant = "".join(f'<span><i style="background:{GUN_RENK[(g - 1) % len(GUN_RENK)]}"></i>{g}. gün</span>' for g in gunler) if len(gunler) > 1 else ""
-        return f"""<section aria-labelledby="duraklar-b" class="harita-bolum">
+        cok = len(gunler) > 1
+        gruplar = [(g, [(i, s) for i, s in enumerate(D) if s["gun"] == g]) for g in gunler] if cok else [(None, list(enumerate(D)))]
+        if cok and any(not s["gun"] for s in D):
+            gruplar.append((0, [(i, s) for i, s in enumerate(D) if not s["gun"]]))
+        no = {}
+        for g, ss in gruplar:
+            for n, (i, _) in enumerate(ss):
+                no[i] = n + 1
+        cizgi = [(g, [s["konum"] for _, s in ss]) for g, ss in gruplar]
+        cizgi = [(g, c) for g, c in cizgi if len(c) > 1]
+        veri = {"duraklar": [{"ad": s["ad"], "konum": s["konum"], "renk": s["renk"], "no": no[i], "gun": s["gun"] or 0} for i, s in enumerate(D)],
+                "cizgiler": [c for _, c in cizgi], "cizgi_gunleri": [g or 0 for g, _ in cizgi]}
+        renk = lambda g: GUN_RENK[(g - 1) % len(GUN_RENK)] if g else "#8E8E93"
+        gad = lambda g: f"{g}. gün" if g else "Diğer"
+        ikon_pin = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>'
+        ikon_dis = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>'
+        sekmeler = ""
+        if cok:
+            sekmeler = '<div class="sekmeler" role="tablist" aria-label="Günler" hidden>' + "".join(
+                f'<button type="button" role="tab" data-gun="{g}" aria-selected="false" style="--g:{renk(g)}"><i></i>{gad(g)}<small>{len(ss)} durak</small></button>'
+                for g, ss in gruplar) + '<button type="button" role="tab" data-gun="hepsi" aria-selected="false">Tümü</button></div>'
+
+        def satir(i, s):
+            det = f'<span class="det">{e(s["etiket"])}</span>' if s["etiket"] else ""
+            return (f'<li data-i="{i}"><span class="no" style="background:{e(s["renk"])}">{no[i]}</span>'
+                    f'<div class="dbilgi"><h4 class="dad">{e(s["ad"])}</h4>{det}'
+                    f'<p class="dmet">{e(s["metin"])}</p></div>'
+                    f'<div class="islem"><button type="button" class="goster" aria-label="{e(s["ad"])}: haritada göster" title="Haritada göster" hidden>{ikon_pin}</button>'
+                    f'<a class="dis" target="_blank" rel="noopener" href="{e(gm(s["ad"] + ", " + y["sehir"]))}" aria-label="{e(s["ad"])}: Google Haritalar\'da aç" title="Google Haritalar\'da aç">{ikon_dis}</a></div></li>')
+        liste = "".join(
+            (f'<section class="gun" data-gun="{g}" style="--g:{renk(g)}"><h3 class="gun-bas"><i></i>{gad(g)}<span>{len(ss)} durak</span></h3>' if cok else '<section class="gun">')
+            + '<ol class="rota-liste">' + "".join(satir(i, s) for i, s in ss) + "</ol></section>"
+            for g, ss in gruplar)
+        return f"""<section aria-labelledby="duraklar-b" class="harita-bolum rota">
 <h2 id="duraklar-b">{e(baslik)}</h2>
+{sekmeler}
 <div id="harita" role="img" aria-label="{e(y["baslik"])} haritası"></div>
 <script type="application/json" id="harita-veri">{json.dumps(veri, ensure_ascii=False).replace("</", "<\\/")}</script>
-{f'<p class="lejant">{lejant}</p>' if lejant else ""}
-<ol class="duraklar">{"".join(f'''<li><span class="no" style="background:{e(s["renk"])}">{i + 1}</span>
-<div><h3 class="dad">{e(s["ad"])}</h3>{f'<span class="det">{e(s["etiket"])}</span>' if s["etiket"] else ""}<p class="dmet">{e(s["metin"])}</p></div>
-<a class="git" target="_blank" rel="noopener" href="{e(gm(s["ad"] + ", " + y["sehir"]))}">Haritada aç ↗</a></li>''' for i, s in enumerate(D))}</ol>
+<div class="gunler">{liste}</div>
 </section>"""
 
     def kendi_yazi(self, y, yol, acik):

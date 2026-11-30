@@ -26,16 +26,74 @@
         });
       } else if (H.cizgiler) cizgiler = H.cizgiler; // günlere göre ayrı rotalar
       else cizgiler = [D.map(function (s) { return s.konum; })];
-      map.addSource('rota', { type: 'geojson', data: { type: 'Feature', geometry: { type: 'MultiLineString', coordinates: cizgiler } } });
+      var gg = H.cizgi_gunleri || [];
+      map.addSource('rota', { type: 'geojson', data: { type: 'FeatureCollection', features: cizgiler.map(function (c, i) {
+        return { type: 'Feature', properties: { gun: gg[i] || 0 }, geometry: { type: 'LineString', coordinates: c } };
+      }) } });
       map.addLayer({ id: 'rota', type: 'line', source: 'rota', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#1D1D1F', 'line-width': 2.5, 'line-dasharray': [2, 2], 'line-opacity': .7 } });
+      yuklendi = true; if (bolum) uygula(true);
     });
-    var ekle = function (el, konum, ad) { new maplibregl.Marker({ element: el }).setLngLat(konum).setPopup(new maplibregl.Popup({ offset: 20, closeButton: false }).setText(ad)).addTo(map); };
+    var ekle = function (el, konum, ad) { return new maplibregl.Marker({ element: el }).setLngLat(konum).setPopup(new maplibregl.Popup({ offset: 20, closeButton: false }).setText(ad)).addTo(map); };
     if (H.cikis) { var c = document.createElement('div'); c.className = 'pin koken'; c.textContent = H.cikis.ad; ekle(c, H.cikis.konum, H.cikis.ad); }
-    D.forEach(function (s, i) { var p = document.createElement('div'); p.className = 'pin'; p.style.background = s.renk; p.textContent = i + 1; ekle(p, s.konum, s.ad); });
+    D.forEach(function (s, i) { var p = document.createElement('div'); p.className = 'pin'; p.style.background = s.renk; p.textContent = s.no || i + 1; pinler.push({ el: p, m: ekle(p, s.konum, s.ad) }); });
+    harita = map;
   }
+
+  // Gün sekmeleri ve "haritada göster": liste haritadan bağımsız çalışır; harita yüklenince seçili gün ona da uygulanır.
+  var harita = null, yuklendi = false, pinler = [], secili = 'hepsi', bekleyen = null;
+  var bolum = kutu.closest('.rota'), sekme = bolum && bolum.querySelector('.sekmeler');
+  function uygula(ilk) {
+    if (!harita || !yuklendi) return;
+    var g = secili === 'hepsi' ? null : +secili, bb = new maplibregl.LngLatBounds(), n = 0;
+    H.duraklar.forEach(function (s, i) {
+      var ac = g === null || s.gun === g;
+      pinler[i].el.classList.toggle('soluk', !ac);
+      if (ac) { bb.extend(s.konum); n++; }
+    });
+    if (harita.getLayer('rota')) harita.setPaintProperty('rota', 'line-opacity', g === null ? .7 : ['case', ['==', ['get', 'gun'], g], .8, .12]);
+    if (n) harita.fitBounds(bb, { padding: 60, maxZoom: 15, duration: ilk ? 0 : 700 });
+    if (bekleyen !== null) { var b = bekleyen; bekleyen = null; odakla(b); }
+  }
+  function odakla(i) {
+    if (!harita || !yuklendi) { bekleyen = i; return; }
+    var s = H.duraklar[i];
+    pinler.forEach(function (p) { if (p.m.getPopup().isOpen()) p.m.togglePopup(); });
+    harita.flyTo({ center: s.konum, zoom: Math.max(harita.getZoom(), 15), duration: 800 });
+    pinler[i].m.togglePopup();
+  }
+  if (sekme) {
+    var dugmeler = sekme.querySelectorAll('[role=tab]'), gunler = bolum.querySelectorAll('.gun');
+    var sec = function (g, ilk) {
+      secili = g;
+      dugmeler.forEach(function (d) { var on = d.dataset.gun === g; d.setAttribute('aria-selected', on); d.tabIndex = on ? 0 : -1; });
+      gunler.forEach(function (x) { x.hidden = g !== 'hepsi' && x.dataset.gun !== g; });
+      bolum.classList.toggle('tek-gun', g !== 'hepsi');
+      if (!ilk) uygula(false);
+    };
+    dugmeler.forEach(function (d, k) {
+      d.addEventListener('click', function () { sec(d.dataset.gun); });
+      d.addEventListener('keydown', function (e) {
+        var y = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (y) { e.preventDefault(); var h = dugmeler[(k + y + dugmeler.length) % dugmeler.length]; h.focus(); h.click(); }
+      });
+    });
+    sekme.hidden = false;
+    sec(dugmeler[0].dataset.gun, true);
+  }
+  if (bolum) bolum.querySelectorAll('.goster').forEach(function (b) {
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      var i = +b.closest('li').dataset.i;
+      var r = kutu.getBoundingClientRect();
+      if (r.top < 60 || r.bottom > innerHeight) kutu.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (!harita) { bekleyen = i; basla2(); } else odakla(i);
+    });
+  });
+  var basladi = false;
+  function basla2() { if (!basladi) { basladi = true; basla(); } }
   // harita ekrana yaklaşınca yüklenir (sayfa hızı)
   if ('IntersectionObserver' in window) {
-    var g = new IntersectionObserver(function (x) { if (x[0].isIntersecting) { g.disconnect(); basla(); } }, { rootMargin: '400px' });
+    var g = new IntersectionObserver(function (x) { if (x[0].isIntersecting) { g.disconnect(); basla2(); } }, { rootMargin: '400px' });
     g.observe(kutu);
-  } else basla();
+  } else basla2();
 })();
