@@ -62,8 +62,6 @@ Buradan şehrin ana yaya caddesi **Knez Mihailova**'ya gir; 19. yüzyıldan kalm
 
 **Belgrad Kalesi** şehrin hem en eski hem en sevilen yeri. Surlar, kapılar ve parkın içindeki küçük **Ružica Kilisesi** için birkaç saat ayır. Kale, iki nehrin birleştiği beyaz kayalığın üzerinde yüzyıllar boyunca defalarca yıkılıp yeniden yapılmış; her köşesinde başka bir dönemin izi var.
 
-![Kalemegdan surlarından Sava ile Tuna'nın birleştiği yerin sisli manzarası](/gorseller/belgrad-kalemegdan-sava-tuna-manzarasi.jpg "Kalemegdan surlarından Sava ve Tuna manzarası")
-
 ![Belgrad Kalesi'nin içinde, parkla çevrili beyaz tarihi bina](/gorseller/belgrad-kalesi-tarihi-bina.jpg "Belgrad Kalesi'nin içinde tarihi bir bina")
 
 ![Belgrad'da Kneza Sime Markovića Sokağı'nda kubbeli, süslü cepheli sarı köşe binası](/gorseller/belgrad-kneza-sime-markovica-kubbeli-bina.jpg "Kaleye yakın Kneza Sime Markovića Sokağı")
