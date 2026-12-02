@@ -9,6 +9,12 @@ Arama motoruna uygun, statik bir seyahat blogu. Her yazı kendi adresinde (`blog
 1. **Instagram içerikleri:** [ugrkrakas-social](https://github.com/ugurkarakas/ugrkrakas-social) deposundan (`takvim.csv`, `icerik/<slug>.json`, `site/ekstra.json`). Bir içerik, takvimdeki paylaşım saati gelince (İstanbul; sabah 10:00, öğle 13:00, akşam 20:00) en geç bir saat içinde siteye girer; `taslak` olanlar girmez. Görseller ve videolar o deponun Pages adresinden gösterilir, bu yüzden o deponun Pages yayını açık kalmalı.
 2. **Kendi yazıların:** bu depodaki `yazilar/<slug>.md` (YAML ön bilgi + Markdown), görselleri `gorseller/`. Panelden yazılır.
 
+## Vize rehberi
+
+`vize/` dizini ve `vize/<ülke>-vizesi/` sayfaları [ugrkrakas-social](https://github.com/ugurkarakas/ugrkrakas-social) deposundaki `site/vize/<slug>.json` dosyalarından üretilir (şema: o depoda `site/vize/_sema.md`, üretici: `uretici/vize.py`). Takvime bağlı değildir; dosya main'e girince bir sonraki derlemede yayına çıkar.
+
+Her sayfada: hızlı bilgi kartları, adım adım başvuru, evrak listesi, randevu, ücret tablosu, vize türleri, uzun süreli vize, ipuçları, SSS (FAQPage şeması), kaynaklar ve son kontrol tarihi. Dizinde arama ve başvuru yoluna göre süzme var. Menüde "Vize", ana sayfada ve Pratik Bilgi kategorisinde popüler ülkeler şeridi, ülke sayfalarında o ülkenin vize kutusu çıkar. Makineler için `api/vize.json`, `vize/<slug>/index.md` ve `llms.txt` içinde vize bölümü.
+
 ## Yazı paneli: Pages CMS
 
 1. https://app.pagescms.org → **Sign in with GitHub**

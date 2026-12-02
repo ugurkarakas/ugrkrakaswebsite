@@ -290,3 +290,104 @@ footer a:hover{color:var(--ink)}
 .rota-liste .islem a:hover,.rota-liste .islem button:hover{background:var(--ink);color:var(--zemin)}
 .pin.soluk{opacity:.3!important;filter:grayscale(.7)}
 @media (max-width:600px){.rota .sekmeler{gap:6px}.rota .sekmeler button{font-size:14px;padding:8px 12px;gap:6px}.rota .sekmeler button small{display:none}.rota-liste li{gap:11px;padding-right:0}.rota-liste .islem{flex-direction:column}.rota-liste .islem a,.rota-liste .islem button{width:34px;height:34px}.rota-liste .dad{font-size:16px}}
+
+/* vize rehberi */
+.bayrak{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-weight:400;letter-spacing:0}
+.vrozet{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:12px;font-weight:600;line-height:1.3;white-space:nowrap;color:var(--ink);background:color-mix(in srgb,var(--r) 14%,var(--zemin));border-radius:99px;padding:3px 10px 3px 8px}
+.vrozet i{width:7px;height:7px;border-radius:50%;background:var(--r)}
+.vgiris{grid-template-columns:minmax(0,7fr) minmax(0,4fr);align-items:start}
+.vnot{background:var(--zemin);border-radius:20px;padding:20px 22px;font-size:14px;line-height:1.55;color:var(--ink2);box-shadow:0 1px 0 var(--cizgi)}
+.vnot p+p{margin-top:10px}
+.vnot b{color:var(--ink)}
+.vnot .vrozet{margin:2px 0}
+.vara{position:sticky;top:103px;z-index:5;background:color-mix(in srgb,var(--zemin) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px 0 4px;margin:0 0 6px}
+.vara-kutu{display:flex;align-items:center;gap:10px;background:var(--gri);border-radius:16px;padding:0 16px;height:52px;margin-bottom:12px}
+.vara-kutu svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--ink3);stroke-width:2.2;stroke-linecap:round}
+.vara-kutu input{flex:1;min-width:0;border:0;background:transparent;font:400 17px Inter,sans-serif;color:var(--ink);outline:0}
+.vara-kutu:focus-within{box-shadow:0 0 0 2px var(--tema)}
+.vara .filtre{margin:0}
+.vpop-izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.vpop-izgara a{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px;border-radius:20px;background:var(--gri);transition:transform .2s,background .2s}
+.vpop-izgara a:hover{transform:translateY(-2px);background:var(--cizgi)}
+.vpop-izgara .bayrak{font-size:30px;line-height:1.1}
+.vpop-izgara b{font-family:InterDisplay,Inter,sans-serif;font-size:20px;letter-spacing:-.02em;margin-top:6px}
+.vpop-izgara small{font-size:13px;color:var(--ink2);line-height:1.35;margin-bottom:8px}
+.vpop-izgara .vrozet{margin-top:auto}
+.vbolge .bolum span{color:var(--ink3);font-weight:400;font-size:18px;margin-left:4px}
+.vliste{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));column-gap:28px;border-top:1px solid var(--cizgi)}
+.vliste a{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid var(--cizgi);height:100%}
+.vliste a:hover b{color:var(--tema)}
+.vliste .bayrak{font-size:26px;width:34px;text-align:center;flex:none}
+.vad{display:flex;flex-direction:column;min-width:0;flex:1}
+.vad b{font-size:16px;font-weight:600;transition:color .2s}
+.vad small{font-size:13px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vbolge[hidden],.vliste li[hidden],.vpop[hidden]{display:none}
+/* ülke sayfası */
+.vize-sayfa .rbas h1 .bayrak{font-size:.8em;vertical-align:.04em}
+.vust{margin-top:14px}
+.vust .vrozet{font-size:13px;padding:5px 12px 5px 10px}
+.vuyari{border-radius:18px;padding:16px 20px;margin:0 0 22px;background:color-mix(in srgb,#FF453A 10%,var(--zemin));border:1px solid color-mix(in srgb,#FF453A 30%,var(--zemin));font-size:15px}
+.vuyari b{display:block;color:#D70015;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+@media (prefers-color-scheme:dark){.vuyari b{color:#FF6961}}
+.vhizli{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:0 0 30px}
+.vhizli div{background:var(--gri);border-radius:18px;padding:14px 16px}
+.vhizli dt{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tema)}
+.vhizli dd{font-size:15px;line-height:1.45;margin-top:4px;font-weight:500}
+.vize-sayfa .yazi section+section{margin-top:8px}
+.vize-sayfa .yazi h2{margin-top:44px}
+.vize-sayfa .yazi h3{font-size:18px;margin-top:0}
+.vadim{list-style:none;padding:0!important;counter-reset:a}
+.vadim li{position:relative;counter-increment:a;padding:0 0 18px 52px}
+.vadim li+li{margin-top:0}
+.vadim li:before{content:counter(a);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--tema);color:#fff;font-weight:600;font-size:15px;display:grid;place-items:center}
+.vadim li:not(:last-child):after{content:"";position:absolute;left:16px;top:42px;bottom:4px;border-left:2px dashed var(--cizgi)}
+.vadim h3{line-height:34px}
+.vadim p{color:var(--ink2);font-size:16px;line-height:1.6}
+.vevrak{display:grid;gap:14px}
+.vevrak>div{border:1px solid var(--cizgi);border-radius:18px;padding:18px 20px}
+.vevrak h3{margin-bottom:10px}
+.vevrak ul{list-style:none;padding:0!important;font-size:16px;line-height:1.5}
+.vevrak li{position:relative;padding-left:28px}
+.vevrak li+li{margin-top:9px}
+.vevrak li:before{content:"";position:absolute;left:2px;top:3px;width:16px;height:16px;border-radius:5px;border:1.5px solid var(--ink3)}
+.vkutu-bilgi{background:var(--gri);border-radius:18px;padding:20px 22px;font-size:16px}
+.vkutu-bilgi p+p{margin-top:10px}
+.vize-sayfa .yazi .btn{color:var(--zemin);text-decoration:none}
+.vize-sayfa .yazi .btn.ikinci{color:var(--ink)}
+.vtablo{overflow-x:auto;border:1px solid var(--cizgi);border-radius:18px}
+.vtablo table{font-size:15px}
+.vtablo th,.vtablo td{padding:13px 16px;vertical-align:top}
+.vtablo thead th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);background:var(--gri)}
+.vtablo tbody th{font-weight:500}
+.vtablo tbody tr:last-child>*{border-bottom:0}
+.vtablo td{font-weight:600;white-space:nowrap}
+.vtablo small{display:block;font-size:13px;color:var(--ink3);font-weight:400;margin-top:2px}
+@media (max-width:600px){.vtablo td{white-space:normal}}
+.vkucuk{font-size:14px!important;color:var(--ink3)}
+.vturler{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.vturler div{background:var(--gri);border-radius:18px;padding:16px 18px}
+.vturler dt{font-weight:600;font-size:16px}
+.vturler dd{font-size:15px;line-height:1.5;color:var(--ink2);margin-top:4px}
+.vcevap{border-left:4px solid var(--r);background:color-mix(in srgb,var(--r) 8%,var(--zemin));border-radius:0 18px 18px 0;padding:16px 20px}
+.vcevap b{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:var(--r);border-radius:99px;padding:3px 12px;margin-bottom:8px}
+.vipucu{list-style:none;padding:0!important}
+.vipucu li{position:relative;padding-left:30px}
+.vipucu li:before{content:"→";position:absolute;left:0;color:var(--tema);font-weight:600}
+.vsss{border-top:1px solid var(--cizgi)}
+.vsss details{border-bottom:1px solid var(--cizgi)}
+.vsss summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:16px 0;font-weight:600;font-size:17px}
+.vsss summary::-webkit-details-marker{display:none}
+.vsss summary:after{content:"+";font-weight:400;font-size:24px;line-height:1;color:var(--ink3);transition:transform .2s}
+.vsss details[open] summary:after{transform:rotate(45deg)}
+.vsss details p{padding:0 0 18px;color:var(--ink2);font-size:16px}
+.vkaynak{font-size:15px}
+.vkaynak a{word-break:break-word}
+.vdiger{max-width:740px;margin:0 auto}
+.vdiger .hepsi{text-align:left;display:flex;flex-wrap:wrap;gap:0 10px;margin-top:10px}
+.vbag{display:flex;align-items:center;gap:16px;background:var(--gri);border-radius:20px;padding:16px 20px;margin:0 0 30px}
+.vbag .bayrak{font-size:34px}
+.vbag div{flex:1}
+.vbag p{font-size:14px;color:var(--ink2)}
+.vbag .btn{margin:0;flex:none}
+@media (max-width:860px){.vgiris{grid-template-columns:1fr}}
+@media (max-width:600px){.vara{top:102px}.vliste{grid-template-columns:1fr}.vhizli{grid-template-columns:1fr 1fr}.vhizli dd{font-size:14px}.vbag{flex-wrap:wrap}.vbag .btn{width:100%;justify-content:center}}

@@ -9,6 +9,7 @@
      Görsel ve videolar o deponun Pages adresinden (ayarlar.json > veri_url) gösterilir.
      Bir içerik, takvimdeki paylaşım saati gelince (İstanbul) yayına girer; `taslak` olanlar hiç görünmez.
   2. Bu depodaki yazilar/<slug>.md (Pages CMS paneli). Görseller gorseller/ -> /gorseller/ (küçültülerek).
+  3. Vize rehberi: ugrkrakas-social/site/vize/<slug>.json -> vize/<slug>/ (uretici/vize.py). Takvime bağlı değil.
 
 Alan adı değişince yalnızca ayarlar.json > site_url değişir.
 Test için saat: SIMDI="2026-12-02 21:00"; adres: --site-url http://127.0.0.1:8000/ ; veri: VERI_URL=...
@@ -300,6 +301,7 @@ class Site:
         self.kategoriler = [(k, [self.konu[k]["ad"], sayac[k]]) for k in self.konu if k in sayac]
         self.destinasyonlar = self._grupla("dest", "dest", [])
         self.sayfalar = []  # sitemap: (yol, lastmod, görsel, video)
+        self.vize = None  # vize.Vize (veri varsa)
 
     def _grupla(self, anahtar, ad, sira):
         g = {}
@@ -372,7 +374,7 @@ class Site:
 <a class="atla" href="#ana">İçeriğe geç</a>
 <header class="ust"><div class="kap">
   <a class="logo" href="{self.yol()}">{e(ay["kisa_ad"])} <span>· {e(ay.get("site_turu", "Blog"))}</span></a>
-  <nav class="menu" aria-label="Site"><a class="m-ulke" href="{self.yol("destinasyon/")}"{" aria-current=page" if aktif == "destinasyon" else ""}>Ülkeler</a><a href="{self.yol("hakkimda/")}"{" aria-current=page" if aktif == "hakkimda" else ""}>Hakkımda</a><a class="ig" href="{e(ay["yazar"]["instagram"])}" target="_blank" rel="noopener me">Instagram</a></nav>
+  <nav class="menu" aria-label="Site">{f'<a href="{self.yol("vize/")}"' + (" aria-current=page" if aktif == "vize" else "") + ">Vize</a>" if self.vize else ""}<a class="m-ulke" href="{self.yol("destinasyon/")}"{" aria-current=page" if aktif == "destinasyon" else ""}>Ülkeler</a><a href="{self.yol("hakkimda/")}"{" aria-current=page" if aktif == "hakkimda" else ""}>Hakkımda</a><a class="ig" href="{e(ay["yazar"]["instagram"])}" target="_blank" rel="noopener me">Instagram</a></nav>
 </div>
 <nav class="kategoriler" aria-label="Kategoriler"><div class="kap"><a href="{self.yol()}"{" aria-current=page" if aktif == "anasayfa" else ""}>Son yazılar</a>{nav}<a href="{self.yol("arsiv/")}"{" aria-current=page" if aktif == "arsiv" else ""}>Arşiv</a></div></nav>
 </header>
@@ -381,7 +383,7 @@ class Site:
 </main>
 <footer><div class="kap">
   <p class="f-ad"><b>{e(ay["site_adi"])}</b> · {e(ay["slogan"])}</p>
-  <nav aria-label="Alt menü"><a href="{self.yol("hakkimda/")}">Hakkımda</a><a href="{self.yol("destinasyon/")}">Ülkeler</a><a href="{self.yol("arsiv/")}">Arşiv</a><a href="{self.tam("feed.xml")}">RSS</a><a href="{self.tam("llms.txt")}">llms.txt</a><a href="{e(ay["yazar"]["instagram"])}" rel="noopener me">Instagram</a></nav>
+  <nav aria-label="Alt menü"><a href="{self.yol("hakkimda/")}">Hakkımda</a><a href="{self.yol("destinasyon/")}">Ülkeler</a>{f'<a href="{self.yol("vize/")}">Vize rehberi</a>' if self.vize else ""}<a href="{self.yol("arsiv/")}">Arşiv</a><a href="{self.tam("feed.xml")}">RSS</a><a href="{self.tam("llms.txt")}">llms.txt</a><a href="{e(ay["yazar"]["instagram"])}" rel="noopener me">Instagram</a></nav>
   <p>© {datetime.now(TR).year} {e(ay["yazar"]["ad"])} · Harita verisi © OpenStreetMap katkıcıları, OpenFreeMap</p>
 </div></footer>
 </body>
@@ -466,7 +468,8 @@ class Site:
 {self.kart(Y[0], buyuk=True)}
 <section aria-labelledby="son"><h2 id="son" class="bolum">Son yazılar</h2>{self.izgara(Y[1:ANASAYFA_ADET + 1])}
 {f'<p class="hepsi"><a class="btn ikinci" href="{self.yol("arsiv/")}">Tüm yazılar ({len(Y)}) →</a></p>' if len(Y) > ANASAYFA_ADET + 1 else ""}</section>
-{self.ulke_seridi()}"""
+{self.ulke_seridi()}
+{self.vize.serit() if self.vize else ""}"""
         sema = [{"@context": "https://schema.org", "@graph": [
             {"@type": "WebSite", "@id": self.tam("#site"), "name": ay["site_adi"], "alternateName": f'{ay["site_adi"]} {ay.get("site_turu", "")}'.strip(),
              "url": self.url, "inLanguage": "tr-TR", "description": ay["aciklama"], "publisher": {"@id": self.tam("hakkimda/#kisi")}},
@@ -485,9 +488,9 @@ class Site:
         return '<section aria-labelledby="ulkeler" class="ulke-serit"><h2 id="ulkeler" class="bolum">Ülkelere göre</h2><div class="ulkeler">' + "".join(
             f'<a href="{self.yol("destinasyon/" + k + "/")}">{e(ad)} <span>{n}</span></a>' for k, (ad, n) in self.destinasyonlar) + "</div></section>"
 
-    def liste_sayfasi(self, *, yol, ust, baslik_h1, acik, liste, aktif, ad_kirinti, title, index=True):
+    def liste_sayfasi(self, *, yol, ust, baslik_h1, acik, liste, aktif, ad_kirinti, title, index=True, ek=""):
         krt, ks = self.kirinti([("Ana sayfa", ""), (ad_kirinti, yol)])
-        govde = f"""{krt}<section class="giris kucuk"><p class="k">{e(ust)}</p><h1>{e(baslik_h1)}</h1><p class="alt">{e(acik)}</p></section>{self.izgara(liste)}"""
+        govde = f"""{krt}<section class="giris kucuk"><p class="k">{e(ust)}</p><h1>{e(baslik_h1)}</h1><p class="alt">{e(acik)}</p></section>{ek}{self.izgara(liste)}"""
         sema = [ks, {"@context": "https://schema.org", "@type": "CollectionPage", "name": baslik_h1, "description": acik, "url": self.tam(yol), "inLanguage": "tr-TR",
                      "isPartOf": {"@id": self.tam("#site")}, "mainEntity": {"@type": "ItemList", "numberOfItems": len(liste), "itemListElement": [
                          {"@type": "ListItem", "position": i + 1, "url": self.tam("blog/" + y["slug"] + "/"), "name": y["baslik"]} for i, y in enumerate(liste)]}}]
@@ -538,6 +541,7 @@ class Site:
 {self.kart(liste[0], buyuk=True)}
 {f'<section aria-labelledby="hepsi" class="konu-liste"><h2 id="hepsi" class="bolum">Tüm {e(ad.lower())} yazıları</h2>{self.izgara(liste[1:])}</section>' if len(liste) > 1 else ""}
 {durak_html}
+{self.vize.serit("Ülke ülke vize rehberi") if self.vize and k == "pratik-bilgi" else ""}
 {f'<section aria-labelledby="diger"><h2 id="diger" class="bolum">Diğer kategoriler</h2><div class="ulkeler konu-cipler">{diger}</div></section>' if diger else ""}
 {'''<script>(function(){var f=document.querySelector('.filtre');if(!f)return;f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;f.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});var u=b.dataset.u;document.querySelectorAll('[data-ulke]').forEach(function(k){k.hidden=!!u&&k.dataset.ulke!==u})})})();</script>''' if filtre else ""}"""
         acik = f'{K["aciklama"]} {len(liste)} yazı' + (f', {len(ulkeler)} ülke' if ulkeler else "") + "."
@@ -555,7 +559,8 @@ class Site:
         acik = f"{ad} gezi rehberi: " + (", ".join(yerler) + " için " if yerler else "") + f"rotalar, haritalar ve öneriler. {len(liste)} yazı."
         # tek yazılı ülke sayfaları ince içerik sayılmasın diye dizine eklenmez (yazının kendisi eklenir)
         self.liste_sayfasi(yol=f"destinasyon/{k}/", ust="Ülke", baslik_h1=f"{ad} gezi rehberi", acik=acik, liste=liste, aktif="destinasyon", ad_kirinti=ad,
-                           title=f"{ad} Gezi Rehberi ve Rotaları · {self.ay['site_adi']}", index=len(liste) >= 2)
+                           title=f"{ad} Gezi Rehberi ve Rotaları · {self.ay['site_adi']}", index=len(liste) >= 2,
+                           ek=self.vize.ulke_baglantisi(k) if self.vize else "")
 
     def destinasyon_dizini(self):
         krt, ks = self.kirinti([("Ana sayfa", ""), ("Ülkeler", "destinasyon/")])
@@ -709,6 +714,8 @@ class Site:
         s += [f"- [{y['baslik']}]({self.tam('blog/' + y['slug'] + '/index.md')}): {aciklama(y)}" for y in Y]
         s += ["", "## Ülkeler", ""] + [f"- [{ad}]({self.tam('destinasyon/' + k + '/')}): {n} yazı" for k, (ad, n) in self.destinasyonlar]
         s += ["", "## Kategoriler", ""] + [f"- [{ad}]({self.tam('kategori/' + k + '/')}): {self.konu[k]['aciklama']}" for k, (ad, n) in self.kategoriler]
+        if self.vize and self.vize.liste:
+            s += self.vize.llms()
         s += ["", "## Optional", "", f"- [Hakkımda]({self.tam('hakkimda/')}): {ay['yazar'].get('bilgi', '')}",
               f"- [Tüm yazılar (JSON)]({self.tam('api/yazilar.json')})", f"- [JSON Feed]({self.tam('feed.json')})", f"- [RSS]({self.tam('feed.xml')})",
               f"- [Site haritası]({self.tam('sitemap.xml')})", f"- [Instagram]({ay['yazar']['instagram']})"]
@@ -1052,6 +1059,11 @@ def main():
 
     surum = hashlib.sha1(b"".join((KOK / "site" / f).read_bytes() for f in ("stil.css", "harita.js", "galeri.js"))).hexdigest()[:8]
     s = Site(ay, yazilar, cikti, surum, gor)
+    sys.modules.setdefault("olustur", sys.modules[__name__])  # vize.py yardımcıları buradan alır
+    import vize
+    vizeler = vize.yukle(Path(g.veri))
+    if vizeler:
+        s.vize = vize.Vize(s, vizeler)
     s.anasayfa()
     for k, (ad, _) in s.kategoriler:
         s.kategori(k, ad)
@@ -1062,9 +1074,11 @@ def main():
     s.hakkimda()
     for y in yazilar:
         s.yazi(y)
+    if s.vize:
+        s.vize.uret()
     s.ekler(simdi, g.indexnow)
     s.makine_okunur()
-    print(f"{len(yazilar)} yazı ({len(kendi)} kendi), {len(s.kategoriler)} kategori, {len(s.destinasyonlar)} ülke -> {cikti}")
+    print(f"{len(yazilar)} yazı ({len(kendi)} kendi), {len(s.kategoriler)} kategori, {len(s.destinasyonlar)} ülke, {len(vizeler)} vize sayfası -> {cikti}")
 
 
 if __name__ == "__main__":
