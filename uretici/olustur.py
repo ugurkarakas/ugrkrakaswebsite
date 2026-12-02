@@ -463,10 +463,10 @@ class Site:
         ay, Y = self.ay, self.yazilar
         n = min(SWIPER_ADET, len(Y))
         govde = f"""{self.swiper(Y[:n])}
-<section class="giris anasayfa-giris">
-  <p class="k">{e(ay["slogan"])}</p>
-  <h1>{e(ay["site_adi"])}</h1>
-  <p class="alt">{e(ay["aciklama"])}</p>
+<section class="anasayfa-giris">
+  <div><h1>{e(ay["site_adi"])} <span>· Seyahat blogu</span></h1>
+  <p>Haritalı rotalar, deneyim rehberleri ve yoldan yazılar.</p></div>
+  <a href="{self.yol("hakkimda/")}">Hakkımda →</a>
 </section>
 <section aria-labelledby="son"><h2 id="son" class="bolum">Son yazılar</h2>{self.izgara(Y[n:n + ANASAYFA_ADET])}
 {f'<p class="hepsi"><a class="btn ikinci" href="{self.yol("arsiv/")}">Tüm yazılar ({len(Y)}) →</a></p>' if len(Y) > n + ANASAYFA_ADET else ""}</section>
@@ -502,7 +502,7 @@ class Site:
             link = self.yol("blog/" + y["slug"] + "/")
             t = f'<time datetime="{y["tarih"].isoformat()}">{tarih_tr(y["tarih"])}</time>' if y["tarih"] else ""
             h = "h2"
-            slaytlar.append(f"""<article class="sw-slayt" role="group" aria-roledescription="slayt" aria-label="{i + 1} / {len(liste)}" style="--tema:{self.renk(y["kat"])}">
+            slaytlar.append(f"""<article class="sw-slayt{" aktif" if i == 0 else ""}" role="group" aria-roledescription="slayt" aria-label="{i + 1} / {len(liste)}" style="--tema:{self.renk(y["kat"])}">
   <a class="sw-gor" href="{link}" tabindex="-1" aria-hidden="true">{gorsel(y, i)}</a>
   <div class="sw-metin">
     <p class="ust-bilgi"><a class="cip" href="{self.yol("kategori/" + y["kat"] + "/")}"><i></i>{e(y["konu"])}</a>{t}</p>
@@ -513,20 +513,27 @@ class Site:
 </article>""")
         kontrol = ""
         if len(liste) > 1:
-            kontrol = ('<div class="sw-kontrol"><button type="button" class="sw-ok" data-y="-1" aria-label="Önceki yazı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>'
-                       '<div class="sw-noktalar">' + "".join(f'<button type="button" aria-label="{i + 1}. yazı"{" aria-current=true" if i == 0 else ""}></button>' for i in range(len(liste))) +
-                       '</div><button type="button" class="sw-ok" data-y="1" aria-label="Sonraki yazı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>')
-        betik = """<script>(function(){var s=document.querySelector('.swiper');if(!s)return;var iz=s.querySelector('.sw-iz'),sl=iz.children,nk=s.querySelectorAll('.sw-noktalar button'),n=sl.length,a=0,t,dur=false;
-if(n<2)return;var az=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function git(i){a=(i+n)%n;iz.scrollTo({left:sl[a].offsetLeft-iz.offsetLeft,behavior:az?'auto':'smooth'})}
-function isaret(){nk.forEach(function(b,i){if(i===a)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
-var z;iz.addEventListener('scroll',function(){clearTimeout(z);z=setTimeout(function(){var w=iz.clientWidth||1;a=Math.round(iz.scrollLeft/(sl[1].offsetLeft-sl[0].offsetLeft||w));isaret()},60)},{passive:true});
-s.querySelectorAll('.sw-ok').forEach(function(b){b.addEventListener('click',function(){git(a+ +b.dataset.y);bas()})});
-nk.forEach(function(b,i){b.addEventListener('click',function(){git(i);bas()})});
+            kontrol = ('<div class="sw-kontrol"><div class="sw-ilerleme">' + "".join(
+                f'<button type="button" aria-label="{i + 1}. yazı: {e(y["baslik"])}"{" aria-current=true" if i == 0 else ""}><i></i></button>' for i, y in enumerate(liste)) +
+                f'</div><div class="sw-sag"><span class="sw-sayac" aria-hidden="true"><b>01</b> / {len(liste):02d}</span>'
+                '<button type="button" class="sw-ok" data-y="-1" aria-label="Önceki yazı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>'
+                '<button type="button" class="sw-ok" data-y="1" aria-label="Sonraki yazı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div></div>')
+        betik = """<script>(function(){var s=document.querySelector('.swiper');if(!s)return;var iz=s.querySelector('.sw-iz'),sl=[].slice.call(iz.children),cb=[].slice.call(s.querySelectorAll('.sw-ilerleme button')),say=s.querySelector('.sw-sayac b'),n=sl.length,a=0;
+if(n<2)return;var az=matchMedia('(prefers-reduced-motion: reduce)').matches;if(az)s.classList.add('sabit');
+function merkez(el){return el.offsetLeft+el.offsetWidth/2-iz.clientWidth/2}
+function isaret(i){if(i===a&&sl[a].classList.contains('aktif'))return;a=i;sl.forEach(function(x,j){x.classList.toggle('aktif',j===a)});
+cb.forEach(function(b,j){b.classList.toggle('gecti',j<a);b.removeAttribute('aria-current')});void cb[a].offsetWidth;cb[a].setAttribute('aria-current','true');say.textContent=(a+1<10?'0':'')+(a+1)}
+function git(i){i=(i+n)%n;iz.scrollTo({left:merkez(sl[i]),behavior:az?'auto':'smooth'});a=-1;isaret(i)}
+var z;iz.addEventListener('scroll',function(){clearTimeout(z);z=setTimeout(function(){var m=iz.scrollLeft,en=0,f=1e9;sl.forEach(function(x,j){var d=Math.abs(merkez(x)-m);if(d<f){f=d;en=j}});isaret(en)},80)},{passive:true});
+s.querySelectorAll('.sw-ok').forEach(function(b){b.addEventListener('click',function(){git(a+ +b.dataset.y)})});
+cb.forEach(function(b,i){b.addEventListener('click',function(){git(i)});b.querySelector('i').addEventListener('animationend',function(){if(i===a&&!document.hidden)git(a+1)})});
+sl.forEach(function(x,i){x.addEventListener('click',function(e){if(i!==a){e.preventDefault();git(i)}},true)});
 iz.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();git(a+1)}if(e.key==='ArrowLeft'){e.preventDefault();git(a-1)}});
-function bas(){clearInterval(t);if(!az&&!dur)t=setInterval(function(){if(!document.hidden)git(a+1)},6000)}
-['mouseenter','focusin','touchstart'].forEach(function(o){s.addEventListener(o,function(){dur=true;clearInterval(t)},{passive:true})});
-['mouseleave','focusout'].forEach(function(o){s.addEventListener(o,function(){dur=false;bas()})});bas()})();</script>"""
+function dur(d){s.classList.toggle('durdu',d)}
+s.addEventListener('mouseenter',function(){dur(true)});s.addEventListener('mouseleave',function(){dur(false)});
+s.addEventListener('focusin',function(){dur(true)});s.addEventListener('focusout',function(){dur(false)});
+iz.addEventListener('touchstart',function(){dur(true)},{passive:true});iz.addEventListener('touchend',function(){setTimeout(function(){dur(false)},2500)},{passive:true});
+iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
         return (f'<section class="swiper" aria-roledescription="carousel" aria-label="Öne çıkan yazılar">'
                 f'<div class="sw-iz" tabindex="0">{"".join(slaytlar)}</div>{kontrol}</section>{betik if len(liste) > 1 else ""}')
 
