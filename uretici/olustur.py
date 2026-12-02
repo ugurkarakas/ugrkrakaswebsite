@@ -28,6 +28,7 @@ POST = (1080, 1350)
 KUCUK = (540, 675)
 GORSEL_MAKS, KUCUK_MAKS = 1600, 600
 ANASAYFA_ADET = 24
+SWIPER_ADET = 5  # ana sayfanın başındaki kaydırmalı şeritteki yazı sayısı
 ESKI = datetime(2000, 1, 1, tzinfo=TR)
 GUN_RENK = ["#0A84FF", "#FF9F0A", "#FF375F", "#30B158", "#AF52DE", "#5E5CE6", "#FF453A"]
 
@@ -460,14 +461,15 @@ class Site:
     # ----- sayfalar -----
     def anasayfa(self):
         ay, Y = self.ay, self.yazilar
-        govde = f"""<section class="giris">
+        n = min(SWIPER_ADET, len(Y))
+        govde = f"""{self.swiper(Y[:n])}
+<section class="giris anasayfa-giris">
   <p class="k">{e(ay["slogan"])}</p>
   <h1>{e(ay["site_adi"])}</h1>
   <p class="alt">{e(ay["aciklama"])}</p>
 </section>
-{self.kart(Y[0], buyuk=True)}
-<section aria-labelledby="son"><h2 id="son" class="bolum">Son yazılar</h2>{self.izgara(Y[1:ANASAYFA_ADET + 1])}
-{f'<p class="hepsi"><a class="btn ikinci" href="{self.yol("arsiv/")}">Tüm yazılar ({len(Y)}) →</a></p>' if len(Y) > ANASAYFA_ADET + 1 else ""}</section>
+<section aria-labelledby="son"><h2 id="son" class="bolum">Son yazılar</h2>{self.izgara(Y[n:n + ANASAYFA_ADET])}
+{f'<p class="hepsi"><a class="btn ikinci" href="{self.yol("arsiv/")}">Tüm yazılar ({len(Y)}) →</a></p>' if len(Y) > n + ANASAYFA_ADET else ""}</section>
 {self.ulke_seridi()}
 {self.vize.serit() if self.vize else ""}"""
         sema = [{"@context": "https://schema.org", "@graph": [
@@ -481,6 +483,52 @@ class Site:
         y0 = Y[0]
         self.yaz("index.html", self.sayfa(yol="", baslik=f'{ay["site_adi"]} · {ay["slogan"]}', aciklama=ay["aciklama"], govde=govde, sema=sema, aktif="anasayfa",
                                           lcp=y0["kapak"] if not y0["kucuk_wh"] else None, sitemap=(Y[0]["guncel"], None, None)))
+
+    def swiper(self, liste):
+        """Ana sayfanın başındaki kaydırmalı yazı şeridi (CSS scroll-snap + küçük betik, kütüphane yok)."""
+        if not liste:
+            return ""
+        def gorsel(y, i):
+            src, wh = (y["kapak"], y["kapak_wh"]) if y["kapak"] else (y["kucuk"], y["kucuk_wh"])
+            if not src:
+                return ""
+            set_ = f' srcset="{e(y["kucuk"])} {y["kucuk_wh"][0]}w, {e(y["kapak"])} {y["kapak_wh"][0]}w" sizes="(max-width:1180px) 100vw, 1180px"' \
+                if y["kapak"] and y["kucuk"] and y["kucuk_wh"] and y["kapak_wh"] and y["kucuk"] != y["kapak"] else ""
+            boy = f' width="{wh[0]}" height="{wh[1]}"' if wh else ""
+            ek = 'fetchpriority="high"' if i == 0 else 'loading="lazy"'
+            return f'<img src="{e(src)}"{set_}{boy} alt="{e(y["kapak_alt"])}" {ek} decoding="async">'
+        slaytlar = []
+        for i, y in enumerate(liste):
+            link = self.yol("blog/" + y["slug"] + "/")
+            t = f'<time datetime="{y["tarih"].isoformat()}">{tarih_tr(y["tarih"])}</time>' if y["tarih"] else ""
+            h = "h2"
+            slaytlar.append(f"""<article class="sw-slayt" role="group" aria-roledescription="slayt" aria-label="{i + 1} / {len(liste)}" style="--tema:{self.renk(y["kat"])}">
+  <a class="sw-gor" href="{link}" tabindex="-1" aria-hidden="true">{gorsel(y, i)}</a>
+  <div class="sw-metin">
+    <p class="ust-bilgi"><a class="cip" href="{self.yol("kategori/" + y["kat"] + "/")}"><i></i>{e(y["konu"])}</a>{t}</p>
+    <{h} class="sw-baslik"><a href="{link}">{e(y["baslik"])}</a></{h}>
+    <p class="sw-ozet">{e(kart_ozet(y))}</p>
+    <p class="sw-alt">{f'<span class="sw-konum">{e(y["konum"])}</span>' if y["konum"] else ""}<a class="sw-oku" href="{link}" tabindex="-1">Yazıyı oku →</a></p>
+  </div>
+</article>""")
+        kontrol = ""
+        if len(liste) > 1:
+            kontrol = ('<div class="sw-kontrol"><button type="button" class="sw-ok" data-y="-1" aria-label="Önceki yazı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>'
+                       '<div class="sw-noktalar">' + "".join(f'<button type="button" aria-label="{i + 1}. yazı"{" aria-current=true" if i == 0 else ""}></button>' for i in range(len(liste))) +
+                       '</div><button type="button" class="sw-ok" data-y="1" aria-label="Sonraki yazı"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>')
+        betik = """<script>(function(){var s=document.querySelector('.swiper');if(!s)return;var iz=s.querySelector('.sw-iz'),sl=iz.children,nk=s.querySelectorAll('.sw-noktalar button'),n=sl.length,a=0,t,dur=false;
+if(n<2)return;var az=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function git(i){a=(i+n)%n;iz.scrollTo({left:sl[a].offsetLeft-iz.offsetLeft,behavior:az?'auto':'smooth'})}
+function isaret(){nk.forEach(function(b,i){if(i===a)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
+var z;iz.addEventListener('scroll',function(){clearTimeout(z);z=setTimeout(function(){var w=iz.clientWidth||1;a=Math.round(iz.scrollLeft/(sl[1].offsetLeft-sl[0].offsetLeft||w));isaret()},60)},{passive:true});
+s.querySelectorAll('.sw-ok').forEach(function(b){b.addEventListener('click',function(){git(a+ +b.dataset.y);bas()})});
+nk.forEach(function(b,i){b.addEventListener('click',function(){git(i);bas()})});
+iz.addEventListener('keydown',function(e){if(e.key==='ArrowRight'){e.preventDefault();git(a+1)}if(e.key==='ArrowLeft'){e.preventDefault();git(a-1)}});
+function bas(){clearInterval(t);if(!az&&!dur)t=setInterval(function(){if(!document.hidden)git(a+1)},6000)}
+['mouseenter','focusin','touchstart'].forEach(function(o){s.addEventListener(o,function(){dur=true;clearInterval(t)},{passive:true})});
+['mouseleave','focusout'].forEach(function(o){s.addEventListener(o,function(){dur=false;bas()})});bas()})();</script>"""
+        return (f'<section class="swiper" aria-roledescription="carousel" aria-label="Öne çıkan yazılar">'
+                f'<div class="sw-iz" tabindex="0">{"".join(slaytlar)}</div>{kontrol}</section>{betik if len(liste) > 1 else ""}')
 
     def ulke_seridi(self):
         if not self.destinasyonlar:
