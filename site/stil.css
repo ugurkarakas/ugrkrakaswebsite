@@ -1,8 +1,7 @@
 @font-face{font-family:Inter;src:url(font/inter-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url(font/inter-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:InterDisplay;src:url(font/interdisplay-SemiBold.woff2) format("woff2");font-weight:600;font-display:swap}
-:root{--ink:#1D1D1F;--ink2:#6E6E73;--ink3:#8E8E93;--zemin:#FFFFFF;--gri:#F5F5F7;--cizgi:#E5E5EA;--vurgu:#FF453A;--r:22px}
-@media (prefers-color-scheme:dark){:root{--ink:#F5F5F7;--ink2:#A1A1A6;--ink3:#8E8E93;--zemin:#000;--gri:#1C1C1E;--cizgi:#2C2C2E}}
+:root{color-scheme:only light;--ink:#1D1D1F;--ink2:#6E6E73;--ink3:#8E8E93;--zemin:#FFFFFF;--gri:#F5F5F7;--cizgi:#E5E5EA;--vurgu:#FF453A;--r:22px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--zemin);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
@@ -328,7 +327,6 @@ footer a:hover{color:var(--ink)}
 .vust .vrozet{font-size:13px;padding:5px 12px 5px 10px}
 .vuyari{border-radius:18px;padding:16px 20px;margin:0 0 22px;background:color-mix(in srgb,#FF453A 10%,var(--zemin));border:1px solid color-mix(in srgb,#FF453A 30%,var(--zemin));font-size:15px}
 .vuyari b{display:block;color:#D70015;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
-@media (prefers-color-scheme:dark){.vuyari b{color:#FF6961}}
 .vhizli{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:0 0 30px}
 .vhizli div{background:var(--gri);border-radius:18px;padding:14px 16px}
 .vhizli dt{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tema)}
