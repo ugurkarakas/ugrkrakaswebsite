@@ -446,3 +446,4 @@ html{overflow-x:clip}
 @media (max-width:600px){.swiper{--sw-gen:calc(100vw - 40px);--sw-bosluk:10px;margin-top:12px}.sw-slayt{height:clamp(440px,70vh,580px);border-radius:24px}
   .sw-kontrol{gap:14px;margin-top:14px}.sw-ok{display:none}.sw-sayac{margin:0}.anasayfa-giris{margin:12px 0 4px;padding:16px 2px}.anasayfa-giris>a{display:none}}
 @media (prefers-reduced-motion:reduce){.sw-slayt,.sw-gor img,.sw-metin>*{transition:none!important}}
+.iletisim-btn{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.iletisim-btn .btn{margin:0}

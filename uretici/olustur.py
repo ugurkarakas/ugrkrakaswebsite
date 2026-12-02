@@ -384,7 +384,7 @@ class Site:
 </main>
 <footer><div class="kap">
   <p class="f-ad"><b>{e(ay["site_adi"])}</b> · {e(ay["slogan"])}</p>
-  <nav aria-label="Alt menü"><a href="{self.yol("hakkimda/")}">Hakkımda</a><a href="{self.yol("destinasyon/")}">Ülkeler</a>{f'<a href="{self.yol("vize/")}">Vize rehberi</a>' if self.vize else ""}<a href="{self.yol("arsiv/")}">Arşiv</a><a href="{self.tam("feed.xml")}">RSS</a><a href="{self.tam("llms.txt")}">llms.txt</a><a href="{self.yol("gizlilik/")}">Gizlilik ve çerezler</a><a href="{e(ay["yazar"]["instagram"])}" rel="noopener me">Instagram</a></nav>
+  <nav aria-label="Alt menü"><a href="{self.yol("hakkimda/")}">Hakkımda</a><a href="{self.yol("destinasyon/")}">Ülkeler</a>{f'<a href="{self.yol("vize/")}">Vize rehberi</a>' if self.vize else ""}<a href="{self.yol("arsiv/")}">Arşiv</a><a href="{self.tam("feed.xml")}">RSS</a><a href="{self.tam("llms.txt")}">llms.txt</a><a href="{self.yol("gizlilik/")}">Gizlilik ve çerezler</a>{f'<a href="mailto:{e(ay["yazar"]["eposta"])}">İletişim</a>' if ay["yazar"].get("eposta") else ""}<a href="{e(ay["yazar"]["instagram"])}" rel="noopener me">Instagram</a></nav>
   <p>© {datetime.now(TR).year} {e(ay["yazar"]["ad"])} · Harita verisi © OpenStreetMap katkıcıları, OpenFreeMap</p>
 </div></footer>
 </body>
@@ -447,7 +447,8 @@ class Site:
         return {"@type": "Person", "@id": self.tam("hakkimda/#kisi"), "name": ay["yazar"]["ad"], "jobTitle": ay["yazar"]["unvan"],
                 "description": ay["yazar"].get("bilgi", ""), "alternateName": ay["yazar"].get("diger_adlar", []), "url": self.tam("hakkimda/"),
                 "image": {"@type": "ImageObject", "url": self.tam(ay["yazar"]["foto"]), "width": 800, "height": 986},
-                "sameAs": ay["yazar"].get("sosyal") or [ay["yazar"]["instagram"]], "knowsAbout": ["Seyahat", "Yazılım"]}
+                "sameAs": ay["yazar"].get("sosyal") or [ay["yazar"]["instagram"]], "knowsAbout": ["Seyahat", "Yazılım"],
+                **({"email": "mailto:" + ay["yazar"]["eposta"]} if ay["yazar"].get("eposta") else {})}
 
     def ilgili(self, y):
         aday = [x for x in self.yazilar if x is not y and y["dest"] and x["dest"] == y["dest"]]
@@ -653,7 +654,7 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
     <p class="k">{e(ay["yazar"]["unvan"])}</p>
     <h1>Hakkımda</h1>
     <div class="yazi">{"".join(f"<p>{e(p)}</p>" for p in ay["hakkimda"])}</div>
-    <a class="btn" href="{e(ay["yazar"]["instagram"])}" target="_blank" rel="noopener me">Instagram'da takip et</a>
+    <p class="iletisim-btn"><a class="btn" href="{e(ay["yazar"]["instagram"])}" target="_blank" rel="noopener me">Instagram'da takip et</a>{f' <a class="btn ikinci" href="mailto:{e(ay["yazar"]["eposta"])}">{e(ay["yazar"]["eposta"])}</a>' if ay["yazar"].get("eposta") else ""}</p>
   </div>
 </section>
 <section aria-labelledby="son"><h2 id="son" class="bolum">Son yazılar</h2>{self.izgara(self.yazilar[:4])}</section>"""
@@ -719,7 +720,8 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
                 "Çerezleri tarayıcının ayarlarından silebilir ya da engelleyebilirsin. Reklam çerezlerini engellemek siteyi kullanmana engel olmaz; yalnızca gördüğün reklamlar kişiselleştirilmez.",
             ]),
             ("Haklar ve iletişim", [
-                "6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve geçerli olduğu durumlarda GDPR kapsamındaki hakların için ya da bu sayfayla ilgili bir sorun için Instagram üzerinden yazabilirsin.",
+                "6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve geçerli olduğu durumlarda GDPR kapsamındaki hakların için ya da bu sayfayla ilgili bir sorun için "
+                + (f"{ay['yazar']['eposta']} adresine e-posta gönderebilir ya da " if ay["yazar"].get("eposta") else "") + "Instagram üzerinden yazabilirsin.",
             ]),
         ]
         baglanti = {"Google Reklam Ayarları": "https://adssettings.google.com/", "tools.google.com/dlpage/gaoptout": "https://tools.google.com/dlpage/gaoptout",
@@ -735,7 +737,7 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
         govde = f"""{krt}<article class="makale gizlilik">
 <header class="rbas"><p class="k">Yasal</p><h1>Gizlilik ve çerez politikası</h1><p class="alt">Bu sitede hangi verilerin, hangi hizmetler tarafından ve neden işlendiği.</p></header>
 <div class="yazi">{ic}
-<p><a class="btn" href="{e(ay["yazar"]["instagram"])}" target="_blank" rel="noopener">Instagram'dan yaz</a></p></div>
+<p>{f'<a class="btn" href="mailto:{e(ay["yazar"]["eposta"])}">E-posta gönder</a> ' if ay["yazar"].get("eposta") else ""}<a class="btn ikinci" href="{e(ay["yazar"]["instagram"])}" target="_blank" rel="noopener">Instagram'dan yaz</a></p></div>
 </article>"""
         sema = [ks, {"@context": "https://schema.org", "@type": "WebPage", "name": "Gizlilik ve çerez politikası", "url": self.tam("gizlilik/"), "inLanguage": "tr-TR",
                      "isPartOf": {"@id": self.tam("#site")}}]
