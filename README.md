@@ -1,6 +1,6 @@
 # Uğur Karakaş · Seyahat Blogu
 
-https://ugurkarakas.github.io/ugrkrakaswebsite/
+https://ugrkrakas.com/
 
 Arama motoruna uygun, statik bir seyahat blogu. Her yazı kendi adresinde (`blog/<slug>/`); metin, başlıklar ve şema işaretlemesi sayfanın içinde hazır gelir.
 
@@ -55,13 +55,15 @@ python3 uretici/olustur.py --veri ../ugrkrakas-social --cikti _site
 
 `SIMDI="2026-12-02 21:00"` ile belirli bir saatte sitenin nasıl görüneceği, `--site-url http://localhost:8000/` ile yerelde gezilmesi denenebilir.
 
-## Alan adı
+## Alan adı ve hosting
 
-Alan adı alınca:
+Site **https://ugrkrakas.com/** adresinde, Cloudflare Pages'te (proje `ugrkrakas`, ücretsiz plan) yayınlanır. Alan adı Cloudflare Registrar'da.
 
-1. `uretici/ayarlar.json` → `site_url`: `"https://alanadin.com/"`
-2. GitHub → Settings → Pages → Custom domain: `alanadin.com` → **Enforce HTTPS**
-3. Alan adı firmasının DNS ayarlarına GitHub Pages kayıtları: `A` kayıtları `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`; `www` için `CNAME` → `ugurkarakas.github.io`
+- Derleme GitHub Actions'ta yapılır, hazır site `wrangler pages deploy` ile yüklenir (Cloudflare'in aylık derleme sınırına takılmaz).
+- Gereken sır: depo → Settings → Secrets and variables → Actions → `CLOUDFLARE_API_TOKEN` ("Cloudflare Pages: Edit" yetkili). Hesap kimliği akışın içinde yazılı.
+- Sır yoksa akış siteyi eskisi gibi GitHub Pages'e yayınlar.
+- Sır varken eski adres (`ugurkarakas.github.io/ugrkrakaswebsite/`) yalnızca her sayfayı yeni adresteki karşılığına yönlendiren sayfaları yayınlar (`uretici/yonlendir.py`).
+- Alan adı değişirse yalnızca `uretici/ayarlar.json` → `site_url` ve Cloudflare Pages → Custom domains güncellenir.
 
 ## SEO
 

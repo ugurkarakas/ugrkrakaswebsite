@@ -1,4 +1,7 @@
-# Siteyi ugrkrakas-social verisinden ve yazilar/ klasöründen üretip GitHub Pages'e yayınlar.
+# Siteyi ugrkrakas-social verisinden ve yazilar/ klasöründen üretip yayınlar.
+# CLOUDFLARE_API_TOKEN sırrı varsa: site https://ugrkrakas.com/ (Cloudflare Pages, proje "ugrkrakas") yayınlanır,
+# eski GitHub Pages adresine her sayfa için yeni adrese yönlendirme konur.
+# Sır yoksa: site eskisi gibi GitHub Pages'te yayınlanır.
 # Saat başı çalışır: takvimde saati gelen içerik ve ileri tarihli yazılar en geç bir saat içinde yayına girer.
 # Panelden (Pages CMS) kaydedilen yazılar main'e işlendiği için hemen yeniden derlenir.
 name: Siteyi oluştur ve yayınla
@@ -23,6 +26,10 @@ concurrency:
 jobs:
   yayin:
     runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+      CLOUDFLARE_ACCOUNT_ID: 9e67d4ec6a28768377e2d6d0bf4f9a24
+      ESKI_URL: https://ugurkarakas.github.io/ugrkrakaswebsite/
     environment:
       name: github-pages
       url: ${{ steps.yayin.outputs.page_url }}
@@ -49,18 +56,36 @@ jobs:
       - run: pip install -r uretici/gereksinimler.txt
 
       - name: Siteyi üret
-        run: python3 uretici/olustur.py --veri _veri --cikti _site --indexnow indexnow.txt
+        run: |
+          if [ "$CLOUDFLARE" = "true" ]; then
+            python3 uretici/olustur.py --veri _veri --cikti _site --indexnow indexnow.txt
+          else
+            python3 uretici/olustur.py --veri _veri --cikti _site --site-url "$ESKI_URL"
+          fi
+
+      - name: Cloudflare Pages'e yükle
+        if: env.CLOUDFLARE == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          npx --yes wrangler@4 pages project create ugrkrakas --production-branch=main 2>/dev/null || true
+          npx --yes wrangler@4 pages deploy _site --project-name=ugrkrakas --branch=main --commit-dirty=true
+
+      - name: Eski adres için yönlendirmeler
+        if: env.CLOUDFLARE == 'true'
+        run: python3 uretici/yonlendir.py _site _yonlendirme "$(python3 -c "import json;print(json.load(open('uretici/ayarlar.json'))['site_url'])")"
 
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: ${{ env.CLOUDFLARE == 'true' && '_yonlendirme' || '_site' }}
 
       - id: yayin
         uses: actions/deploy-pages@v4
 
       - name: Yeni yazıları arama motorlarına bildir (IndexNow)
+        if: env.CLOUDFLARE == 'true'
         run: python3 uretici/indexnow.py indexnow.txt
 
       # GitHub, 60 gün commit almayan depolarda zamanlanmış akışları durdurur; bu adım akışı açık tutar.
