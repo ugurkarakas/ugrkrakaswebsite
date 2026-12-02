@@ -358,7 +358,7 @@ class Site:
 <meta property="og:url" content="{e(kanonik)}">
 {og_g}
 {f'<meta name="google-site-verification" content="{e(dg["google"])}">' if dg.get("google") else ""}{f'<meta name="msvalidate.01" content="{e(dg["bing"])}">' if dg.get("bing") else ""}{f'<meta name="yandex-verification" content="{e(dg["yandex"])}">' if dg.get("yandex") else ""}
-<meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="only light">
+<meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="only light">{self.reklam_bas()}
 <link rel="alternate" type="application/rss+xml" title="{e(ay["site_adi"])}" href="{self.tam("feed.xml")}">
 <link rel="alternate" type="application/feed+json" title="{e(ay["site_adi"])}" href="{self.tam("feed.json")}">
 <link rel="preconnect" href="{e("https://" + urlparse(ay["veri_url"]).netloc)}">
@@ -384,7 +384,7 @@ class Site:
 </main>
 <footer><div class="kap">
   <p class="f-ad"><b>{e(ay["site_adi"])}</b> · {e(ay["slogan"])}</p>
-  <nav aria-label="Alt menü"><a href="{self.yol("hakkimda/")}">Hakkımda</a><a href="{self.yol("destinasyon/")}">Ülkeler</a>{f'<a href="{self.yol("vize/")}">Vize rehberi</a>' if self.vize else ""}<a href="{self.yol("arsiv/")}">Arşiv</a><a href="{self.tam("feed.xml")}">RSS</a><a href="{self.tam("llms.txt")}">llms.txt</a><a href="{e(ay["yazar"]["instagram"])}" rel="noopener me">Instagram</a></nav>
+  <nav aria-label="Alt menü"><a href="{self.yol("hakkimda/")}">Hakkımda</a><a href="{self.yol("destinasyon/")}">Ülkeler</a>{f'<a href="{self.yol("vize/")}">Vize rehberi</a>' if self.vize else ""}<a href="{self.yol("arsiv/")}">Arşiv</a><a href="{self.tam("feed.xml")}">RSS</a><a href="{self.tam("llms.txt")}">llms.txt</a><a href="{self.yol("gizlilik/")}">Gizlilik ve çerezler</a><a href="{e(ay["yazar"]["instagram"])}" rel="noopener me">Instagram</a></nav>
   <p>© {datetime.now(TR).year} {e(ay["yazar"]["ad"])} · Harita verisi © OpenStreetMap katkıcıları, OpenFreeMap</p>
 </div></footer>
 </body>
@@ -662,6 +662,72 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
         self.yaz("hakkimda/index.html", self.sayfa(yol="hakkimda/", baslik=f'Hakkımda · {ay["yazar"]["ad"]}, {ay["yazar"]["unvan"].lower()}',
                                                    aciklama=kisalt(f'{ay["yazar"]["ad"]}: ' + " ".join(ay["hakkimda"][:2]), 158), govde=govde,
                                                    gorsel=self.tam(ay["yazar"]["foto"]), gorsel_wh=(800, 986), gorsel_alt=ay["yazar"]["ad"], tur="profile", sema=sema, aktif="hakkimda"))
+
+    def adsense(self):
+        """ayarlar.json > reklam > adsense: 'ca-pub-1234567890123456' (boşsa reklam yok)."""
+        k = str((self.ay.get("reklam") or {}).get("adsense") or "").strip()
+        if k.startswith("pub-"):
+            k = "ca-" + k
+        return k if re.fullmatch(r"ca-pub-\d{10,20}", k) else ""
+
+    def reklam_bas(self):
+        k = self.adsense()
+        if not k:
+            return ""
+        return (f'\n<meta name="google-adsense-account" content="{k}">'
+                f'\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={k}" crossorigin="anonymous"></script>')
+
+    def gizlilik(self):
+        ay = self.ay
+        reklam = bool(self.adsense())
+        krt, ks = self.kirinti([("Ana sayfa", ""), ("Gizlilik ve çerezler", "gizlilik/")])
+        bolumler = [
+            ("Kısaca", [
+                f"Bu site ({self.url.rstrip('/')}) {ay['yazar']['ad']} tarafından yayınlanan kişisel bir seyahat blogudur. Üyelik, yorum ya da form yoktur; senden ad, e-posta ya da başka bir kişisel bilgi istemiyoruz.",
+                "Siteyi gezerken bazı teknik bilgiler (IP adresi, tarayıcı türü, ziyaret edilen sayfa gibi) aşağıda adı geçen hizmet sağlayıcılar tarafından işlenebilir. Bu sayfa hangi hizmetlerin neyi, neden işlediğini anlatır.",
+            ]),
+            ("Barındırma ve güvenlik: Cloudflare", [
+                "Site Cloudflare altyapısında yayınlanır. Cloudflare, siteyi hızlı sunmak ve saldırılara karşı korumak için ziyaret sırasında IP adresi gibi teknik bilgileri işler; kötü niyetli trafiği ayırt etmek için gerekli güvenlik çerezleri kullanabilir. Bu çerezler reklam ya da takip için kullanılmaz.",
+            ]),
+            ("Reklamlar: Google AdSense", [
+                "Sitede Google AdSense aracılığıyla reklam gösterilir." if reklam else "Sitede Google AdSense aracılığıyla reklam gösterilebilir.",
+                "Google dahil üçüncü taraf sağlayıcılar, bu siteye ve internetteki diğer sitelere yaptığın önceki ziyaretlere dayalı reklamlar göstermek için çerez kullanır. Google'ın reklam çerezlerini kullanması, Google ve iş ortaklarının bu siteye ve/veya internetteki diğer sitelere yaptığın ziyaretlere göre sana reklam sunmasına olanak tanır.",
+                "Kişiselleştirilmiş reklamları Google Reklam Ayarları sayfasından kapatabilirsin. Üçüncü taraf sağlayıcıların kişiselleştirilmiş reklam çerezlerini www.aboutads.info/choices adresinden de devre dışı bırakabilirsin.",
+                "Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'den gelen ziyaretçilere reklam çerezleri için onay penceresi gösterilir; tercihini istediğin zaman değiştirebilirsin.",
+            ]),
+            ("Haritalar ve görseller", [
+                "Haritalı yazılardaki harita karoları OpenFreeMap sunucularından yüklenir (harita verisi © OpenStreetMap katkıcıları). Bazı görseller sitenin içerik deposundan (GitHub Pages) yüklenir. Bu sunucular, içeriği sana iletmek için IP adresin gibi teknik bilgileri görebilir.",
+            ]),
+            ("Çerezleri yönetmek", [
+                "Çerezleri tarayıcının ayarlarından silebilir ya da engelleyebilirsin. Reklam çerezlerini engellemek siteyi kullanmana engel olmaz; yalnızca gördüğün reklamlar kişiselleştirilmez.",
+            ]),
+            ("Haklar ve iletişim", [
+                "6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve geçerli olduğu durumlarda GDPR kapsamındaki hakların için ya da bu sayfayla ilgili bir sorun için Instagram üzerinden yazabilirsin.",
+            ]),
+        ]
+        baglanti = {"Google Reklam Ayarları": "https://adssettings.google.com/",
+                    "www.aboutads.info/choices": "https://www.aboutads.info/choices"}
+        def p_html(x):
+            x = e(x)
+            for ad, u in baglanti.items():
+                x = x.replace(e(ad), f'<a href="{u}" target="_blank" rel="noopener">{e(ad)}</a>', 1)
+            return f"<p>{x}</p>"
+        ic = "".join(f'<h2>{e(b)}</h2>{"".join(p_html(x) for x in ps)}' for b, ps in bolumler)
+        ic += ('<p>Google\'ın verileri nasıl kullandığını <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">'
+               'Google iş ortağı sitelerinde veri kullanımı</a> sayfasında okuyabilirsin.</p>')
+        govde = f"""{krt}<article class="makale gizlilik">
+<header class="rbas"><p class="k">Yasal</p><h1>Gizlilik ve çerez politikası</h1><p class="alt">Bu sitede hangi verilerin, hangi hizmetler tarafından ve neden işlendiği.</p></header>
+<div class="yazi">{ic}
+<p><a class="btn" href="{e(ay["yazar"]["instagram"])}" target="_blank" rel="noopener">Instagram'dan yaz</a></p></div>
+</article>"""
+        sema = [ks, {"@context": "https://schema.org", "@type": "WebPage", "name": "Gizlilik ve çerez politikası", "url": self.tam("gizlilik/"), "inLanguage": "tr-TR",
+                     "isPartOf": {"@id": self.tam("#site")}}]
+        self.yaz("gizlilik/index.html", self.sayfa(yol="gizlilik/", baslik=f"Gizlilik ve çerez politikası · {ay['site_adi']}",
+                                                   aciklama="Bu sitede hangi verilerin hangi hizmetlerce işlendiği: Cloudflare, Google AdSense reklam çerezleri, haritalar ve çerez tercihleri.",
+                                                   govde=govde, sema=sema, aktif=""))
+        k = self.adsense()
+        if k:
+            self.yaz("ads.txt", f"google.com, {k[3:]}, DIRECT, f08c47fec0942fa0\n")
 
     def makale_sema(self, y, yol, acik, kelime=None):
         m = {"@context": "https://schema.org", "@type": "BlogPosting", "@id": self.tam(yol + "#yazi"), "mainEntityOfPage": {"@type": "WebPage", "@id": self.tam(yol)},
@@ -1127,6 +1193,7 @@ def main():
     s.destinasyon_dizini()
     s.arsiv()
     s.hakkimda()
+    s.gizlilik()
     for y in yazilar:
         s.yazi(y)
     if s.vize:
