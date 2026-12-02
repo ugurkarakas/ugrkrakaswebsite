@@ -358,7 +358,7 @@ class Site:
 <meta property="og:url" content="{e(kanonik)}">
 {og_g}
 {f'<meta name="google-site-verification" content="{e(dg["google"])}">' if dg.get("google") else ""}{f'<meta name="msvalidate.01" content="{e(dg["bing"])}">' if dg.get("bing") else ""}{f'<meta name="yandex-verification" content="{e(dg["yandex"])}">' if dg.get("yandex") else ""}
-<meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="only light">{self.reklam_bas()}
+<meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="only light">{self.analitik_bas()}{self.reklam_bas()}
 <link rel="alternate" type="application/rss+xml" title="{e(ay["site_adi"])}" href="{self.tam("feed.xml")}">
 <link rel="alternate" type="application/feed+json" title="{e(ay["site_adi"])}" href="{self.tam("feed.json")}">
 <link rel="preconnect" href="{e("https://" + urlparse(ay["veri_url"]).netloc)}">
@@ -670,6 +670,19 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
             k = "ca-" + k
         return k if re.fullmatch(r"ca-pub-\d{10,20}", k) else ""
 
+    def analitik_bas(self):
+        """ayarlar.json > analitik > ga4: 'G-XXXXXXX' (boşsa yok). AB/İngiltere/İsviçre'de izin verilene kadar
+        çerezsiz çalışır (Consent Mode v2); izin AdSense'in Google CMP mesajından gelir."""
+        k = str((self.ay.get("analitik") or {}).get("ga4") or "").strip().upper()
+        if not re.fullmatch(r"G-[A-Z0-9]{4,15}", k):
+            return ""
+        bolge = ("AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH")
+        return (f'\n<script async src="https://www.googletagmanager.com/gtag/js?id={k}"></script>'
+                "\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}"
+                "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500,"
+                f"region:{json.dumps(list(bolge))}}});"
+                f"gtag('js',new Date());gtag('config','{k}');</script>")
+
     def reklam_bas(self):
         k = self.adsense()
         if not k:
@@ -689,6 +702,10 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
             ("Barındırma ve güvenlik: Cloudflare", [
                 "Site Cloudflare altyapısında yayınlanır. Cloudflare, siteyi hızlı sunmak ve saldırılara karşı korumak için ziyaret sırasında IP adresi gibi teknik bilgileri işler; kötü niyetli trafiği ayırt etmek için gerekli güvenlik çerezleri kullanabilir. Bu çerezler reklam ya da takip için kullanılmaz.",
             ]),
+            *([("Ziyaret istatistikleri: Google Analytics", [
+                "Sitenin nasıl kullanıldığını (hangi sayfaların okunduğu, ziyaretçilerin hangi ülkeden ve hangi kaynaktan geldiği) anlamak için Google Analytics kullanılır. Google Analytics bu amaçla çerez kullanır ve bilgileri toplu raporlar halinde sunar; seni kişisel olarak tanımlamaz.",
+                "Avrupa Ekonomik Alanı, Birleşik Krallık ve İsviçre'de istatistik çerezleri yalnızca onay penceresinde izin verirsen kullanılır. Google Analytics'i tüm sitelerde engellemek için Google'ın tarayıcı eklentisini (tools.google.com/dlpage/gaoptout) kullanabilirsin.",
+            ])] if self.analitik_bas() else []),
             ("Reklamlar: Google AdSense", [
                 "Sitede Google AdSense aracılığıyla reklam gösterilir." if reklam else "Sitede Google AdSense aracılığıyla reklam gösterilebilir.",
                 "Google dahil üçüncü taraf sağlayıcılar, bu siteye ve internetteki diğer sitelere yaptığın önceki ziyaretlere dayalı reklamlar göstermek için çerez kullanır. Google'ın reklam çerezlerini kullanması, Google ve iş ortaklarının bu siteye ve/veya internetteki diğer sitelere yaptığın ziyaretlere göre sana reklam sunmasına olanak tanır.",
@@ -705,7 +722,7 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
                 "6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve geçerli olduğu durumlarda GDPR kapsamındaki hakların için ya da bu sayfayla ilgili bir sorun için Instagram üzerinden yazabilirsin.",
             ]),
         ]
-        baglanti = {"Google Reklam Ayarları": "https://adssettings.google.com/",
+        baglanti = {"Google Reklam Ayarları": "https://adssettings.google.com/", "tools.google.com/dlpage/gaoptout": "https://tools.google.com/dlpage/gaoptout",
                     "www.aboutads.info/choices": "https://www.aboutads.info/choices"}
         def p_html(x):
             x = e(x)
