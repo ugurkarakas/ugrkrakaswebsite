@@ -307,6 +307,8 @@ footer a:hover{color:var(--ink)}
 
 /* vize rehberi */
 .bayrak{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-weight:400;letter-spacing:0}
+/* Windows'ta bayrak emojileri renkli görünmüyor (sistem fontunda yok); geniş ekranda (çoğunlukla masaüstü) gizle, dar ekranda (mobil) göster */
+@media (min-width:601px){.bayrak{display:none}}
 .vrozet{display:inline-flex;align-items:center;gap:6px;flex:none;font-size:12px;font-weight:600;line-height:1.3;white-space:nowrap;color:var(--ink);background:color-mix(in srgb,var(--r) 14%,var(--zemin));border-radius:99px;padding:3px 10px 3px 8px}
 .vrozet i{width:7px;height:7px;border-radius:50%;background:var(--r)}
 .vgiris{grid-template-columns:minmax(0,7fr) minmax(0,4fr);align-items:start}
