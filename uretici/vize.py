@@ -210,7 +210,7 @@ q.addEventListener('input',uygula);f.addEventListener('click',function(e){var b=
         diger = ""
         if komsu:
             diger = (f'<section aria-labelledby="diger" class="vdiger"><h2 id="diger" class="bolum">{e(grup + " ülkeleri" if grup else (v.get("bolge") or "Bölgedeki") + " vizeleri")}</h2>'
-                     '<div class="ulkeler">' + "".join(f'<a href="{s.yol(self.yol(x))}"><span aria-hidden="true">{bayrak(x.get("iso"))}</span> {e(x["ulke"])}</a>' for x in komsu) +
+                     '<div class="ulkeler">' + "".join(f'<a href="{s.yol(self.yol(x))}"><span class="bayrak" aria-hidden="true">{bayrak(x.get("iso"))}</span> {e(x["ulke"])}</a>' for x in komsu) +
                      f'</div><p class="hepsi"><a class="btn ikinci" href="{s.yol("vize/")}">Tüm vize rehberi ({len(self.liste)} ülke) →</a> {gezi}</p></section>')
 
         k = v.get("kontrol")
@@ -315,7 +315,7 @@ q.addEventListener('input',uygula);f.addEventListener('click',function(e){var b=
         s = self.s
         L = [v for v in self.liste if v.get("populer")] or self.liste
         return (f'<section aria-labelledby="vize-serit" class="ulke-serit"><h2 id="vize-serit" class="bolum">{e(baslik)}</h2><div class="ulkeler">' +
-                "".join(f'<a href="{s.yol(self.yol(v))}"><span aria-hidden="true">{bayrak(v.get("iso"))}</span> {e(v["ulke"])}</a>' for v in L[:adet]) +
+                "".join(f'<a href="{s.yol(self.yol(v))}"><span class="bayrak" aria-hidden="true">{bayrak(v.get("iso"))}</span> {e(v["ulke"])}</a>' for v in L[:adet]) +
                 f'<a href="{s.yol("vize/")}">Tüm ülkeler <span>{len(self.liste)}</span></a></div></section>')
 
     def ulke_baglantisi(self, dest_k):
