@@ -58,6 +58,20 @@ def jsonld(o):
     return '<script type="application/ld+json">' + json.dumps(o, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
 
 
+def faq_sema(govde_html):
+    """Yazı içindeki 'Sık sorulanlar' H2 bölümünden (H3 soru + altındaki metin) FAQPage şeması çıkarır."""
+    m = re.search(r'<h2[^>]*>\s*[Ss][ıIiİ]k\s+[Ss]orul[^<]*</h2>(.*?)(?=<h2[^>]*>|\Z)', govde_html, re.S)
+    if not m:
+        return None
+    temizle = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+    sorular = []
+    for qm in re.finditer(r'<h3[^>]*>(.*?)</h3>((?:(?!<h[23][ >]).)*)', m.group(1), re.S):
+        soru, cevap = temizle(qm.group(1)), temizle(qm.group(2))
+        if soru and cevap:
+            sorular.append({"@type": "Question", "name": soru, "acceptedAnswer": {"@type": "Answer", "text": cevap}})
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": sorular} if sorular else None
+
+
 def zaman(x):
     """Panelden gelen tarih (str/date/datetime) -> İstanbul saatli datetime"""
     if not x:
@@ -375,11 +389,11 @@ class Site:
 <a class="atla" href="#ana">İçeriğe geç</a>
 <header class="ust"><div class="kap">
   <a class="logo" href="{self.yol()}">{e(ay["kisa_ad"])} <span>· {e(ay.get("site_turu", "Blog"))}</span></a>
-  <nav class="menu" aria-label="Site">{f'<a href="{self.yol("vize/")}"' + (" aria-current=page" if aktif == "vize" else "") + ">Vize</a>" if self.vize else ""}<a class="m-ulke" href="{self.yol("destinasyon/")}"{" aria-current=page" if aktif == "destinasyon" else ""}>Ülkeler</a><a href="{self.yol("hakkimda/")}"{" aria-current=page" if aktif == "hakkimda" else ""}>Hakkımda</a><a class="ig" href="{e(ay["yazar"]["instagram"])}" target="_blank" rel="noopener me">Instagram</a></nav>
+  <nav class="menu" aria-label="Site">{f'<a href="{self.yol("vize/")}"' + (" aria-current=page" if aktif == "vize" else "") + ">Vize</a>" if self.vize else ""}<a class="m-ulke" href="{self.yol("destinasyon/")}"{" aria-current=page" if aktif == "destinasyon" else ""}>Ülkeler</a><a href="{self.yol("hakkimda/")}"{" aria-current=page" if aktif == "hakkimda" else ""}>Hakkımda</a><a class="m-ara" href="{self.yol("ara/")}"{" aria-current=page" if aktif == "ara" else ""} aria-label="Sitede ara"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a class="ig" href="{e(ay["yazar"]["instagram"])}" target="_blank" rel="noopener me">Instagram</a></nav>
 </div>
 <nav class="kategoriler" aria-label="Kategoriler"><div class="kap"><a href="{self.yol()}"{" aria-current=page" if aktif == "anasayfa" else ""}>Son yazılar</a>{nav}<a href="{self.yol("arsiv/")}"{" aria-current=page" if aktif == "arsiv" else ""}>Arşiv</a></div></nav>
 </header>
-<main id="ana" class="kap">
+<main id="ana" class="kap" data-pagefind-body>
 {govde}
 </main>
 <footer><div class="kap">
@@ -455,6 +469,37 @@ class Site:
         aday += [x for x in self.yazilar if x is not y and set(x["katlar"]) & set(y["katlar"]) and x not in aday]
         aday += [x for x in self.yazilar if x is not y and x not in aday]
         return aday[:3]
+
+    def komsu(self, y):
+        """Aynı ana kategorideki bir önceki (eski) ve bir sonraki (yeni) yazı."""
+        ayni = [x for x in self.yazilar if y["kat"] in x["katlar"]]
+        i = next((n for n, x in enumerate(ayni) if x is y), None)
+        if i is None:
+            return None, None
+        sonraki = ayni[i - 1] if i > 0 else None
+        onceki = ayni[i + 1] if i + 1 < len(ayni) else None
+        return onceki, sonraki
+
+    def komsu_nav(self, y):
+        onceki, sonraki = self.komsu(y)
+        if not onceki and not sonraki:
+            return ""
+        oge = lambda y2, sira, ok: f'<a class="komsu-link {ok}" href="{self.yol("blog/" + y2["slug"] + "/")}"><span class="k">{sira}</span><b>{e(y2["baslik"])}</b></a>' if y2 else "<span></span>"
+        return f"""<nav class="komsu" aria-label="Diğer yazılar">
+  {oge(onceki, "← Önceki yazı", "onceki")}
+  {oge(sonraki, "Sonraki yazı →", "sonraki")}
+</nav>"""
+
+    def paylas(self, y, yol):
+        url, baslik = self.tam(yol), quote(y["baslik"])
+        u = quote(url, safe="")
+        return f"""<div class="paylas" aria-label="Paylaş">
+  <span class="k">Paylaş</span>
+  <a href="https://wa.me/?text={baslik}%20{u}" target="_blank" rel="noopener" aria-label="WhatsApp'ta paylaş"><svg viewBox="0 0 24 24" aria-hidden="true" width="19" height="19"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2Zm0 18.2a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1-1.7-.8c-.2-.1-.4-.1-.6.1s-.7.8-.8 1-.3.2-.6.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.5.2-.3a.6.6 0 0 0 0-.5c-.1-.1-.6-1.5-.8-2s-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-1 2.3 5.3 5.3 0 0 0 1.1 2.8 12 12 0 0 0 4.6 4c.6.3 1.1.4 1.5.6a3.6 3.6 0 0 0 1.6.1 2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .1-1.3c-.1-.1-.2-.2-.5-.3Z"/></svg></a>
+  <a href="https://t.me/share/url?url={u}&amp;text={baslik}" target="_blank" rel="noopener" aria-label="Telegram'da paylaş"><svg viewBox="0 0 24 24" aria-hidden="true" width="19" height="19"><path fill="currentColor" d="m21.9 4.3-3.2 15.6c-.2 1.1-.9 1.3-1.8.8l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.3-8.4c.4-.4-.1-.6-.6-.2L7 13l-4.9-1.5c-1-.3-1.1-1 .2-1.5L20.5 3.1c.9-.3 1.7.2 1.4 1.2Z"/></svg></a>
+  <a href="https://twitter.com/intent/tweet?url={u}&amp;text={baslik}" target="_blank" rel="noopener" aria-label="X'te paylaş"><svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17"><path fill="currentColor" d="M18.3 2H21l-6.4 7.3L22.5 22h-6.8l-5.3-6.9L4.3 22H1.6l6.9-7.8L1 2h7l4.8 6.3L18.3 2Zm-1.2 18h1.9L7 4h-2l12.1 16Z"/></svg></a>
+  <button type="button" class="paylas-kopya" data-url="{e(url)}"><svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M9 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2M7 9h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2Z"/></svg><span>Kopyala</span></button>
+</div>"""
 
     def okuma(self, kelime):
         return f"{max(1, round(kelime / 200))} dk okuma"
@@ -664,6 +709,17 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
                                                    aciklama=kisalt(f'{ay["yazar"]["ad"]}: ' + " ".join(ay["hakkimda"][:2]), 158), govde=govde,
                                                    gorsel=self.tam(ay["yazar"]["foto"]), gorsel_wh=(800, 986), gorsel_alt=ay["yazar"]["ad"], tur="profile", sema=sema, aktif="hakkimda"))
 
+    def arama(self):
+        """Pagefind'ın dizinlediği, siteyi arama kutusu. Derlemeden sonra `npx pagefind --site <çıktı>` çalıştırılmalı."""
+        krt, ks = self.kirinti([("Ana sayfa", ""), ("Ara", "ara/")])
+        govde = f"""{krt}<section class="giris kucuk"><p class="k">Ara</p><h1>Sitede ara</h1><p class="alt">Yazı, ülke ya da vize sayfası ara.</p></section>
+<div id="arama-kutusu"></div>
+<link rel="stylesheet" href="{self.yol("pagefind/pagefind-ui.css")}">
+<script src="{self.yol("pagefind/pagefind-ui.js")}"></script>
+<script>window.addEventListener('DOMContentLoaded',function(){{if(window.PagefindUI){{new PagefindUI({{element:"#arama-kutusu",showSubResults:true,showImages:false,resetStyles:false}})}}}})</script>"""
+        self.yaz("ara/index.html", self.sayfa(yol="ara/", baslik=f"Sitede ara · {self.ay['site_adi']}", aciklama="Yazı, ülke ve vize sayfalarında ara.",
+                                              govde=govde, sema=[ks], aktif="ara", index=False))
+
     def adsense(self):
         """ayarlar.json > reklam > adsense: 'ca-pub-1234567890123456' (boşsa reklam yok)."""
         k = str((self.ay.get("reklam") or {}).get("adsense") or "").strip()
@@ -784,7 +840,10 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
 
     def yazi_sonu(self, y):
         il = self.ilgili(y)
-        return f"""{self.yazar_kutusu()}
+        vize_kutu = self.vize.ulke_baglantisi(slugla(y["dest"])) if self.vize and y["dest"] else ""
+        return f"""{vize_kutu}
+{self.yazar_kutusu()}
+{self.komsu_nav(y)}
 {f'<section aria-labelledby="ilgili"><h2 id="ilgili" class="bolum">Bunlar da ilgini çekebilir</h2>{self.izgara(il)}</section>' if il else ""}"""
 
     def ek_meta(self, y):
@@ -951,6 +1010,7 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
         govde = f"""{krt}
 <article class="yazi-sayfa">
 {self.yazi_basligi(y)}
+{self.paylas(y, yol)}
 <div class="duzen">
   <div class="vid">{medya}</div>
   <div>
@@ -963,7 +1023,8 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
 </article>
 {self.yazi_sonu(y)}
 {f'<script src="{self.yol("site/harita.js")}?v={self.surum}" defer></script>' if harita else ""}
-{f'<script src="{self.yol("site/galeri.js")}?v={self.surum}" defer></script>' if len(y["slaytlar"]) > 1 else ""}"""
+{f'<script src="{self.yol("site/galeri.js")}?v={self.surum}" defer></script>' if len(y["slaytlar"]) > 1 else ""}
+<script src="{self.yol("site/paylas.js")}?v={self.surum}" defer></script>"""
 
         m = self.makale_sema(y, yol, acik)
         if yerler:
@@ -1080,6 +1141,7 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
         govde = f"""{krt}
 <article class="makale">
 {self.yazi_basligi(y, kelime)}
+{self.paylas(y, yol)}
 {kapak}
 {icindekiler}
 <div class="yazi">{govde_html}</div>
@@ -1088,13 +1150,15 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
 </article>
 {self.yazi_sonu(y)}
 {f'<script src="{self.yol("site/harita.js")}?v={self.surum}" defer></script>' if y["duraklar"] else ""}
-{f'<script src="{self.yol("site/buyut.js")}?v={self.surum}" defer></script>' if "<figure" in govde_html else ""}"""
+{f'<script src="{self.yol("site/buyut.js")}?v={self.surum}" defer></script>' if "<figure" in govde_html else ""}
+<script src="{self.yol("site/paylas.js")}?v={self.surum}" defer></script>"""
         m = self.makale_sema(y, yol, acik, kelime)
         if y["duraklar"]:
             m["mentions"] = [{"@type": "Place", "name": s["ad"], "geo": {"@type": "GeoCoordinates", "latitude": s["konum"][1], "longitude": s["konum"][0]},
                               "address": {"@type": "PostalAddress", "addressLocality": y["sehir"], **({"addressCountry": y["dest"]} if y["dest"] else {})}} for s in y["duraklar"]]
+        faq = faq_sema(govde_html)
         self.yaz(yol + "index.html", self.sayfa(yol=yol, baslik=y["seo_baslik"] or f"{y['baslik']} | {ay['kisa_ad']}", aciklama=acik, govde=govde, gorsel=y["kapak"], gorsel_wh=y["kapak_wh"],
-                                               gorsel_alt=y["kapak_alt"], tur="article", ek_bas=self.ek_meta(y), sema=[ks, m], aktif=y["kat"], lcp=y["kapak"], tema=self.renk(y["kat"]),
+                                               gorsel_alt=y["kapak_alt"], tur="article", ek_bas=self.ek_meta(y), sema=[ks, m] + ([faq] if faq else []), aktif=y["kat"], lcp=y["kapak"], tema=self.renk(y["kat"]),
                                                sitemap=(y["guncel"], y["kapak"], None)))
 
     # ----- ekler -----
@@ -1213,6 +1277,7 @@ def main():
     s.arsiv()
     s.hakkimda()
     s.gizlilik()
+    s.arama()
     for y in yazilar:
         s.yazi(y)
     if s.vize:

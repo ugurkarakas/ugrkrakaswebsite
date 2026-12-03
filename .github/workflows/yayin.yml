@@ -63,6 +63,9 @@ jobs:
             python3 uretici/olustur.py --veri _veri --cikti _site --site-url "$ESKI_URL"
           fi
 
+      - name: Siteyi ara için dizinle (Pagefind)
+        run: npx --yes pagefind --site _site
+
       - name: Cloudflare Pages'e yükle
         if: env.CLOUDFLARE == 'true'
         env:
