@@ -188,12 +188,13 @@ h2{font-family:InterDisplay,Inter,sans-serif;font-weight:600;font-size:28px;lett
 .cta{margin-top:40px;padding:28px;border-radius:var(--r);background:var(--gri)}
 .cta b{display:block;font-size:20px;letter-spacing:-.01em;margin-bottom:4px}
 .cta p{color:var(--ink2)}
-.paylas{display:flex;align-items:center;gap:10px;margin:18px 0 0}
-.paylas .k{font-size:13px;margin-right:2px}
-.paylas a,.paylas button{display:flex;align-items:center;gap:6px;width:36px;height:36px;border-radius:50%;background:var(--gri);color:var(--ink2);justify-content:center;font:inherit;border:0;cursor:pointer;transition:background .2s,color .2s}
-.paylas a:hover,.paylas button:hover{background:var(--ink);color:var(--zemin)}
-.paylas-kopya{width:auto!important;padding:0 14px}
-.paylas-kopya span{font-size:13px;font-weight:600;white-space:nowrap}
+.paylas{display:flex;align-items:center;gap:14px;margin:26px 0 34px;padding-top:22px;border-top:1px solid var(--cizgi)}
+.paylas .k{font-size:13px;flex:none}
+.pay-grup{display:flex;align-items:center;gap:8px}
+.pay-ikon{display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border-radius:50%;background:var(--gri);color:var(--ink2);font:inherit;border:0;cursor:pointer;transition:background .2s,color .2s}
+.pay-ikon:hover{background:var(--ink);color:var(--zemin)}
+.paylas-kopya .ikon-tamam{color:#30B158}
+.paylas-kopya:hover .ikon-tamam{color:inherit}
 .komsu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:40px 0 0}
 .komsu-link{display:block;padding:18px 20px;border-radius:18px;background:var(--gri)}
 .komsu-link.sonraki{text-align:right}
