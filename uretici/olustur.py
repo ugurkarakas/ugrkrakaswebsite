@@ -372,7 +372,7 @@ class Site:
 <meta property="og:url" content="{e(kanonik)}">
 {og_g}
 {f'<meta name="google-site-verification" content="{e(dg["google"])}">' if dg.get("google") else ""}{f'<meta name="msvalidate.01" content="{e(dg["bing"])}">' if dg.get("bing") else ""}{f'<meta name="yandex-verification" content="{e(dg["yandex"])}">' if dg.get("yandex") else ""}
-<meta name="theme-color" content="#FFFEFB"><meta name="color-scheme" content="only light">{self.analitik_bas()}{self.reklam_bas()}
+<meta name="theme-color" content="#FFFFFF"><meta name="color-scheme" content="only light">{self.analitik_bas()}{self.reklam_bas()}
 <link rel="alternate" type="application/rss+xml" title="{e(ay["site_adi"])}" href="{self.tam("feed.xml")}">
 <link rel="alternate" type="application/feed+json" title="{e(ay["site_adi"])}" href="{self.tam("feed.json")}">
 <link rel="preconnect" href="{e("https://" + urlparse(ay["veri_url"]).netloc)}">
