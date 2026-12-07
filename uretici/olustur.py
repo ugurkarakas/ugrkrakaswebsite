@@ -30,7 +30,7 @@ GORSEL_MAKS, KUCUK_MAKS = 1600, 600
 ANASAYFA_ADET = 24
 SWIPER_ADET = 5  # ana sayfanın başındaki kaydırmalı şeritteki yazı sayısı
 ESKI = datetime(2000, 1, 1, tzinfo=TR)
-GUN_RENK = ["#0A84FF", "#FF9F0A", "#FF375F", "#30B158", "#AF52DE", "#5E5CE6", "#FF453A"]
+GUN_RENK = ["#2E6A60", "#C27A12", "#B0404C", "#5C7A33", "#80507A", "#4C5896", "#A9442C"]
 
 e = lambda s: html.escape(str(s or ""), quote=True)
 tek = lambda s: re.sub(r"\s*\n\s*", " ", str(s or "")).strip()
@@ -167,7 +167,7 @@ def sosyal_yazilar(veri, ay, simdi):
             "slaytlar": [V + f for f in sorted(x for x in dosyalar if re.fullmatch(rf"carousel/{re.escape(slug)}/\d+\.jpg", x))] if v.get("tur") == "carousel" else [],
             "etiketler": re.findall(r"#(\w+)", v.get("ilk_yorum") or ""), "kendi": None,
             "duraklar": [{"ad": s["ad"], "gun": None, "etiket": s.get("etiket", ""), "metin": s.get("metin", ""), "konum": s["konum"],
-                          "renk": ((v["harita"].get("kategoriler") or {}).get(s.get("kat"), {}) or {}).get("renk", "#FF453A")}
+                          "renk": ((v["harita"].get("kategoriler") or {}).get(s.get("kat"), {}) or {}).get("renk", "#A9561A")}
                          for s in v["harita"]["duraklar"]] if v.get("harita") and v["harita"].get("duraklar") and not v["harita"].get("cikis") else [],
             "sehir": (v.get("harita") or {}).get("sehir") or (v.get("konum") or "").split(",")[0],
         })
@@ -247,7 +247,7 @@ def kendi_yazilar(ay, simdi, gor):
             try:
                 gun = int(d.get("gun") or 0) or None
                 duraklar.append({"ad": tek(d["ad"]), "gun": gun, "etiket": tek(d.get("etiket")) or (f"{gun}. gün" if gun else ""), "metin": tek(d.get("metin")),
-                                 "konum": [float(d["boylam"]), float(d["enlem"])], "renk": GUN_RENK[(gun - 1) % len(GUN_RENK)] if gun else "#FF453A"})
+                                 "konum": [float(d["boylam"]), float(d["enlem"])], "renk": GUN_RENK[(gun - 1) % len(GUN_RENK)] if gun else "#A9561A"})
             except (KeyError, TypeError, ValueError):
                 print(f"uyarı: {p.name} durak okunamadı: {d}", file=sys.stderr)
         a = gor.ad(v.get("kapak"))
@@ -326,7 +326,7 @@ class Site:
                 g.setdefault(k, [y[ad], 0])[1] += 1
         return sorted(g.items(), key=lambda kv: (sira.index(kv[1][0]) if kv[1][0] in sira else 99, -kv[1][1], kv[0]))
 
-    renk = lambda self, k: self.konu.get(k, {}).get("renk", "#FF453A")
+    renk = lambda self, k: self.konu.get(k, {}).get("renk", "#A9561A")
     yol = lambda self, p="": self.base + p
     tam = lambda self, p="": self.url + p
 
@@ -372,11 +372,12 @@ class Site:
 <meta property="og:url" content="{e(kanonik)}">
 {og_g}
 {f'<meta name="google-site-verification" content="{e(dg["google"])}">' if dg.get("google") else ""}{f'<meta name="msvalidate.01" content="{e(dg["bing"])}">' if dg.get("bing") else ""}{f'<meta name="yandex-verification" content="{e(dg["yandex"])}">' if dg.get("yandex") else ""}
-<meta name="theme-color" content="#ffffff"><meta name="color-scheme" content="only light">{self.analitik_bas()}{self.reklam_bas()}
+<meta name="theme-color" content="#FFFEFB"><meta name="color-scheme" content="only light">{self.analitik_bas()}{self.reklam_bas()}
 <link rel="alternate" type="application/rss+xml" title="{e(ay["site_adi"])}" href="{self.tam("feed.xml")}">
 <link rel="alternate" type="application/feed+json" title="{e(ay["site_adi"])}" href="{self.tam("feed.json")}">
 <link rel="preconnect" href="{e("https://" + urlparse(ay["veri_url"]).netloc)}">
 <link rel="preload" href="{self.yol("site/font/inter-SemiBold.woff2")}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{self.yol("site/font/literata-SemiBold.woff2")}" as="font" type="font/woff2" crossorigin>
 {f'<link rel="preload" as="image" href="{e(lcp)}" fetchpriority="high">' if lcp else ""}
 <link rel="stylesheet" href="{self.yol("site/stil.css")}?v={self.surum}">
 <link rel="icon" href="{self.yol("site/img/favicon.svg")}" type="image/svg+xml">
@@ -389,7 +390,7 @@ class Site:
 <a class="atla" href="#ana">İçeriğe geç</a>
 <header class="ust"><div class="kap">
   <a class="logo" href="{self.yol()}">{e(ay["kisa_ad"])} <span>· {e(ay.get("site_turu", "Blog"))}</span></a>
-  <nav class="menu" aria-label="Site">{f'<a href="{self.yol("vize/")}"' + (" aria-current=page" if aktif == "vize" else "") + ">Vize</a>" if self.vize else ""}<a class="m-ulke" href="{self.yol("destinasyon/")}"{" aria-current=page" if aktif == "destinasyon" else ""}>Ülkeler</a><a href="{self.yol("hakkimda/")}"{" aria-current=page" if aktif == "hakkimda" else ""}>Hakkımda</a><a class="m-ara" href="{self.yol("ara/")}"{" aria-current=page" if aktif == "ara" else ""} aria-label="Sitede ara"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a class="ig" href="{e(ay["yazar"]["instagram"])}" target="_blank" rel="noopener me">Instagram</a></nav>
+  <nav class="menu" aria-label="Site">{f'<a href="{self.yol("vize/")}"' + (" aria-current=page" if aktif == "vize" else "") + ">Vize</a>" if self.vize else ""}<a class="m-ulke" href="{self.yol("destinasyon/")}"{" aria-current=page" if aktif == "destinasyon" else ""}>Ülkeler</a><a href="{self.yol("hakkimda/")}"{" aria-current=page" if aktif == "hakkimda" else ""}>Hakkımda</a><a class="m-ara" href="{self.yol("ara/")}"{" aria-current=page" if aktif == "ara" else ""} aria-label="Sitede ara"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a><a class="ig" href="{e(ay["yazar"]["instagram"])}" target="_blank" rel="noopener me" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" width="18" height="18"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg><span>Instagram</span></a></nav>
 </div>
 <nav class="kategoriler" aria-label="Kategoriler"><div class="kap"><a href="{self.yol()}"{" aria-current=page" if aktif == "anasayfa" else ""}>Son yazılar</a>{nav}<a href="{self.yol("arsiv/")}"{" aria-current=page" if aktif == "arsiv" else ""}>Arşiv</a></div></nav>
 </header>
@@ -977,7 +978,7 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
         if H and H.get("duraklar"):
             D = H["duraklar"]
             sehir = "" if H.get("cikis") else ", " + (H.get("sehir") or "")
-            renk = lambda s: (H.get("kategoriler", {}).get(s.get("kat"), {}) or {}).get("renk", "#FF453A")
+            renk = lambda s: (H.get("kategoriler", {}).get(s.get("kat"), {}) or {}).get("renk", "#A9561A")
             tumu = ""
             if not H.get("cikis") and len(D) > 1:
                 k = lambda s: f'{s["konum"][1]},{s["konum"][0]}'

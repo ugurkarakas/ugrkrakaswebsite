@@ -30,7 +30,7 @@
       map.addSource('rota', { type: 'geojson', data: { type: 'FeatureCollection', features: cizgiler.map(function (c, i) {
         return { type: 'Feature', properties: { gun: gg[i] || 0 }, geometry: { type: 'LineString', coordinates: c } };
       }) } });
-      map.addLayer({ id: 'rota', type: 'line', source: 'rota', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#1D1D1F', 'line-width': 2.5, 'line-dasharray': [2, 2], 'line-opacity': .7 } });
+      map.addLayer({ id: 'rota', type: 'line', source: 'rota', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#2B2420', 'line-width': 2.5, 'line-dasharray': [2, 2], 'line-opacity': .7 } });
       yuklendi = true; if (bolum) uygula(true);
     });
     var ekle = function (el, konum, ad) { return new maplibregl.Marker({ element: el }).setLngLat(konum).setPopup(new maplibregl.Popup({ offset: 20, closeButton: false }).setText(ad)).addTo(map); };
