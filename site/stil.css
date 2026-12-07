@@ -197,12 +197,15 @@ h2{font-family:var(--serif);font-weight:600;font-size:28px;letter-spacing:-.01em
 .pay-ikon{display:flex;align-items:center;justify-content:center;width:38px;height:38px;flex:none;border-radius:50%;background:var(--gri);color:var(--ink2);font:inherit;border:0;cursor:pointer;transition:background .2s,color .2s}
 .pay-ikon:hover{background:var(--ink);color:var(--zemin)}
 .komsu{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:40px 0 0}
-.komsu-link{display:block;padding:18px 20px;border-radius:18px;background:var(--gri)}
-.komsu-link.sonraki{text-align:right}
-.komsu-link .k{display:block;font-size:11px;margin-bottom:4px}
+.komsu-link{display:flex;align-items:center;gap:16px;padding:14px;border-radius:18px;background:var(--gri)}
+.komsu-link.sonraki{flex-direction:row-reverse;text-align:right}
+.komsu-gor{flex:none;width:72px;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--cizgi)}
+.komsu-gor img{width:100%;height:100%;object-fit:cover;display:block}
+.komsu-metin{min-width:0;flex:1}
+.komsu-link .k{display:block;font-size:12px;margin-bottom:4px}
 .komsu-link b{display:block;font-family:var(--serif);font-size:16px;line-height:1.3}
 .komsu-link:hover{background:var(--cizgi)}
-@media (max-width:600px){.komsu{grid-template-columns:1fr}.komsu-link.sonraki{text-align:left}}
+@media (max-width:600px){.komsu{grid-template-columns:1fr;gap:12px}.komsu-link.sonraki{flex-direction:row;text-align:left}.komsu-gor{width:64px}}
 .yazar{display:flex;gap:20px;align-items:center;margin:48px 0 0;padding:26px 0;border-top:1px solid var(--cizgi);border-bottom:1px solid var(--cizgi)}
 .yazar img{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none}
 .yazar .k{font-size:11px}
