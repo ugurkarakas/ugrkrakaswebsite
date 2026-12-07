@@ -44,56 +44,56 @@
   "konular": [
     {
       "ad": "Gezi & Rota",
-      "renk": "#0A84FF",
+      "renk": "#2E6A60",
       "h1": "Gezi ve rota rehberleri",
       "aciklama": "Şehir şehir, adım adım gezi rotaları; nereden başlanır, neler görülür, nasıl gidilir.",
       "duraklar": "Rotadaki duraklar"
     },
     {
       "ad": "Yeme-İçme",
-      "renk": "#FF9F0A",
+      "renk": "#A8690F",
       "h1": "Yeme-içme rehberi",
       "aciklama": "Dünyanın dört bir yanından lezzet durakları: pastaneler, sokak lezzetleri ve unutulmaz restoranlar.",
       "duraklar": "Lezzet durakları"
     },
     {
       "ad": "Eğlence & Deneyim",
-      "renk": "#FF375F",
+      "renk": "#B0404C",
       "h1": "Eğlence ve deneyim rehberi",
       "aciklama": "Listede olması gereken deneyimler, etkinlikler ve gece hayatı; nasıl ayarlanır, ne zaman gidilir.",
       "duraklar": "Deneyim noktaları"
     },
     {
       "ad": "Kültür & Tarih",
-      "renk": "#AF52DE",
+      "renk": "#80507A",
       "h1": "Kültür ve tarih rehberi",
       "aciklama": "Tapınaklar, antik kentler ve hikâyesi olan yerler; kısa belgeseller ve sokaktan kareler.",
       "duraklar": "Tarihi duraklar"
     },
     {
       "ad": "Doğa & Macera",
-      "renk": "#30B158",
+      "renk": "#5C7A33",
       "h1": "Doğa ve macera rehberi",
       "aciklama": "Kuzey ışıklarından çöllere, doğa harikaları ve açık hava maceraları.",
       "duraklar": "Doğa durakları"
     },
     {
       "ad": "Pratik Bilgi",
-      "renk": "#5AC8FA",
+      "renk": "#4A6E86",
       "h1": "Seyahat için pratik bilgiler",
       "aciklama": "Vize, ulaşım ve planlama: yola çıkmadan önce bilmen gerekenler.",
       "duraklar": "Duraklar"
     },
     {
       "ad": "Haber",
-      "renk": "#FF453A",
+      "renk": "#A9442C",
       "h1": "Seyahat haberleri",
       "aciklama": "Seyahati etkileyen yenilikler: vize kuralları, ulaşım, etkinlikler ve açılışlar.",
       "duraklar": "Duraklar"
     },
     {
       "ad": "Yazılım",
-      "renk": "#5E5CE6",
+      "renk": "#4C5896",
       "h1": "Yazılım notları",
       "aciklama": "Yazılım ve frontend üzerine notlar.",
       "duraklar": "Duraklar"
