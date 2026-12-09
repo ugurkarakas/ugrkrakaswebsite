@@ -61,7 +61,7 @@ jobs:
       - name: Siteyi üret
         run: |
           if [ "$CLOUDFLARE" = "true" ]; then
-            python3 uretici/olustur.py --veri _veri --cikti _site --indexnow indexnow.txt
+            CF_GORSEL=1 python3 uretici/olustur.py --veri _veri --cikti _site --indexnow indexnow.txt
           else
             python3 uretici/olustur.py --veri _veri --cikti _site --site-url "$ESKI_URL"
           fi

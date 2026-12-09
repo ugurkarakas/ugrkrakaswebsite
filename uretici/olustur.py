@@ -355,6 +355,7 @@ class Site:
     def __init__(self, ay, yazilar, cikti, surum, gor):
         self.ay, self.yazilar, self.cikti, self.surum, self.gor = ay, yazilar, cikti, surum, gor
         self.url = ay["site_url"]
+        self.cf = bool(os.environ.get("CF_GORSEL"))
         self.base = urlparse(self.url).path
         self.konu = {slugla(k["ad"]): k for k in ay["konular"]}
         sayac = {}
@@ -381,7 +382,42 @@ class Site:
     def yaz(self, p, icerik):
         f = self.cikti / p
         f.parent.mkdir(parents=True, exist_ok=True)
+        if self.cf and str(p).endswith(".html"):
+            icerik = self.cf_gorseller(icerik)
         f.write_text(icerik, encoding="utf-8")
+
+    # ----- Cloudflare Images: format=auto (AVIF/WebP) + boyutlandırma -----
+    CF_RESIM = re.compile(r"\.(jpe?g|png)$", re.I)
+
+    def cf_adres(self, u, w):
+        """Sitedeki bir görseli Cloudflare dönüşüm adresine çevirir; başka adresleri olduğu gibi bırakır."""
+        u = html.unescape(u)
+        if not u.startswith(self.url) or not self.CF_RESIM.search(u.split("?")[0]):
+            return u
+        return f"{self.url}cdn-cgi/image/format=auto,width={int(w)},quality=80,fit=scale-down,onerror=redirect/{u[len(self.url):]}"
+
+    def cf_gorseller(self, h):
+        def img(m):
+            t = m.group(0)
+            sm = re.search(r'\ssrc="([^"]+)"', t)
+            if not sm or not sm.group(1).startswith(self.url):
+                return t
+            src = sm.group(1)
+            wm = re.search(r'\swidth="(\d+)"', t)
+            wa = int(wm.group(1)) if wm else 1200
+            t = re.sub(r'\s(srcset|sizes)="[^"]*"', "", t)
+            if wa <= 400:  # küçük görseller (yazar fotoğrafı vb.): 2x yeter
+                return t.replace(f' src="{src}"', f' src="{e(self.cf_adres(src, wa * 2))}"', 1)
+            if "fetchpriority" in t:  # LCP: tek adres, preload ile aynı
+                return t.replace(f' src="{src}"', f' src="{e(self.cf_adres(src, min(wa, 1200)))}"', 1)
+            gen = sorted({x for x in (480, 800, 1200) if x < wa} | {min(wa, 1600)})
+            set_ = ", ".join(f"{e(self.cf_adres(src, x))} {x}w" for x in gen)
+            return t.replace(f' src="{src}"', f' src="{e(self.cf_adres(src, min(wa, 800)))}" srcset="{set_}" sizes="auto, (max-width:760px) 100vw, 760px"', 1)
+        h = re.sub(r"<img\s[^>]*>", img, h)
+        h = re.sub(r'(<link rel="preload" as="image" href=")([^"]+)(")', lambda m: m.group(1) + e(self.cf_adres(m.group(2), 1200)) + m.group(3), h)
+        h = re.sub(r'(poster=")([^"]+)(")', lambda m: m.group(1) + e(self.cf_adres(m.group(2), 720)) + m.group(3), h)
+        h = re.sub(r"(--poster:url\(')([^']+)('\))", lambda m: m.group(1) + e(self.cf_adres(m.group(2), 480)) + m.group(3), h)
+        return h
 
     # ----- iskelet -----
     def sayfa(self, *, yol, baslik, aciklama, govde, gorsel=None, gorsel_wh=None, gorsel_alt="", tur="website", ek_bas="", sema=(), aktif="",
