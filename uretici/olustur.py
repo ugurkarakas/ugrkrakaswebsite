@@ -295,7 +295,10 @@ def kendi_yazilar(ay, simdi, gor):
             "seo_baslik": tek(v.get("seo_baslik")), "seo_aciklama": tek(v.get("seo_aciklama")),
             "baslik": tek(v["baslik"]), "ozet": tek(v.get("ozet")), "konum": tek(v.get("konum")), "dest": destinasyon(v.get("konum"), ay),
             "kapak": gor.url(v.get("kapak")), "kapak_wh": bt[0] if bt else None,
-            "kucuk": gor.url(v.get("kapak"), kucuk=True), "kucuk_wh": bt[1] if bt else None, "kapak_alt": tek(v.get("kapak_alt")) or tek(v["baslik"]),
+            # isteğe bağlı "kart": kartlarda (4:5) gösterilecek ayrı görsel; yoksa kapak kırpılır
+            "kucuk": gor.url(v.get("kart") or v.get("kapak"), kucuk=True),
+            "kucuk_wh": (gor.boyut.get(gor.ad(v["kart"])) or [None, None])[1] if v.get("kart") else (bt[1] if bt else None),
+            "kapak_alt": tek(v.get("kapak_alt")) or tek(v["baslik"]),
             "video": None, "slaytlar": [], "etiketler": [str(x) for x in (v.get("etiketler") or []) if x], "kendi": v,
             "duraklar": duraklar, "sehir": tek(v.get("konum")).split(",")[0],
         })

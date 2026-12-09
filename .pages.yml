@@ -38,6 +38,10 @@ content:
         label: Kapak görselinde ne var?
         type: string
         description: Kısa açıklama (Google Görseller ve erişilebilirlik için). Örn. "Gün batımında Luksor Tapınağı"
+      - name: kart
+        label: Kart görseli (isteğe bağlı, dikey)
+        type: image
+        description: Ana sayfa ve listelerdeki kartlarda dikey (4:5) görünür. Boş bırakılırsa kapak ortadan kırpılır; üzerinde yazı olan yatay kapaklarda doldur.
       - name: kategori
         label: Kategori
         type: select

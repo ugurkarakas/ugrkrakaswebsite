@@ -3,6 +3,7 @@ baslik: "EES nedir? Schengen'in yeni giriş-çıkış sistemi Türk yolcular iç
 ozet: "Pasaport damgası tarihe karıştı. Schengen'in biyometrik giriş-çıkış sistemi EES nedir, Türk vatandaşlarını nasıl etkiliyor, sınırda neler oluyor, ETIAS bizi kapsıyor mu?"
 kapak: /gorseller/ees-nedir.jpg
 kapak_alt: "EES Schengen giriş-çıkış sistemi rehberi kapak görseli"
+kart: /gorseller/ees-nedir-kart.jpg
 kategori: Haber
 ek_kategoriler:
   - Pratik Bilgi

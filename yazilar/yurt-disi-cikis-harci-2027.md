@@ -3,6 +3,7 @@ baslik: "Yurt dışı çıkış harcı 2027: Ne kadar, nasıl ödenir, kimler mu
 ozet: "2027'de yurt dışı çıkış harcı ne kadar olacak? Beklenen tutar, 10 Ocak kuralı, online ödeme adımları, muafiyetler ve sık yapılan hatalar tek yerde."
 kapak: /gorseller/yurt-disi-cikis-harci-2027.jpg
 kapak_alt: "Yurt dışı çıkış harcı 2027 rehberi kapak görseli"
+kart: /gorseller/yurt-disi-cikis-harci-2027-kart.jpg
 kategori: Pratik Bilgi
 ek_kategoriler:
   - Haber
