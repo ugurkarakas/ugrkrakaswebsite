@@ -956,7 +956,8 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
         """Masaüstünde yazının yanında yapışkan duran panel; mobilde başlığın altına iner.
         Video yazılarında panelde video + paylaş durur (içindekiler yazının içine, vize kutusu yazının sonuna geçer)."""
         if video:
-            return f'<aside class="d-yan"><div class="yan-video">{video}</div>{self.paylas(y, yol)}</aside>'
+            return (f'<aside class="d-yan"><div class="yan-video">{video}</div>'
+                    f'<a class="video-link" href="{self.yol(yol + "video/")}">Videoyu büyük izle →</a>{self.paylas(y, yol)}</aside>')
         p = []
         if kisaca:
             p.append(f'<section class="kisaca" aria-label="Kısaca">{kisaca}</section>')
@@ -1178,11 +1179,11 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
         m = self.makale_sema(y, yol, acik, kelime)
         if yerler:
             m["mentions"] = yerler
+        # Video şeması ve video site haritası ayrı izleme sayfasında (blog/<slug>/video/): Google videoyu ancak
+        # sayfanın ana içeriği olduğunda dizine ekliyor; yazı sayfası metin ağırlıklı kalıyor.
         vid = None
         if y["video"] and y["tarih"]:
-            m["video"] = {"@type": "VideoObject", "name": y["baslik"], "description": acik, "thumbnailUrl": [y["kapak"]] if y["kapak"] else [],
-                          "uploadDate": y["tarih"].isoformat(), "contentUrl": y["video"], "embedUrl": self.tam(yol), "inLanguage": "tr-TR"}
-            vid = y
+            self.video_sayfasi(y, yol, acik)
         baslik = y["baslik"]
         if y["konum"] and y["konum"].split(",")[0].lower() not in y["baslik"].lower():
             # aranan yer adı başlıkta kalsın: önce "Şehir, Ülke", sığmazsa yalnızca şehir; o da sığmazsa yalnızca başlık
@@ -1195,6 +1196,32 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
         self.yaz(yol + "index.html", self.sayfa(yol=yol, baslik=y["seo_baslik"] or sayfa_basligi(baslik, ay["kisa_ad"]), aciklama=acik, govde=govde, gorsel=y["kapak"], gorsel_wh=y["kapak_wh"],
                                                gorsel_alt=y["kapak_alt"], tur="article", ek_bas=self.ek_meta(y) + ek_bas, sema=[ks, m] + ([faq_sema(ek_html)] if faq_sema(ek_html) else []), aktif=y["kat"], lcp=lcp, tema=self.renk(y["kat"]),
                                                sitemap=(y["guncel"], y["kapak"], vid)))
+
+    def video_sayfasi(self, y, yol, acik):
+        """Videonun ana içerik olduğu izleme sayfası: blog/<slug>/video/."""
+        ay, vyol = self.ay, yol + "video/"
+        krt, ks = self.kirinti([("Ana sayfa", ""), (y["konu"], f'kategori/{y["kat"]}/'), (y["baslik"], yol), ("Video", vyol)])
+        t = y["tarih"]
+        aciklama_v = kisalt(f'{y["baslik"]} videosu' + (f' · {y["konum"]}' if y["konum"] else "") + ". " + acik, 158)
+        govde = f"""{krt}
+<article class="izle">
+<div class="izle-video"><div class="vkutu" style="--poster:url('{e(y["kapak"])}')"><video controls playsinline preload="metadata" poster="{e(y["kapak"])}" src="{e(y["video"])}" width="1080" height="1920" aria-label="{e(y["baslik"])} videosu"></video></div></div>
+<div class="izle-bilgi">
+<p class="cipler"><a class="cip" style="--tema:{self.renk(y["kat"])}" href="{self.yol("kategori/" + y["kat"] + "/")}"><i></i>{e(y["konu"])}</a><span class="cip">Video</span></p>
+<h1>{e(y["baslik"])}</h1>
+<p class="imza"><img src="{self.yol(ay["yazar"]["foto"])}" width="36" height="36" alt="" loading="lazy"><span><a href="{self.yol("hakkimda/")}" rel="author">{e(ay["yazar"]["ad"])}</a> · <time datetime="{t.isoformat()}">{tarih_tr(t)}</time>{" · " + e(y["konum"]) if y["konum"] else ""}</span></p>
+<p class="izle-acik">{e(acik)}</p>
+<a class="btn" href="{self.yol(yol)}">Rehberin tamamını oku →</a>
+{self.paylas(y, vyol)}
+</div>
+</article>
+<script src="{self.yol("site/paylas.js")}?v={self.surum}" defer></script>"""
+        sema = {"@context": "https://schema.org", "@type": "VideoObject", "@id": self.tam(vyol) + "#video", "name": y["baslik"], "description": acik,
+                "thumbnailUrl": [y["kapak"]] if y["kapak"] else [], "uploadDate": t.isoformat(), "contentUrl": y["video"], "embedUrl": self.tam(vyol),
+                "inLanguage": "tr-TR", "author": {"@id": self.tam("hakkimda/#kisi")}, "isPartOf": {"@type": "BlogPosting", "url": self.tam(yol), "headline": y["baslik"]}}
+        self.yaz(vyol + "index.html", self.sayfa(yol=vyol, baslik=sayfa_basligi(f'{y["baslik"]} (video)', ay["kisa_ad"]), aciklama=aciklama_v, govde=govde,
+                                                gorsel=y["kapak"], gorsel_wh=y["kapak_wh"], gorsel_alt=y["kapak_alt"], tur="video.other", sema=[ks, sema],
+                                                aktif=y["kat"], lcp=y["kapak"], tema=self.renk(y["kat"]), sitemap=(y["guncel"], y["kapak"], y)))
 
     def markdown_html(self, metin):
         import markdown

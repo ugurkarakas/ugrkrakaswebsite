@@ -565,3 +565,16 @@ a.bk:hover{background:color-mix(in srgb,var(--tema,var(--vurgu)) 12%,var(--zemin
 @media (max-width:600px){.vpop-izgara{grid-template-columns:1fr 1fr;gap:10px}.vpop-izgara a{padding:14px}.vpop-izgara b{font-size:17px}.vpop-izgara small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 /* Video yazıları mobilde: video en üstte (Google videonun sayfanın ana içeriği olduğunu görsün) */
 @media (max-width:900px){.detay.video{grid-template-areas:"yan" "bas" "govde"}.detay.video .d-yan{margin:0 0 14px}}
+/* Video izleme sayfası */
+.izle{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:40px;align-items:start;margin:18px 0 40px}
+.izle-video .vkutu{height:min(760px,calc(100svh - 150px));border-radius:24px}
+.izle-bilgi{padding-top:8px;max-width:560px}
+.izle-bilgi h1{font-size:clamp(32px,4vw,46px);line-height:1.1;margin:14px 0 12px}
+.izle-bilgi .alt{font-size:19px}
+.izle-acik{margin-top:18px;font-size:17px;line-height:1.65;color:var(--ink2)}
+.izle-bilgi .btn{margin-top:22px}
+.izle-bilgi .paylas{border-top:1px solid var(--cizgi);margin-top:28px}
+.video-link{display:block;text-align:center;font-size:14px;font-weight:600;color:var(--ink);background:var(--zemin);border:1px solid var(--cizgi);border-radius:99px;padding:10px 14px}
+.video-link:hover{background:var(--ink);color:var(--zemin)}
+@media (max-width:900px){.izle{grid-template-columns:1fr;gap:20px}.izle-video .vkutu{height:auto;width:100%;max-width:440px;max-height:80svh}}
+@media (max-width:600px){.izle-video{margin:0 -20px}.izle-video .vkutu{border-radius:0;max-width:none}}
