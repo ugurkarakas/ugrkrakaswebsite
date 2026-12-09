@@ -384,6 +384,10 @@ class Site:
     def yaz(self, p, icerik):
         f = self.cikti / p
         f.parent.mkdir(parents=True, exist_ok=True)
+        if str(p).endswith(".html"):
+            # Arama dizinine girmesin: kırıntı, etiket çipleri, imza, bilgi kartları, içindekiler, paylaş, sonsuz kaydırma
+            icerik = re.sub(r'<(nav|p|div|section|aside) class="((?:kirinti|cipler|imza|bkartlar|icindekiler|paylas|yan-vize|sonsuz|ilgili|onceki-sonraki)\b[^"]*)"',
+                            r'<\1 class="\2" data-pagefind-ignore', icerik)
         if self.cf and str(p).endswith(".html"):
             icerik = self.cf_gorseller(icerik)
         f.write_text(icerik, encoding="utf-8")
@@ -428,6 +432,9 @@ class Site:
               index=True, lcp=None, sitemap=None, tema=None):
         ay = self.ay
         kanonik = self.tam(yol)
+        # izleme sayfaları yazının kopyası, ana sayfa ve arşiv yalnızca liste: aramada tekrar etmesinler
+        pf_govde = index and not yol.endswith("/video/") and yol not in ("", "arsiv/")
+        pf = self.pf_meta(yol, gorsel) if pf_govde else ""
         if not gorsel and self.yazilar:
             y0 = next((x for x in self.yazilar if self.acik(x)), self.yazilar[0])
             gorsel, gorsel_wh, gorsel_alt = y0["kapak"], y0["kapak_wh"], y0["kapak_alt"]
@@ -482,8 +489,8 @@ class Site:
 </div>
 <nav class="kategoriler" aria-label="Kategoriler"><div class="kap"><a href="{self.yol()}"{" aria-current=page" if aktif == "anasayfa" else ""}>Son yazılar</a>{nav}<a href="{self.yol("arsiv/")}"{" aria-current=page" if aktif == "arsiv" else ""}>Arşiv</a></div></nav>
 </header>
-<main id="ana" class="kap" data-pagefind-body>
-{govde}
+<main id="ana" class="kap"{" data-pagefind-body" if pf_govde else ""}>
+{pf}{govde}
 </main>
 <footer><div class="kap">
   <p class="f-ad"><b>{e(ay["site_adi"])}</b> · {e(ay["slogan"])}</p>
@@ -620,7 +627,9 @@ class Site:
 {self.vize.serit() if self.vize else ""}"""
         sema = [{"@context": "https://schema.org", "@graph": [
             {"@type": "WebSite", "@id": self.tam("#site"), "name": ay["site_adi"], "alternateName": f'{ay["site_adi"]} {ay.get("site_turu", "")}'.strip(),
-             "url": self.url, "inLanguage": "tr-TR", "description": ay["aciklama"], "publisher": {"@id": self.tam("hakkimda/#kisi")}},
+             "url": self.url, "inLanguage": "tr-TR", "description": ay["aciklama"], "publisher": {"@id": self.tam("hakkimda/#kisi")},
+             "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": self.tam("ara/") + "?q={search_term_string}"},
+                                 "query-input": "required name=search_term_string"}},
             {"@type": "Blog", "@id": self.tam("#blog"), "name": ay["site_adi"], "url": self.url, "inLanguage": "tr-TR", "description": ay["aciklama"],
              "author": {"@id": self.tam("hakkimda/#kisi")}, "publisher": {"@id": self.tam("hakkimda/#kisi")},
              "blogPost": [{"@type": "BlogPosting", "@id": self.tam("blog/" + y["slug"] + "/#yazi"), "headline": kisalt(y["baslik"], 110), "url": self.tam("blog/" + y["slug"] + "/"),
@@ -843,14 +852,85 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
                                                    aciklama=f'{ay["site_adi"]} ile iletişim: rota soruları, hatalı bilgi bildirimi ve iş birliği teklifleri için e-posta ve Instagram üzerinden ulaşabilirsin.',
                                                    govde=govde, sema=sema, aktif="iletisim"))
 
+    def pf_meta(self, yol, gorsel):
+        """Arama sonuç kartları için Pagefind meta verisi: küçük görsel ve sayfa türü etiketi."""
+        if yol.startswith("blog/"):
+            y = next((x for x in self.yazilar if yol.startswith("blog/" + x["slug"] + "/")), None)
+            etiket = self.konu.get(y["kat"], {}).get("ad", "Yazı") if y else "Yazı"
+        elif yol.startswith("vize/"):
+            etiket = "Vize rehberi"
+        elif yol.startswith("destinasyon/"):
+            etiket = "Ülke"
+        elif yol.startswith("kategori/"):
+            etiket = "Kategori"
+        else:
+            etiket = "Sayfa"
+        m = f'<span hidden data-pagefind-meta="etiket:{e(etiket)}"></span>'
+        if gorsel:
+            g = self.cf_adres(gorsel, 640) if self.cf else gorsel
+            m += f'<span hidden data-pagefind-meta="gorsel:{e(g)}"></span>'
+        return m
+
     def arama(self):
-        """Pagefind'ın dizinlediği, siteyi arama kutusu. Derlemeden sonra `npx pagefind --site <çıktı>` çalıştırılmalı."""
+        """Pagefind JS API ile özel arama arayüzü. Derlemeden sonra `npx pagefind --site <çıktı>` çalıştırılmalı."""
         krt, ks = self.kirinti([("Ana sayfa", ""), ("Ara", "ara/")])
-        govde = f"""{krt}<section class="giris kucuk"><p class="k">Ara</p><h1>Sitede ara</h1><p class="alt">Yazı, ülke ya da vize sayfası ara.</p></section>
-<div id="arama-kutusu"></div>
-<link rel="stylesheet" href="{self.yol("pagefind/pagefind-ui.css")}">
-<script src="{self.yol("pagefind/pagefind-ui.js")}"></script>
-<script>window.addEventListener('DOMContentLoaded',function(){{if(window.PagefindUI){{new PagefindUI({{element:"#arama-kutusu",showSubResults:true,showImages:false,resetStyles:false}})}}}})</script>"""
+        populer = ["Schengen vizesi", "Kimlikle gidilebilen ülkeler", "Resmi tatiller 2027", "Bagaj hakkı", "Paris", "Oturum izni",
+                   "IMEI kayıt ücreti", "Pasaport ücretleri", "Amsterdam", "Vizesiz ülkeler"]
+        cipler = "".join(f'<button type="button" class="ara-cip" data-q="{e(q)}">{e(q)}</button>' for q in populer)
+        katlar = "".join(f'<a class="ara-kat" href="{self.yol("kategori/" + k + "/")}" style="--tema:{self.renk(k)}"><i></i>{e(ad)}<span>{n}</span></a>'
+                         for k, (ad, n) in self.kategoriler)
+        son = "".join(self.kart(y) for y in [x for x in self.yazilar if self.acik(x)][:6])
+        ikon = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+        govde = f"""{krt}<section class="ara-hero">
+  <p class="k">Sitede ara</p>
+  <h1>Ne arıyorsun?</h1>
+  <p class="alt">Rotalar, vize rehberleri, ülke sayfaları ve pratik bilgiler; {len(self.yazilar)} yazı ve {len(self.vize.liste) if self.vize else "onlarca"} ülkenin vize rehberi içinde.</p>
+  <form class="ara-form" role="search" action="{self.yol("ara/")}" method="get" onsubmit="return false">
+    <label class="gizli" for="ara-q">Arama</label>
+    {ikon}<input id="ara-q" name="q" type="search" placeholder="Örn. Schengen vizesi, Paris, bagaj hakkı" autocomplete="off" spellcheck="false" enterkeyhint="search">
+    <button type="button" class="ara-temizle" aria-label="Aramayı temizle" hidden>&times;</button><kbd>/</kbd>
+  </form>
+  <div class="ara-cipler" aria-label="Popüler aramalar"><span>Popüler:</span>{cipler}</div>
+</section>
+<section class="ara-sonuc" aria-live="polite">
+  <p class="ara-durum" hidden></p>
+  <ol class="ara-liste"></ol>
+  <button type="button" class="btn ara-daha" hidden>Daha fazla sonuç</button>
+</section>
+<section class="ara-bos">
+  <h2 class="bolum">Kategorilere göz at</h2>
+  <div class="ara-katlar">{katlar}</div>
+  <h2 class="bolum">Son yazılar</h2>
+  <div class="izgara">{son}</div>
+</section>
+<script type="module">
+const kutu=document.getElementById('ara-q'),liste=document.querySelector('.ara-liste'),durum=document.querySelector('.ara-durum'),
+  daha=document.querySelector('.ara-daha'),bos=document.querySelector('.ara-bos'),temizle=document.querySelector('.ara-temizle');
+let pf=null,sonuclar=[],gosterilen=0,sira=0;const ADIM=10;
+const kacis=t=>String(t).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
+async function yukle(){{if(!pf){{pf=await import('{self.yol("pagefind/pagefind.js")}');await pf.options({{excerptLength:26}});pf.init();}}return pf}}
+function iskelet(){{liste.innerHTML=Array.from({{length:4}},()=>'<li class="ara-kart iskelet"><span class="a-gor"></span><span class="a-metin"><i></i><i></i><i></i></span></li>').join('')}}
+function kart(d){{const g=d.meta.gorsel?`<img src="${{kacis(d.meta.gorsel)}}" alt="" loading="lazy" width="160" height="120">`:'<span class="a-yok"></span>';
+  const yol=decodeURIComponent(d.url).replace(/^\/|\/$/g,'').split('/').slice(0,2).join(' › ');
+  return `<li class="ara-kart"><a href="${{kacis(d.url)}}"><span class="a-gor">${{g}}</span><span class="a-metin">${{d.meta.etiket?`<span class="a-etiket">${{kacis(d.meta.etiket)}}</span>`:''}}<b>${{kacis(d.meta.title||'')}}</b><span class="a-ozet">${{d.excerpt}}</span><span class="a-yol">${{kacis(yol)}}</span></span></a></li>`}}
+async function devam(){{const parca=await Promise.all(sonuclar.slice(gosterilen,gosterilen+ADIM).map(r=>r.data()));
+  liste.insertAdjacentHTML('beforeend',parca.map(kart).join(''));gosterilen+=parca.length;daha.hidden=gosterilen>=sonuclar.length}}
+async function ara(q){{const no=++sira;q=q.trim();temizle.hidden=!q;
+  const u=new URL(location.href);q?u.searchParams.set('q',q):u.searchParams.delete('q');history.replaceState(null,'',u);
+  if(!q){{liste.innerHTML='';durum.hidden=true;daha.hidden=true;bos.hidden=false;return}}
+  bos.hidden=true;durum.hidden=false;durum.textContent='Aranıyor…';iskelet();
+  const p=await yukle();const s=await p.debouncedSearch(q,{{}},220);if(s===null||no!==sira)return;
+  sonuclar=s.results;gosterilen=0;liste.innerHTML='';
+  if(!sonuclar.length){{durum.innerHTML=`<b>“${{kacis(q)}}”</b> için sonuç bulunamadı. Daha kısa bir kelime dene ya da aşağıdaki popüler aramalardan birini seç.`;daha.hidden=true;bos.hidden=false;return}}
+  durum.innerHTML=`<b>“${{kacis(q)}}”</b> için ${{sonuclar.length}} sonuç`;await devam();
+  if(window.gtag)gtag('event','search',{{search_term:q}})}}
+kutu.addEventListener('input',()=>ara(kutu.value));
+temizle.addEventListener('click',()=>{{kutu.value='';ara('');kutu.focus()}});
+daha.addEventListener('click',devam);
+document.querySelectorAll('.ara-cip').forEach(b=>b.addEventListener('click',()=>{{kutu.value=b.dataset.q;ara(b.dataset.q);kutu.focus()}}));
+document.addEventListener('keydown',ev=>{{if(ev.key==='/'&&document.activeElement!==kutu){{ev.preventDefault();kutu.focus()}}else if(ev.key==='Escape'&&document.activeElement===kutu){{kutu.value='';ara('')}}}});
+const ilk=new URLSearchParams(location.search).get('q');if(ilk){{kutu.value=ilk;ara(ilk)}}else{{kutu.focus({{preventScroll:true}});yukle()}}
+</script>"""
         self.yaz("ara/index.html", self.sayfa(yol="ara/", baslik=f"Sitede ara · {self.ay['site_adi']}", aciklama="Yazı, ülke ve vize sayfalarında ara.",
                                               govde=govde, sema=[ks], aktif="ara", index=False))
 
