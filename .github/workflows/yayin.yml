@@ -89,6 +89,8 @@ jobs:
 
       - id: yayin
         uses: actions/deploy-pages@v4
+        # Eski adres yönlendirmesi; GitHub'ın geçici hataları IndexNow'u durdurmasın
+        continue-on-error: true
 
       - name: Yeni yazıları arama motorlarına bildir (IndexNow)
         if: env.CLOUDFLARE == 'true'
