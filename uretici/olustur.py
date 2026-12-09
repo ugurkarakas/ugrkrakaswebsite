@@ -397,6 +397,9 @@ class Site:
         return f"{self.url}cdn-cgi/image/format=auto,width={int(w)},quality=80,fit=scale-down,onerror=redirect/{u[len(self.url):]}"
 
     def cf_gorseller(self, h):
+        """Kotayı korumak için görsel başına en fazla 2 sabit boyut: 640 ve 1200.
+        fit=scale-down sayesinde küçük görselde de aynı adres kullanılır, yeni varyant oluşmaz."""
+        K, B = 640, 1200
         def img(m):
             t = m.group(0)
             sm = re.search(r'\ssrc="([^"]+)"', t)
@@ -404,19 +407,18 @@ class Site:
                 return t
             src = sm.group(1)
             wm = re.search(r'\swidth="(\d+)"', t)
-            wa = int(wm.group(1)) if wm else 1200
+            wa = int(wm.group(1)) if wm else B
             t = re.sub(r'\s(srcset|sizes)="[^"]*"', "", t)
-            if wa <= 400:  # küçük görseller (yazar fotoğrafı vb.): 2x yeter
-                return t.replace(f' src="{src}"', f' src="{e(self.cf_adres(src, wa * 2))}"', 1)
-            if "fetchpriority" in t:  # LCP: tek adres, preload ile aynı
-                return t.replace(f' src="{src}"', f' src="{e(self.cf_adres(src, min(wa, 1200)))}"', 1)
-            gen = sorted({x for x in (480, 800, 1200) if x < wa} | {min(wa, 1600)})
-            set_ = ", ".join(f"{e(self.cf_adres(src, x))} {x}w" for x in gen)
-            return t.replace(f' src="{src}"', f' src="{e(self.cf_adres(src, min(wa, 800)))}" srcset="{set_}" sizes="auto, (max-width:760px) 100vw, 760px"', 1)
+            if "fetchpriority" in t:  # LCP: preload ile aynı tek adres
+                return t.replace(f' src="{src}"', f' src="{e(self.cf_adres(src, B))}"', 1)
+            if wa <= K:
+                return t.replace(f' src="{src}"', f' src="{e(self.cf_adres(src, K))}"', 1)
+            set_ = f"{e(self.cf_adres(src, K))} {K}w, {e(self.cf_adres(src, B))} {B}w"
+            return t.replace(f' src="{src}"', f' src="{e(self.cf_adres(src, K))}" srcset="{set_}" sizes="auto, (max-width:760px) 100vw, 760px"', 1)
         h = re.sub(r"<img\s[^>]*>", img, h)
-        h = re.sub(r'(<link rel="preload" as="image" href=")([^"]+)(")', lambda m: m.group(1) + e(self.cf_adres(m.group(2), 1200)) + m.group(3), h)
-        h = re.sub(r'(poster=")([^"]+)(")', lambda m: m.group(1) + e(self.cf_adres(m.group(2), 720)) + m.group(3), h)
-        h = re.sub(r"(--poster:url\(')([^']+)('\))", lambda m: m.group(1) + e(self.cf_adres(m.group(2), 480)) + m.group(3), h)
+        h = re.sub(r'(<link rel="preload" as="image" href=")([^"]+)(")', lambda m: m.group(1) + e(self.cf_adres(m.group(2), B)) + m.group(3), h)
+        h = re.sub(r'(poster=")([^"]+)(")', lambda m: m.group(1) + e(self.cf_adres(m.group(2), K)) + m.group(3), h)
+        h = re.sub(r"(--poster:url\(')([^']+)('\))", lambda m: m.group(1) + e(self.cf_adres(m.group(2), K)) + m.group(3), h)
         return h
 
     # ----- iskelet -----

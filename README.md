@@ -110,4 +110,4 @@ GitHub Actions akışında bu adım site üretildikten, Cloudflare/Pages'e yükl
 Cloudflare'a yapılan üretimde `CF_GORSEL=1` açıktır: sayfalardaki görseller
 `/cdn-cgi/image/format=auto,width=…/` adreslerine çevrilir (AVIF/WebP + `srcset`).
 Ayar: Cloudflare paneli > Images > Transformations > ugrkrakas.com = Enabled.
-Ücretsiz kota ayda 5.000 farklı dönüşüm; aşılırsa `onerror=redirect` orijinal görsele döner.
+Görsel başına en fazla 2 sabit boyut (640, 1200) kullanılır; tüm site ~150 dönüşüm. Ücretsiz kota ayda 5.000; aşılırsa `onerror=redirect` orijinal görsele döner.
