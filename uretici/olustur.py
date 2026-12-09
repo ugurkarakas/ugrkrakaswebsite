@@ -511,7 +511,12 @@ class Site:
         onceki, sonraki = self.komsu(y)
         if not onceki and not sonraki:
             return ""
-        oge = lambda y2, sira, ok: f'<a class="komsu-link {ok}" href="{self.yol("blog/" + y2["slug"] + "/")}"><span class="k">{sira}</span><b>{e(y2["baslik"])}</b></a>' if y2 else "<span></span>"
+        def oge(y2, sira, ok):
+            if not y2:
+                return "<span></span>"
+            gor = self.resim(y2).replace(f' alt="{e(y2["kapak_alt"])}"', ' alt=""')
+            gor = f'<span class="komsu-gor" aria-hidden="true">{gor}</span>' if gor else ""
+            return f'<a class="komsu-link {ok}" href="{self.yol("blog/" + y2["slug"] + "/")}">{gor}<span class="komsu-metin"><span class="k">{sira}</span><b>{e(y2["baslik"])}</b></span></a>'
         return f"""<nav class="komsu" aria-label="Diğer yazılar">
   {oge(onceki, "← Önceki yazı", "onceki")}
   {oge(sonraki, "Sonraki yazı →", "sonraki")}
