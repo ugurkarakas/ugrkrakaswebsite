@@ -612,3 +612,9 @@ a.bk:hover{background:color-mix(in srgb,var(--tema,var(--vurgu)) 12%,var(--zemin
 @media (min-width:761px){.sw-slayt.duz .sw-desen{display:none}}
 @media (max-width:760px){.sw-slayt.duz .sw-gor img{display:none}}
 .sw-slayt.duz .sw-gor img{object-position:left center}
+/* Sonsuz kaydırma */
+.sonsuz-ayrac{display:flex;align-items:center;gap:16px;margin:56px 0 8px;color:var(--ink3);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.sonsuz-ayrac:before,.sonsuz-ayrac:after{content:"";flex:1;height:1px;background:var(--cizgi)}
+.sonsuz{min-height:40px;margin:24px 0;text-align:center}
+.sonsuz a{display:none;font-weight:600;color:var(--ink)}
+.sonsuz.bitti a{display:inline-block;padding:12px 20px;border-radius:99px;background:var(--zemin);border:1px solid var(--cizgi)}

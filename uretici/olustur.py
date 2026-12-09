@@ -997,8 +997,20 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
 </div>
 </article>
 {self.yazi_sonu(y)}
+{self.sonsuz(y)}
 {sonra}"""
         return html_, ks
+
+    def sonsuz(self, y):
+        """Sonsuz kaydırma: bu yazıdan sonra (daha eski) gelen yazılar; sona gelince baştan."""
+        Y = self.yazilar
+        i = next((n for n, x in enumerate(Y) if x is y), 0)
+        sira = [x for x in Y[i + 1:] + Y[:i] if x is not y][:5]
+        if not sira:
+            return ""
+        return (f'<div class="sonsuz" aria-hidden="true" data-sonraki="{" ".join(self.yol("blog/" + x["slug"] + "/") for x in sira)}">'
+                f'<a href="{self.yol("arsiv/")}">Tüm yazılar →</a></div>'
+                f'<script src="{self.yol("site/sonsuz.js")}?v={self.surum}" defer></script>')
 
     def yazi_sonu(self, y):
         il = self.ilgili(y)
@@ -1447,7 +1459,7 @@ def main():
     if not yazilar:
         sys.exit("Yayında yazı yok; site üretilmedi.")
 
-    surum = hashlib.sha1(b"".join((KOK / "site" / f).read_bytes() for f in ("stil.css", "harita.js", "galeri.js"))).hexdigest()[:8]
+    surum = hashlib.sha1(b"".join((KOK / "site" / f).read_bytes() for f in ("stil.css", "harita.js", "galeri.js", "sonsuz.js", "paylas.js", "buyut.js"))).hexdigest()[:8]
     s = Site(ay, yazilar, cikti, surum, gor)
     sys.modules.setdefault("olustur", sys.modules[__name__])  # vize.py yardımcıları buradan alır
     import vize
