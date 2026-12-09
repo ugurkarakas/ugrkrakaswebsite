@@ -945,14 +945,20 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
                           f"{e(vs[0])} vizesi ›", vs[1], "vize"))
         return '<div class="bkartlar">' + "".join(k) + "</div>"
 
-    def yan_panel(self, y, yol, kisaca="", toc=None):
-        """Masaüstünde yazının yanında yapışkan duran panel; mobilde başlığın altına iner."""
+    def icindekiler(self, toc, cls=""):
+        return (f'<nav class="icindekiler {cls}" aria-label="İçindekiler"><p class="k">Bu yazıda</p><ol>' + "".join(
+            f'<li><a href="#{t["id"]}">{e(html.unescape(t["name"]))}</a></li>' for t in toc) + "</ol></nav>") if toc and len(toc) >= 3 else ""
+
+    def yan_panel(self, y, yol, kisaca="", toc=None, video=""):
+        """Masaüstünde yazının yanında yapışkan duran panel; mobilde başlığın altına iner.
+        Video yazılarında panelde video + paylaş durur (içindekiler yazının içine, vize kutusu yazının sonuna geçer)."""
+        if video:
+            return f'<aside class="d-yan"><div class="yan-video">{video}</div>{self.paylas(y, yol)}</aside>'
         p = []
         if kisaca:
             p.append(f'<section class="kisaca" aria-label="Kısaca">{kisaca}</section>')
         if toc and len(toc) >= 3:
-            p.append('<nav class="icindekiler" aria-label="İçindekiler"><p class="k">Bu yazıda</p><ol>' + "".join(
-                f'<li><a href="#{t["id"]}">{e(html.unescape(t["name"]))}</a></li>' for t in toc) + "</ol></nav>")
+            p.append(self.icindekiler(toc))
         vs = self.vize_sayfasi(y)
         if vs:
             p.append(f'<div class="yan-vize"><b>{e(vs[0])} vizesi</b><p>Evraklar, randevu ve ücretler ülke sayfasında.</p><a class="btn" href="{vs[1]}">Vize rehberine git</a></div>')
@@ -963,8 +969,12 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
         """Yazı sayfası iskeleti (kendi ve Instagram yazıları): kart içinde yazı + yan panel."""
         krt, ks = self.kirinti([("Ana sayfa", ""), (y["konu"], f'kategori/{y["kat"]}/'), (y["baslik"], yol)])
         etik = ('<p class="etiketler">' + "".join(f"<span>#{e(x)}</span>" for x in y["etiketler"]) + "</p>") if y["etiketler"] else ""
+        video = medya if medya_cls == "dikey" and medya else ""
+        if video:
+            medya = ""
+            govde = self.icindekiler(toc, "satir") + govde
         html_ = f"""{krt}
-<article class="detay">
+<article class="detay{" video" if video else ""}">
 <div class="d-bas">
 {f'<div class="d-medya {medya_cls}">{medya}</div>' if medya else ""}
 <div class="d-bas-ic">
@@ -972,7 +982,7 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
 {self.bilgi_kartlari(y, kelime)}
 </div>
 </div>
-{self.yan_panel(y, yol, kisaca, toc)}
+{self.yan_panel(y, yol, kisaca, toc, video)}
 <div class="d-govde">
 {govde}
 {etik}
