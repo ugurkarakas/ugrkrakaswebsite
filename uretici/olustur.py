@@ -358,6 +358,8 @@ class Site:
         self.cf = bool(os.environ.get("CF_GORSEL"))
         self.base = urlparse(self.url).path
         self.konu = {slugla(k["ad"]): k for k in ay["konular"]}
+        # "anasayfa": false olan kategoriler ana sayfada ve diğer yazıların sonsuz kaydırmasında görünmez
+        self.gizli = {k for k, v in self.konu.items() if v.get("anasayfa") is False}
         sayac = {}
         for y in yazilar:
             for k in y["katlar"]:
@@ -427,7 +429,7 @@ class Site:
         ay = self.ay
         kanonik = self.tam(yol)
         if not gorsel and self.yazilar:
-            y0 = self.yazilar[0]
+            y0 = next((x for x in self.yazilar if self.acik(x)), self.yazilar[0])
             gorsel, gorsel_wh, gorsel_alt = y0["kapak"], y0["kapak_wh"], y0["kapak_alt"]
         if index and sitemap is not False:
             self.sayfalar.append((yol,) + (sitemap or (None, None, None)))
@@ -552,7 +554,8 @@ class Site:
                 **({"email": "mailto:" + ay["yazar"]["eposta"]} if ay["yazar"].get("eposta") else {})}
 
     def ilgili(self, y):
-        aday = [x for x in self.yazilar if x is not y and y["dest"] and x["dest"] == y["dest"]]
+        aday = [x for x in self.yazilar if x is not y and set(x["katlar"]) & set(y["katlar"]) & self.gizli]
+        aday += [x for x in self.yazilar if x is not y and y["dest"] and x["dest"] == y["dest"] and x not in aday]
         aday += [x for x in self.yazilar if x is not y and set(x["katlar"]) & set(y["katlar"]) and x not in aday]
         aday += [x for x in self.yazilar if x is not y and x not in aday]
         return aday[:3]
@@ -599,8 +602,11 @@ class Site:
         return f"{max(1, round(kelime / 200))} dk okuma"
 
     # ----- sayfalar -----
+    def acik(self, y):
+        return y["kat"] not in self.gizli
+
     def anasayfa(self):
-        ay, Y = self.ay, self.yazilar
+        ay, Y = self.ay, [y for y in self.yazilar if self.acik(y)]
         n = min(SWIPER_ADET, len(Y))
         govde = f"""{self.swiper(Y[:n])}
 <section class="anasayfa-giris">
@@ -680,10 +686,12 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
                 f'<div class="sw-iz" tabindex="0">{"".join(slaytlar)}</div>{kontrol}</section>{betik if len(liste) > 1 else ""}')
 
     def ulke_seridi(self):
-        if not self.destinasyonlar:
+        gorunur = {slugla(y["dest"]) for y in self.yazilar if y["dest"] and self.acik(y)}
+        D = [(k, v) for k, v in self.destinasyonlar if k in gorunur]
+        if not D:
             return ""
         return '<section aria-labelledby="ulkeler" class="ulke-serit"><h2 id="ulkeler" class="bolum">Ülkelere göre</h2><div class="ulkeler">' + "".join(
-            f'<a href="{self.yol("destinasyon/" + k + "/")}">{e(ad)} <span>{n}</span></a>' for k, (ad, n) in self.destinasyonlar) + "</div></section>"
+            f'<a href="{self.yol("destinasyon/" + k + "/")}">{e(ad)} <span>{n}</span></a>' for k, (ad, n) in D) + "</div></section>"
 
     def liste_sayfasi(self, *, yol, ust, baslik_h1, acik, liste, aktif, ad_kirinti, title, index=True, ek=""):
         krt, ks = self.kirinti([("Ana sayfa", ""), (ad_kirinti, yol)])
@@ -1041,7 +1049,7 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
 
     def sonsuz(self, y):
         """Sonsuz kaydırma: bu yazıdan sonra (daha eski) gelen yazılar; sona gelince baştan."""
-        Y = self.yazilar
+        Y = [x for x in self.yazilar if self.acik(x) == self.acik(y)]
         i = next((n for n, x in enumerate(Y) if x is y), 0)
         sira = [x for x in Y[i + 1:] + Y[:i] if x is not y][:5]
         if not sira:
@@ -1311,6 +1319,13 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
             return f'<figure class="tek{" dikey" if dikey else ""}">{icerik}</figure>'
         h = re.sub(r"<figure>((?:(?!</figure>).)*)</figure>", tek, h, flags=re.S)
         h = re.sub(r'<a href="(https?://(?!' + re.escape(urlparse(self.url).netloc) + r')[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', h)
+        # "Sık sorulanlar" bölümü: her soru tıklanınca açılan bir kutu (details). h3 summary içinde kalır,
+        # böylece içindekiler bağlantıları ve FAQPage şeması aynı şekilde çalışır.
+        def sss(m):
+            govde = re.sub(r'(<h3[^>]*>.*?</h3>)((?:(?!<h3[ >]).)*)',
+                           lambda q: f'<details class="sss"><summary>{q.group(1)}</summary><div class="sss-cevap">{q.group(2).strip()}</div></details>', m.group(2), flags=re.S)
+            return m.group(1) + '<div class="sss-liste">' + govde + "</div>"
+        h = re.sub(r'(<h2[^>]*>\s*[Ss][ıIiİ]k\s+[Ss]orul[^<]*</h2>)(.*?)(?=<h2[^>]*>|\Z)', sss, h, count=1, flags=re.S)
         return h, md.toc_tokens
 
     def harita_bolumu(self, y, baslik="Haritadaki duraklar"):

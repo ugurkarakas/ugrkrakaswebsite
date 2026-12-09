@@ -51,14 +51,14 @@ content:
         type: select
         required: true
         options:
-          values: [Gezi & Rota, Yeme-İçme, Eğlence & Deneyim, Kültür & Tarih, Doğa & Macera, Pratik Bilgi, Haber, Yazılım]
+          values: [Gezi & Rota, Yeme-İçme, Eğlence & Deneyim, Kültür & Tarih, Doğa & Macera, Pratik Bilgi, Haber, Oturum & Vatandaşlık, Yazılım]
       - name: ek_kategoriler
         label: Ek kategoriler
         type: select
         description: Yazı başka kategorilerde de listelensin (isteğe bağlı).
         options:
           multiple: true
-          values: [Gezi & Rota, Yeme-İçme, Eğlence & Deneyim, Kültür & Tarih, Doğa & Macera, Pratik Bilgi, Haber, Yazılım]
+          values: [Gezi & Rota, Yeme-İçme, Eğlence & Deneyim, Kültür & Tarih, Doğa & Macera, Pratik Bilgi, Haber, Oturum & Vatandaşlık, Yazılım]
       - name: tur
         label: Yazı türü
         type: select
