@@ -185,6 +185,7 @@ def sosyal_yazilar(veri, ay, simdi, cikti=None):
             "video": V + f"reels/{slug}.mp4" if v.get("tur") == "reels" and f"reels/{slug}.mp4" in dosyalar else None,
             "slaytlar": [M(f) for f in sorted(x for x in dosyalar if re.fullmatch(rf"carousel/{re.escape(slug)}/\d+\.jpg", x))] if v.get("tur") == "carousel" else [],
             "etiketler": re.findall(r"#(\w+)", v.get("ilk_yorum") or ""), "kendi": None,
+            "ek": (KOK / "ek" / f"{slug}.md").read_text(encoding="utf-8").strip() if (KOK / "ek" / f"{slug}.md").is_file() else "",
             "duraklar": [{"ad": s["ad"], "gun": None, "etiket": s.get("etiket", ""), "metin": s.get("metin", ""), "konum": s["konum"],
                           "renk": ((v["harita"].get("kategoriler") or {}).get(s.get("kat"), {}) or {}).get("renk", "#A9561A")}
                          for s in v["harita"]["duraklar"]] if v.get("harita") and v["harita"].get("duraklar") and not v["harita"].get("cikis") else [],
@@ -425,7 +426,7 @@ class Site:
 </main>
 <footer><div class="kap">
   <p class="f-ad"><b>{e(ay["site_adi"])}</b> · {e(ay["slogan"])}</p>
-  <nav aria-label="Alt menü"><a href="{self.yol("hakkimda/")}">Hakkımda</a><a href="{self.yol("destinasyon/")}">Ülkeler</a>{f'<a href="{self.yol("vize/")}">Vize rehberi</a>' if self.vize else ""}<a href="{self.yol("arsiv/")}">Arşiv</a><a href="{self.tam("feed.xml")}">RSS</a><a href="{self.tam("llms.txt")}">llms.txt</a><a href="{self.yol("gizlilik/")}">Gizlilik ve çerezler</a>{f'<a href="mailto:{e(ay["yazar"]["eposta"])}">İletişim</a>' if ay["yazar"].get("eposta") else ""}<a href="{e(ay["yazar"]["instagram"])}" rel="noopener me">Instagram</a></nav>
+  <nav aria-label="Alt menü"><a href="{self.yol("hakkimda/")}">Hakkımda</a><a href="{self.yol("destinasyon/")}">Ülkeler</a>{f'<a href="{self.yol("vize/")}">Vize rehberi</a>' if self.vize else ""}<a href="{self.yol("arsiv/")}">Arşiv</a><a href="{self.tam("feed.xml")}">RSS</a><a href="{self.tam("llms.txt")}">llms.txt</a><a href="{self.yol("gizlilik/")}">Gizlilik ve çerezler</a><a href="{self.yol("iletisim/")}">İletişim</a><a href="{e(ay["yazar"]["instagram"])}" rel="noopener me">Instagram</a></nav>
   <p>© {datetime.now(TR).year} {e(ay["yazar"]["ad"])} · Harita verisi © OpenStreetMap katkıcıları, OpenFreeMap</p>
 </div></footer>
 </body>
@@ -745,6 +746,34 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
                                                    aciklama=kisalt(f'{ay["yazar"]["ad"]}: ' + " ".join(ay["hakkimda"][:2]), 158), govde=govde,
                                                    gorsel=self.tam(ay["yazar"]["foto"]), gorsel_wh=(800, 986), gorsel_alt=ay["yazar"]["ad"], tur="profile", sema=sema, aktif="hakkimda"))
 
+    def iletisim(self):
+        ay, y = self.ay, self.ay["yazar"]
+        krt, ks = self.kirinti([("Ana sayfa", ""), ("İletişim", "iletisim/")])
+        eposta = y.get("eposta")
+        govde = f"""{krt}<section class="giris kucuk"><p class="k">İletişim</p><h1>Bana ulaş</h1><p class="alt">Soru, öneri, düzeltme ya da iş birliği için.</p></section>
+<div class="yazi">
+<h2>Nasıl ulaşabilirsin?</h2>
+<ul>
+{f'<li><strong>E-posta:</strong> <a href="mailto:{e(eposta)}">{e(eposta)}</a></li>' if eposta else ""}
+<li><strong>Instagram:</strong> <a href="{e(y["instagram"])}" target="_blank" rel="noopener me">@ugrkrakas</a> (mesaj ya da gönderi yorumu)</li>
+</ul>
+<p>E-postalara genellikle birkaç gün içinde dönüyorum. Yolculuktayken bu süre uzayabilir.</p>
+<h2>Hangi konularda yazabilirsin?</h2>
+<ul>
+<li><strong>Rota soruları:</strong> Bir yazıdaki rota, ulaşım ya da plan hakkında merak ettiklerin.</li>
+<li><strong>Düzeltmeler:</strong> Bir yazıda ya da vize sayfasında eskimiş ya da hatalı bir bilgi gördüysen haber ver. Kontrol edip sayfayı güncelliyorum.</li>
+<li><strong>İş birliği:</strong> Turizm, ulaşım ve konaklama alanındaki iş birliği teklifleri.</li>
+</ul>
+<h2>İçerikler nasıl hazırlanıyor?</h2>
+<p>Bu site {e(y["ad"])} tarafından hazırlanan kişisel bir seyahat blogudur. Yazıların bir kısmı kendi yolculuklarımdan, bir kısmı araştırmaya dayalı rehberlerden oluşuyor. Vize, giriş şartları, açılış saatleri gibi değişebilen bilgileri resmi kaynaklardan kontrol ediyor ve sayfada hangi tarih itibarıyla geçerli olduğunu belirtiyorum. Yine de yola çıkmadan önce güncel durumu resmi kaynaklardan teyit etmeni öneririm.</p>
+<p>Sitede Google AdSense reklamları gösterilebilir. Reklamlar içeriği etkilemez. Ayrıntılar için <a href="{self.yol("gizlilik/")}">gizlilik ve çerez politikasına</a> bak. Ben kimim diye merak ediyorsan <a href="{self.yol("hakkimda/")}">hakkımda sayfasına</a> göz at.</p>
+</div>"""
+        sema = [ks, {"@context": "https://schema.org", "@type": "ContactPage", "url": self.tam("iletisim/"), "name": f'İletişim · {ay["site_adi"]}', "inLanguage": "tr-TR",
+                     "mainEntity": self.kisi()}]
+        self.yaz("iletisim/index.html", self.sayfa(yol="iletisim/", baslik=f'İletişim · {ay["site_adi"]} Seyahat Blogu',
+                                                   aciklama=f'{ay["site_adi"]} ile iletişim: rota soruları, hatalı bilgi bildirimi ve iş birliği teklifleri için e-posta ve Instagram üzerinden ulaşabilirsin.',
+                                                   govde=govde, sema=sema, aktif="iletisim"))
+
     def arama(self):
         """Pagefind'ın dizinlediği, siteyi arama kutusu. Derlemeden sonra `npx pagefind --site <çıktı>` çalıştırılmalı."""
         krt, ks = self.kirinti([("Ana sayfa", ""), ("Ara", "ara/")])
@@ -927,6 +956,8 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
                     sat += [f"- {x}" for x in m] + [""]
                 else:
                     sat += [m, ""]
+            if y.get("ek"):
+                sat += [y["ek"], ""]
             if v.get("soru"):
                 sat += [v["soru"], ""]
             if y["video"]:
@@ -1039,6 +1070,8 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
                 parcalar.append(f"<{t_}>" + "".join(f"<li>{e(x)}</li>" for x in m) + f"</{t_}>")
             else:
                 parcalar.append("<p>" + e(m).replace("\n", "<br>") + "</p>")
+        ek_html = self.markdown_html(y["ek"])[0] if y.get("ek") else ""  # ek/<slug>.md: Instagram metnini genişleten rehber bölümü
+        parcalar.append(ek_html)
         if v.get("soru"):
             parcalar.append(f'<p class="soru">{e(v["soru"])}</p>')
 
@@ -1080,7 +1113,7 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
                     break
 
         self.yaz(yol + "index.html", self.sayfa(yol=yol, baslik=y["seo_baslik"] or sayfa_basligi(baslik, ay["kisa_ad"]), aciklama=acik, govde=govde, gorsel=y["kapak"], gorsel_wh=y["kapak_wh"],
-                                               gorsel_alt=y["kapak_alt"], tur="article", ek_bas=self.ek_meta(y) + ek_bas, sema=[ks, m], aktif=y["kat"], lcp=lcp, tema=self.renk(y["kat"]),
+                                               gorsel_alt=y["kapak_alt"], tur="article", ek_bas=self.ek_meta(y) + ek_bas, sema=[ks, m] + ([faq_sema(ek_html)] if faq_sema(ek_html) else []), aktif=y["kat"], lcp=lcp, tema=self.renk(y["kat"]),
                                                sitemap=(y["guncel"], y["kapak"], vid)))
 
     def markdown_html(self, metin):
@@ -1318,6 +1351,7 @@ def main():
     s.arsiv()
     s.hakkimda()
     s.gizlilik()
+    s.iletisim()
     s.arama()
     for y in yazilar:
         s.yazi(y)
