@@ -546,3 +546,16 @@ a.bk:hover{background:color-mix(in srgb,var(--tema,var(--vurgu)) 12%,var(--zemin
 @media (max-width:900px){.bkartlar{border-bottom:0;padding-bottom:20px}}
 .rota.tek-gun .gun-bas{display:flex;justify-content:flex-end;font-size:0;margin:0 0 4px}
 .rota.tek-gun .gun-bas>i,.rota.tek-gun .gun-bas>span{display:none}
+/* Video yazıları: video yan panelde, yapışkan */
+.yan-video .vkutu{width:100%;height:auto;aspect-ratio:9/16;max-height:calc(100vh - 122px - 110px);max-height:calc(100svh - 122px - 110px);margin:0 auto;border-radius:22px}
+.detay.video .d-yan{gap:12px}
+.detay.video~.vbag{display:flex}
+.icindekiler.satir{margin:26px 0 0;background:var(--gri);border:0;border-radius:18px;padding:18px 22px}
+.icindekiler.satir .k{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:8px}
+.icindekiler.satir ol{padding-left:1.2em;font-size:16px;font-weight:500;columns:2;column-gap:28px}
+.icindekiler.satir li{padding-left:2px;break-inside:avoid}.icindekiler.satir li:before{display:none}
+.icindekiler.satir li+li{margin-top:0}.icindekiler.satir li{margin-bottom:6px}
+.icindekiler.satir li::marker{color:var(--tema,var(--vurgu));font-weight:700}
+@media (max-width:900px){.yan-video .vkutu{max-height:75svh;max-width:420px}.icindekiler.satir ol{columns:1}}
+@media (max-width:600px){.yan-video{margin:0 -20px}.yan-video .vkutu{border-radius:0;max-width:none;max-height:80svh}}
+.icindekiler.satir{margin-bottom:6px}.icindekiler.satir+.harita-bolum,.icindekiler.satir+.yazi{margin-top:26px}
