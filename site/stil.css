@@ -578,3 +578,8 @@ a.bk:hover{background:color-mix(in srgb,var(--tema,var(--vurgu)) 12%,var(--zemin
 .video-link:hover{background:var(--ink);color:var(--zemin)}
 @media (max-width:900px){.izle{grid-template-columns:1fr;gap:20px}.izle-video .vkutu{height:auto;width:100%;max-width:440px;max-height:80svh}}
 @media (max-width:600px){.izle-video{margin:0 -20px}.izle-video .vkutu{border-radius:0;max-width:none}}
+/* Ana sayfa şeridi: üzerinde yazı olan kapaklar yerine kategori renginde düz zemin */
+.sw-slayt.duz{background:var(--tema)}
+.sw-desen{position:absolute;inset:0;background:var(--tema)}
+.sw-desen:before{content:"";position:absolute;inset:0;background:#fff;opacity:.14;-webkit-mask:url(img/topo.svg) center/cover no-repeat;mask:url(img/topo.svg) center/cover no-repeat}
+.sw-desen:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.35))}

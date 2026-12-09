@@ -4,6 +4,7 @@ ozet: "2027'de yurt dışı çıkış harcı ne kadar olacak? Beklenen tutar, 10
 kapak: /gorseller/yurt-disi-cikis-harci-2027.jpg
 kapak_alt: "Yurt dışı çıkış harcı 2027 rehberi kapak görseli"
 kart: /gorseller/yurt-disi-cikis-harci-2027-kart.jpg
+kapak_yazili: true
 kategori: Pratik Bilgi
 ek_kategoriler:
   - Haber

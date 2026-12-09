@@ -38,6 +38,10 @@ content:
         label: Kapak görselinde ne var?
         type: string
         description: Kısa açıklama (Google Görseller ve erişilebilirlik için). Örn. "Gün batımında Luksor Tapınağı"
+      - name: kapak_yazili
+        label: Kapakta yazı var
+        type: boolean
+        description: Kapak görselinin üzerinde başlık gibi yazılar varsa işaretle; ana sayfadaki büyük şeritte görsel yerine düz renkli zemin kullanılır (yazılar üst üste binmesin).
       - name: kart
         label: Kart görseli (isteğe bağlı, dikey)
         type: image
