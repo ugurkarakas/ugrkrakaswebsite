@@ -608,3 +608,7 @@ a.bk:hover{background:color-mix(in srgb,var(--tema,var(--vurgu)) 12%,var(--zemin
   .sw-kontrol{margin-top:14px}
 }
 @media (max-width:760px){.sw-slayt{height:clamp(340px,54vh,440px);border-radius:20px}.sw-baslik{font-size:clamp(25px,7vw,32px)}.sw-ozet{-webkit-line-clamp:2;font-size:15px}}
+/* yazılı kapaklar: masaüstünde görsel, mobilde desen */
+@media (min-width:761px){.sw-slayt.duz .sw-desen{display:none}}
+@media (max-width:760px){.sw-slayt.duz .sw-gor img{display:none}}
+.sw-slayt.duz .sw-gor img{object-position:left center}

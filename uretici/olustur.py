@@ -604,7 +604,8 @@ class Site:
             link = self.yol("blog/" + y["slug"] + "/")
             t = f'<time datetime="{y["tarih"].isoformat()}">{tarih_tr(y["tarih"])}</time>' if y["tarih"] else ""
             h = "h2"
-            gor_html = '<span class="sw-desen"></span>' if y.get("yazili") else gorsel(y, i)
+            # yazılı kapak: masaüstündeki bölünmüş kartta görsel gösterilir (üzerine yazı binmiyor), mobildeki kaplama düzende desenli zemin
+            gor_html = ('<span class="sw-desen"></span>' + gorsel(y, i)) if y.get("yazili") else gorsel(y, i)
             slaytlar.append(f"""<article class="sw-slayt{" aktif" if i == 0 else ""}{" duz" if y.get("yazili") else ""}" role="group" aria-roledescription="slayt" aria-label="{i + 1} / {len(liste)}" style="--tema:{self.renk(y["kat"])}">
   <a class="sw-gor" href="{link}" tabindex="-1" aria-hidden="true">{gor_html}</a>
   <div class="sw-metin">
