@@ -1251,8 +1251,14 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
                    r'<div class="uclu"><figure class="cift">\1</figure><figure class="cift">\2</figure><figure class="cift">\3</figure></div>', h, flags=re.S)
         h = re.sub(r"<figure>((?:(?!</figure>).)*)</figure>\s*<figure>((?:(?!</figure>).)*)</figure>",
                    r'<div class="ikili"><figure class="cift">\1</figure><figure class="cift">\2</figure></div>', h, flags=re.S)
-        sira = iter(range(10**6))
-        h = re.sub(r"<figure>", lambda m: f'<figure class="yan {"sag" if next(sira) % 2 == 0 else "sol"}">', h)
+        # tek görseller: yazının arasında tam genişlik (yan yana akan dar görseller listeleri ve kısa paragrafları bozuyordu);
+        # dikey görseller ortada ve daha dar
+        def tek(m):
+            icerik = m.group(1)
+            w, hh = re.search(r'width="(\d+)"', icerik), re.search(r'height="(\d+)"', icerik)
+            dikey = w and hh and int(hh.group(1)) > int(w.group(1))
+            return f'<figure class="tek{" dikey" if dikey else ""}">{icerik}</figure>'
+        h = re.sub(r"<figure>((?:(?!</figure>).)*)</figure>", tek, h, flags=re.S)
         h = re.sub(r'<a href="(https?://(?!' + re.escape(urlparse(self.url).netloc) + r')[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', h)
         return h, md.toc_tokens
 
