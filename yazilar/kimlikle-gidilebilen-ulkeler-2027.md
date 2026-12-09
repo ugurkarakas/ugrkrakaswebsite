@@ -1,8 +1,8 @@
 ---
 baslik: "Kimlikle gidilebilen ülkeler 2027: Pasaportsuz ve vizesiz rotalar"
 ozet: "Sadece çipli kimlik kartınla gidebileceğin ülkeler: KKTC, Gürcistan, Azerbaycan, Moldova ve diğerleri. Kalış süreleri, şartlar, ulaşım ve gezi önerileri."
-kapak: /gorseller/kimlikle-gidilebilen-ulkeler.jpg
-kapak_alt: "Kimlikle gidilebilen ülkeler 2027 rehberi kapak görseli"
+kapak: /gorseller/kimlikle-gidilebilen-ulkeler-tiflis.jpg
+kapak_alt: "Tiflis'in eski şehri ve Kura Nehri'nin havadan görünümü"
 kategori: Pratik Bilgi
 ek_kategoriler:
   - Gezi & Rota
@@ -55,6 +55,8 @@ Kimlikle KKTC'ye gidenler yurt dışı çıkış harcından muaf.
 ## Gürcistan
 
 Kimlikle **1 yıla kadar** kalabildiğin, kısa kaçamakların en popüler adresi. İstanbul'dan Tiflis'e uçuş yaklaşık 2 saat. Karadeniz'den Sarp sınır kapısıyla karayoluyla Batum'a geçmek de mümkün.
+
+![Peynir, tereyağı ve yumurtayla pişen kayık biçimli Acaruli haçapuri](/gorseller/tiflis-acaruli-hacapuri.jpg "Gürcistan'ın simgesi: Acaruli haçapuri. Fotoğraf: Unsplash")
 
 **Ne yapılır?** Tiflis'te kükürt hamamları, eski şehir ve teleferik. Batum'da sahil ve botanik bahçesi. Kışın Gudauri'de kayak. Rota için [Tiflis hafta sonu rehberine](/blog/tiflis-hafta-sonu/) bak.
 
