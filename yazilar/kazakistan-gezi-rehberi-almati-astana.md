@@ -1,9 +1,9 @@
 ---
 baslik: "Kazakistan gezi rehberi: Almatı ve Astana'da gezilecek yerler"
 ozet: "Vizesiz Kazakistan: Almatı'da Kök Töbe, Medeu ve Şımbulak, Astana'da Bayterek ve Han Şatır. Ulaşım, en iyi mevsim, para ve giriş şartları."
-kapak: /gorseller/kazakistan-almati-kok-tobe.jpg
-kapak_alt: "Almatı'da Kök Töbe tepesinden şehir ve karlı dağlar"
-kart: /gorseller/kazakistan-almati-kok-tobe-dikey.jpg
+kapak: /gorseller/kazakistan-buyuk-almati-golu.jpg
+kapak_alt: "Almatı yakınlarında, karlı dağların arasındaki turkuaz Büyük Almatı Gölü"
+kart: /gorseller/kazakistan-buyuk-almati-golu-dikey.jpg
 kategori: Gezi & Rota
 ek_kategoriler:
   - Doğa & Macera
