@@ -104,3 +104,10 @@ GitHub Actions akışında bu adım site üretildikten, Cloudflare/Pages'e yükl
 | `yazilar/`, `gorseller/` | Kendi yazıların ve görselleri |
 | `.pages.yml` | Panel ayarları |
 | `admin/` | Panele yönlendirme |
+
+## Görseller (Cloudflare Images)
+
+Cloudflare'a yapılan üretimde `CF_GORSEL=1` açıktır: sayfalardaki görseller
+`/cdn-cgi/image/format=auto,width=…/` adreslerine çevrilir (AVIF/WebP + `srcset`).
+Ayar: Cloudflare paneli > Images > Transformations > ugrkrakas.com = Enabled.
+Ücretsiz kota ayda 5.000 farklı dönüşüm; aşılırsa `onerror=redirect` orijinal görsele döner.

@@ -564,7 +564,7 @@ a.bk:hover{background:color-mix(in srgb,var(--tema,var(--vurgu)) 12%,var(--zemin
 .vliste li,.vliste a>*{min-width:0}
 @media (max-width:600px){.vpop-izgara{grid-template-columns:1fr 1fr;gap:10px}.vpop-izgara a{padding:14px}.vpop-izgara b{font-size:17px}.vpop-izgara small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 /* Video yazıları mobilde: video en üstte (Google videonun sayfanın ana içeriği olduğunu görsün) */
-@media (max-width:900px){.detay.video{grid-template-areas:"yan" "bas" "govde"}.detay.video .d-yan{margin:0 0 14px}}
+@media (max-width:900px){.detay.video{grid-template-areas:"bas" "yan" "govde"}.detay.video .d-yan{margin:14px 0}}
 /* Video izleme sayfası */
 .izle{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:40px;align-items:start;margin:18px 0 40px}
 .izle-video .vkutu{height:min(760px,calc(100svh - 150px));border-radius:24px}
@@ -618,3 +618,11 @@ a.bk:hover{background:color-mix(in srgb,var(--tema,var(--vurgu)) 12%,var(--zemin
 .sonsuz{min-height:40px;margin:24px 0;text-align:center}
 .sonsuz a{display:none;font-weight:600;color:var(--ink)}
 .sonsuz.bitti a{display:inline-block;padding:12px 20px;border-radius:99px;background:var(--zemin);border:1px solid var(--cizgi)}
+
+/* mobil: durak listesi tam genişlik, "Haritada aç" açıklamanın altında */
+@media (max-width:600px){
+  .duraklar li{grid-template-columns:32px minmax(0,1fr);gap:4px 12px;padding:16px 0}
+  .duraklar li .git{grid-column:2;margin-top:6px}
+  .duraklar .det{margin:4px 0 0;display:table}
+  .dad{display:block}
+}
