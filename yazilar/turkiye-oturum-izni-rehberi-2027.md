@@ -113,6 +113,13 @@ Başvuru adımları herkes için aynı, ama giriş kuralları, vize muafiyeti s�
 - [Suriyeliler için Türkiye oturum izni](/blog/suriyeliler-icin-turkiye-oturum-izni/)
 - [Afganlar için Türkiye oturum izni](/blog/afganlar-icin-turkiye-oturum-izni/)
 - [Almanlar için Türkiye oturum izni](/blog/almanlar-icin-turkiye-oturum-izni/)
+- [Mısırlılar için Türkiye oturum izni](/blog/misirlilar-icin-turkiye-oturum-izni/)
+- [Faslılar için Türkiye oturum izni](/blog/faslilar-icin-turkiye-oturum-izni/)
+- [Pakistanlılar için Türkiye oturum izni](/blog/pakistanlilar-icin-turkiye-oturum-izni/)
+- [Libyalılar için Türkiye oturum izni](/blog/libyalilar-icin-turkiye-oturum-izni/)
+- [Ürdünlüler için Türkiye oturum izni](/blog/urdunluler-icin-turkiye-oturum-izni/)
+- [Lübnanlılar için Türkiye oturum izni](/blog/lubnanlilar-icin-turkiye-oturum-izni/)
+- [Yemenliler için Türkiye oturum izni](/blog/yemenliler-icin-turkiye-oturum-izni/)
 
 ## Sık sorulanlar
 
