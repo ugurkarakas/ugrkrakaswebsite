@@ -559,3 +559,7 @@ a.bk:hover{background:color-mix(in srgb,var(--tema,var(--vurgu)) 12%,var(--zemin
 @media (max-width:900px){.yan-video .vkutu{max-height:75svh;max-width:420px}.icindekiler.satir ol{columns:1}}
 @media (max-width:600px){.yan-video{margin:0 -20px}.yan-video .vkutu{border-radius:0;max-width:none;max-height:80svh}}
 .icindekiler.satir{margin-bottom:6px}.icindekiler.satir+.harita-bolum,.icindekiler.satir+.yazi{margin-top:26px}
+/* mobil düzeltmeler */
+.vliste{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
+.vliste li,.vliste a>*{min-width:0}
+@media (max-width:600px){.vpop-izgara{grid-template-columns:1fr 1fr;gap:10px}.vpop-izgara a{padding:14px}.vpop-izgara b{font-size:17px}.vpop-izgara small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}

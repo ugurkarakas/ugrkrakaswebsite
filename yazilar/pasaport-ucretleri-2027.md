@@ -3,6 +3,7 @@ baslik: "Pasaport ücretleri 2027: 6 aylık, 1, 2, 3 ve 10 yıllık harç ve def
 ozet: "2027'de pasaport çıkarmak kaç TL? Süreye göre beklenen harçlar, defter bedeli, öğrenci ve yeşil pasaport durumu, randevu ve başvuru adımları."
 kapak: /gorseller/pasaport-ucretleri-2027.jpg
 kapak_alt: "Pasaport ücretleri 2027 rehberi kapak görseli"
+kart: /gorseller/pasaport-ucretleri-2027-kart.jpg
 kategori: Pratik Bilgi
 ek_kategoriler:
   - Haber
