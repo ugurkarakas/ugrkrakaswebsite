@@ -103,6 +103,10 @@ Başvuru adımları herkes için aynı, ama giriş kuralları, vize muafiyeti s�
 - [İranlılar için Türkiye oturum izni](/blog/iranlilar-icin-turkiye-oturum-izni/)
 - [Azerbaycanlılar için Türkiye oturum izni](/blog/azerbaycanlilar-icin-turkiye-oturum-izni/)
 - [Iraklılar için Türkiye oturum izni](/blog/iraklilar-icin-turkiye-oturum-izni/)
+- [Özbekler için Türkiye oturum izni](/blog/ozbekler-icin-turkiye-oturum-izni/)
+- [Türkmenler için Türkiye oturum izni](/blog/turkmenler-icin-turkiye-oturum-izni/)
+- [Tacikler için Türkiye oturum izni](/blog/tacikler-icin-turkiye-oturum-izni/)
+- [Kazaklar için Türkiye oturum izni](/blog/kazaklar-icin-turkiye-oturum-izni/)
 
 ## Sık sorulanlar
 
