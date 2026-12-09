@@ -85,6 +85,14 @@
       "duraklar": "Duraklar"
     },
     {
+      "ad": "Oturum & Vatandaşlık",
+      "renk": "#2F5D8A",
+      "h1": "Türkiye'de oturum izni ve vatandaşlık rehberi",
+      "aciklama": "Türkiye'de ikamet izni türleri, e-İkamet başvurusu ve Türk vatandaşlığına giden yollar; ülke ülke yabancılar için rehberler.",
+      "duraklar": "Duraklar",
+      "anasayfa": false
+    },
+    {
       "ad": "Haber",
       "renk": "#A9442C",
       "h1": "Seyahat haberleri",

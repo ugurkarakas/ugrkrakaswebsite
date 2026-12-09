@@ -626,3 +626,15 @@ a.bk:hover{background:color-mix(in srgb,var(--tema,var(--vurgu)) 12%,var(--zemin
   .duraklar .det{margin:4px 0 0;display:table}
   .dad{display:block}
 }
+/* Sık sorulanlar: akordeon */
+.sss-liste{display:grid;gap:10px;margin-top:18px}
+.yazi .sss-liste{margin-top:18px}
+details.sss{background:var(--gri);border-radius:16px;padding:0 20px;transition:background .2s}
+details.sss[open]{background:color-mix(in srgb,var(--tema,var(--vurgu)) 7%,var(--gri))}
+details.sss summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+details.sss summary::-webkit-details-marker{display:none}
+details.sss summary h3{margin:0!important;font-family:var(--sans,inherit);font-size:17px;font-weight:600;line-height:1.4}
+details.sss summary:after{content:"+";flex:none;width:30px;height:30px;border-radius:15px;background:var(--zemin);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:500;color:var(--tema,var(--vurgu));transition:transform .2s}
+details.sss[open] summary:after{transform:rotate(45deg)}
+.sss-cevap{padding:0 0 18px;font-size:16px;line-height:1.65;color:var(--ink2)}
+.sss-cevap>*+*{margin-top:10px}
