@@ -6,7 +6,7 @@ Arama motoruna uygun, statik bir seyahat blogu. Her yazı kendi adresinde (`blog
 
 ## İçerik iki yerden gelir
 
-1. **Instagram içerikleri:** [ugrkrakas-social](https://github.com/ugurkarakas/ugrkrakas-social) deposundan (`takvim.csv`, `icerik/<slug>.json`, `site/ekstra.json`). Bir içerik, takvimdeki paylaşım saati gelince (İstanbul; sabah 10:00, öğle 13:00, akşam 20:00) en geç bir saat içinde siteye girer; `taslak` olanlar girmez. Görseller ve videolar o deponun Pages adresinden gösterilir, bu yüzden o deponun Pages yayını açık kalmalı.
+1. **Instagram içerikleri:** [ugrkrakas-social](https://github.com/ugurkarakas/ugrkrakas-social) deposundan (`takvim.csv`, `icerik/<slug>.json`, `site/ekstra.json`). Bir içerik, takvimdeki paylaşım saati gelince (İstanbul; sabah 10:00, öğle 13:00, akşam 20:00) en geç bir saat içinde siteye girer; `taslak` olanlar girmez. Görseller (`post/`, `carousel/`, `site/kucuk/`) derlemede sitenin kendi adresine (`/medya/`) kopyalanır; videolar o deponun Pages adresinden gösterilir, bu yüzden o deponun Pages yayını açık kalmalı.
 2. **Kendi yazıların:** bu depodaki `yazilar/<slug>.md` (YAML ön bilgi + Markdown), görselleri `gorseller/`. Panelden yazılır.
 
 ## Vize rehberi
@@ -75,7 +75,8 @@ Site **https://ugrkrakas.com/** adresinde, Cloudflare Pages'te (proje `ugrkrakas
 - `sitemap.xml` (görsel ve video uzantılı), `news-sitemap.xml` (son 2 gün), `feed.xml` (RSS), `robots.txt`, `site.webmanifest`
 - Yapay zekâ ve makineler için: `llms.txt` (site özeti + açıklamalı yazı listesi), `llms-full.txt` (tüm yazıların metni), her yazının Markdown hali `blog/<slug>/index.md`, `feed.json` (JSON Feed 1.1), `api/yazilar.json` (tüm yazılar, haritalı yazılarda durak koordinatlarıyla)
 - IndexNow (Bing, Yandex), Google / Bing / Yandex doğrulama kodları için `ayarlar.json` → `dogrulama`
-- Hız: statik HTML, görsel boyutları, LCP görseline öncelik, harita yalnızca görününce yüklenir
+- Hız: statik HTML, görsel boyutları, LCP görseline öncelik, harita yalnızca görününce yüklenir; `_headers` ile görsel ve stil dosyaları tarayıcıda önbelleklenir
+- Sayfa başlıkları 62 karakteri geçerse sondaki "| Uğur Karakaş" atılır (Google kesmesin); yer adı başlıkta yoksa sığdığı kadarıyla eklenir
 
 ## Arama
 
