@@ -4,6 +4,7 @@ ozet: "2027'de pasaport çıkarmak kaç TL? Süreye göre beklenen harçlar, def
 kapak: /gorseller/pasaport-ucretleri-2027.jpg
 kapak_alt: "Pasaport ücretleri 2027 rehberi kapak görseli"
 kart: /gorseller/pasaport-ucretleri-2027-kart.jpg
+kapak_yazili: true
 kategori: Pratik Bilgi
 ek_kategoriler:
   - Haber

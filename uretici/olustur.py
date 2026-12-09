@@ -299,6 +299,7 @@ def kendi_yazilar(ay, simdi, gor):
             "kucuk": gor.url(v.get("kart") or v.get("kapak"), kucuk=True),
             "kucuk_wh": (gor.boyut.get(gor.ad(v["kart"])) or [None, None])[1] if v.get("kart") else (bt[1] if bt else None),
             "kapak_alt": tek(v.get("kapak_alt")) or tek(v["baslik"]),
+            "yazili": bool(v.get("kapak_yazili")),  # kapakta yazı var: üzerine başlık bindirilmez
             "video": None, "slaytlar": [], "etiketler": [str(x) for x in (v.get("etiketler") or []) if x], "kendi": v,
             "duraklar": duraklar, "sehir": tek(v.get("konum")).split(",")[0],
         })
@@ -603,8 +604,9 @@ class Site:
             link = self.yol("blog/" + y["slug"] + "/")
             t = f'<time datetime="{y["tarih"].isoformat()}">{tarih_tr(y["tarih"])}</time>' if y["tarih"] else ""
             h = "h2"
-            slaytlar.append(f"""<article class="sw-slayt{" aktif" if i == 0 else ""}" role="group" aria-roledescription="slayt" aria-label="{i + 1} / {len(liste)}" style="--tema:{self.renk(y["kat"])}">
-  <a class="sw-gor" href="{link}" tabindex="-1" aria-hidden="true">{gorsel(y, i)}</a>
+            gor_html = '<span class="sw-desen"></span>' if y.get("yazili") else gorsel(y, i)
+            slaytlar.append(f"""<article class="sw-slayt{" aktif" if i == 0 else ""}{" duz" if y.get("yazili") else ""}" role="group" aria-roledescription="slayt" aria-label="{i + 1} / {len(liste)}" style="--tema:{self.renk(y["kat"])}">
+  <a class="sw-gor" href="{link}" tabindex="-1" aria-hidden="true">{gor_html}</a>
   <div class="sw-metin">
     <p class="ust-bilgi"><a class="cip" href="{self.yol("kategori/" + y["kat"] + "/")}"><i></i>{e(y["konu"])}</a>{t}</p>
     <{h} class="sw-baslik"><a href="{link}">{e(y["baslik"])}</a></{h}>

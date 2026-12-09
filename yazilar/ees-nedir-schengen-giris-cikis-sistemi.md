@@ -4,6 +4,7 @@ ozet: "Pasaport damgası tarihe karıştı. Schengen'in biyometrik giriş-çık�
 kapak: /gorseller/ees-nedir.jpg
 kapak_alt: "EES Schengen giriş-çıkış sistemi rehberi kapak görseli"
 kart: /gorseller/ees-nedir-kart.jpg
+kapak_yazili: true
 kategori: Haber
 ek_kategoriler:
   - Pratik Bilgi
