@@ -557,7 +557,7 @@ a.bk:hover{background:color-mix(in srgb,var(--tema,var(--vurgu)) 12%,var(--zemin
 .icindekiler.satir li+li{margin-top:0}.icindekiler.satir li{margin-bottom:6px}
 .icindekiler.satir li::marker{color:var(--tema,var(--vurgu));font-weight:700}
 @media (max-width:900px){.yan-video .vkutu{max-height:75svh;max-width:420px}.icindekiler.satir ol{columns:1}}
-@media (max-width:600px){.yan-video{margin:0 -20px}.yan-video .vkutu{border-radius:0;max-width:none;max-height:80svh}}
+@media (max-width:600px){.yan-video .vkutu{border-radius:20px;max-width:none;max-height:78svh}.detay.video .video-link{display:none}}
 .icindekiler.satir{margin-bottom:6px}.icindekiler.satir+.harita-bolum,.icindekiler.satir+.yazi{margin-top:26px}
 /* mobil düzeltmeler */
 .vliste{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
