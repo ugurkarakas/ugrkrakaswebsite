@@ -51,6 +51,23 @@ def kisalt(s, n):
     return s[: n - 1].rsplit(" ", 1)[0].rstrip(",.:;—-") + "…"
 
 
+def rota_linki(noktalar, en_fazla=10):
+    """Duraklar ([boylam, enlem], sırayla) -> tümünü birleştiren Google Haritalar yol tarifi. Google ~10 noktadan fazlasını almıyor."""
+    if len(noktalar) < 2:
+        return ""
+    if len(noktalar) > en_fazla:
+        adim = (len(noktalar) - 1) / (en_fazla - 1)
+        noktalar = [noktalar[round(i * adim)] for i in range(en_fazla)]
+    k = lambda p: f"{p[1]},{p[0]}"
+    u = "https://www.google.com/maps/dir/?api=1&travelmode=walking&origin=" + k(noktalar[0]) + "&destination=" + k(noktalar[-1])
+    if len(noktalar) > 2:
+        u += "&waypoints=" + "%7C".join(k(p) for p in noktalar[1:-1])
+    return u
+
+
+IKON_ROTA = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM6 15V9a4 4 0 0 1 4-4h4M18 9v6a4 4 0 0 1-4 4h-4"/></svg>'
+
+
 def sayfa_basligi(b, ad, maks=62):
     """Google ~60 karakterden sonrasını keser; sığmıyorsa site adını at, asıl başlık görünsün."""
     tam = f"{b} | {ad}"
@@ -894,14 +911,77 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
 
     def yazi_basligi(self, y, kelime=None):
         ay, t = self.ay, y["tarih"]
-        dest = f' · <a href="{self.yol("destinasyon/" + slugla(y["dest"]) + "/")}">{e(y["konum"])}</a>' if y["dest"] else (f" · {e(y['konum'])}" if y["konum"] else "")
-        guncel = f' · Güncellendi: <time datetime="{y["guncel"].isoformat()}">{tarih_tr(y["guncel"])}</time>' if t and y["guncel"].date() > t.date() else ""
+        guncel = f' · Güncellendi <time datetime="{y["guncel"].isoformat()}">{tarih_tr(y["guncel"])}</time>' if t and y["guncel"].date() > t.date() else ""
+        cipler = "".join(f'<a class="cip" style="--tema:{self.renk(slugla(k))}" href="{self.yol("kategori/" + slugla(k) + "/")}"><i></i>{e(k)}</a>' for k in y["konular"]) + \
+            f'<span class="cip">{e(y["seri"])}</span>'
         return f"""<header class="rbas">
-  <p class="k"><a href="{self.yol("kategori/" + y["kat"] + "/")}">{e(y["konu"])}</a> · {e(y["seri"])}{dest}</p>
+  <p class="cipler">{cipler}</p>
   <h1>{e(y["baslik"])}</h1>
   {f'<p class="alt">{e(y["ozet"])}</p>' if y["ozet"] else ""}
-  <p class="imza"><img src="{self.yol(ay["yazar"]["foto"])}" width="36" height="36" alt="" loading="lazy"><span><a href="{self.yol("hakkimda/")}" rel="author">{e(ay["yazar"]["ad"])}</a>{f' · <time datetime="{t.isoformat()}">{tarih_tr(t)}</time>' if t else ""}{guncel}{" · " + self.okuma(kelime) if kelime else ""}</span></p>
+  <p class="imza"><img src="{self.yol(ay["yazar"]["foto"])}" width="36" height="36" alt="" loading="lazy"><span><a href="{self.yol("hakkimda/")}" rel="author">{e(ay["yazar"]["ad"])}</a>{f' · <time datetime="{t.isoformat()}">{tarih_tr(t)}</time>' if t else ""}{guncel}</span></p>
 </header>"""
+
+    def vize_sayfasi(self, y):
+        """Yazının ülkesinin vize sayfası (varsa): (ülke adı, adres)."""
+        if not (self.vize and y["dest"]):
+            return None
+        v = next((x for x in self.vize.liste if slugla(x["ulke"]) == slugla(y["dest"])), None)
+        return (v["ulke"], self.yol(self.vize.yol(v))) if v else None
+
+    def bilgi_kartlari(self, y, kelime):
+        """Başlığın altındaki hızlı bilgi kartları: konum, okuma süresi, tür, vize (vize sayfası varsa)."""
+        ik = lambda d: f'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="{d}"/></svg>'
+        kart = lambda ikon, ust, alt, href=None, cls="": (f'<a class="bk {cls}" href="{href}">' if href else f'<div class="bk {cls}">') + \
+            f'{ik(ikon)}<span><small>{ust}</small><b>{alt}</b></span>' + ("</a>" if href else "</div>")
+        k = []
+        if y["konum"]:
+            k.append(kart("M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z", "Konum", e(y["konum"]),
+                          self.yol("destinasyon/" + slugla(y["dest"]) + "/") if y["dest"] else None))
+        k.append(kart("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2", "Okuma süresi", self.okuma(kelime).replace(" okuma", "")))
+        k.append(kart("M4 6h16M4 12h16M4 18h10", "Yazı türü", e(y["seri"])))
+        vs = self.vize_sayfasi(y)
+        if vs:
+            k.append(kart("M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM12 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8 17h8", "Vize",
+                          f"{e(vs[0])} vizesi ›", vs[1], "vize"))
+        return '<div class="bkartlar">' + "".join(k) + "</div>"
+
+    def yan_panel(self, y, yol, kisaca="", toc=None):
+        """Masaüstünde yazının yanında yapışkan duran panel; mobilde başlığın altına iner."""
+        p = []
+        if kisaca:
+            p.append(f'<section class="kisaca" aria-label="Kısaca">{kisaca}</section>')
+        if toc and len(toc) >= 3:
+            p.append('<nav class="icindekiler" aria-label="İçindekiler"><p class="k">Bu yazıda</p><ol>' + "".join(
+                f'<li><a href="#{t["id"]}">{e(html.unescape(t["name"]))}</a></li>' for t in toc) + "</ol></nav>")
+        vs = self.vize_sayfasi(y)
+        if vs:
+            p.append(f'<div class="yan-vize"><b>{e(vs[0])} vizesi</b><p>Evraklar, randevu ve ücretler ülke sayfasında.</p><a class="btn" href="{vs[1]}">Vize rehberine git</a></div>')
+        p.append(self.paylas(y, yol))
+        return '<aside class="d-yan">' + "".join(p) + "</aside>"
+
+    def detay(self, y, yol, *, medya, medya_cls, govde, kelime, kisaca="", toc=None, sonra=""):
+        """Yazı sayfası iskeleti (kendi ve Instagram yazıları): kart içinde yazı + yan panel."""
+        krt, ks = self.kirinti([("Ana sayfa", ""), (y["konu"], f'kategori/{y["kat"]}/'), (y["baslik"], yol)])
+        etik = ('<p class="etiketler">' + "".join(f"<span>#{e(x)}</span>" for x in y["etiketler"]) + "</p>") if y["etiketler"] else ""
+        html_ = f"""{krt}
+<article class="detay">
+<div class="d-bas">
+{f'<div class="d-medya {medya_cls}">{medya}</div>' if medya else ""}
+<div class="d-bas-ic">
+{self.yazi_basligi(y, kelime)}
+{self.bilgi_kartlari(y, kelime)}
+</div>
+</div>
+{self.yan_panel(y, yol, kisaca, toc)}
+<div class="d-govde">
+{govde}
+{etik}
+{self.cta()}
+</div>
+</article>
+{self.yazi_sonu(y)}
+{sonra}"""
+        return html_, ks
 
     def yazi_sonu(self, y):
         il = self.ilgili(y)
@@ -1045,16 +1125,13 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
             renk = lambda s: (H.get("kategoriler", {}).get(s.get("kat"), {}) or {}).get("renk", "#A9561A")
             tumu = ""
             if not H.get("cikis") and len(D) > 1:
-                k = lambda s: f'{s["konum"][1]},{s["konum"][0]}'
-                ara = "&waypoints=" + "%7C".join(k(s) for s in D[1:-1]) if len(D) > 2 else ""
-                tumu = f'<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;origin={k(D[0])}&amp;destination={k(D[-1])}{ara.replace("&", "&amp;")}">Tüm rotayı Google Haritalar\'da aç ↗</a>'
+                tumu = f'<a class="btn rota-btn" target="_blank" rel="noopener" href="{e(rota_linki([s["konum"] for s in D]))}">{IKON_ROTA}Tüm rotayı Google Haritalar\'da aç</a>'
             veri = {"duraklar": [{"ad": s["ad"], "konum": s["konum"], "renk": renk(s)} for s in D], "cikis": H.get("cikis")}
             gm = lambda q: "https://www.google.com/maps/search/?api=1&query=" + quote(q)
-            harita = f"""<section aria-labelledby="duraklar-b">
+            harita = f"""<section aria-labelledby="duraklar-b" class="harita-bolum">
+<div class="hb-bas"><h2 id="duraklar-b">{len(D)} durak</h2>{tumu}</div>
 <div id="harita" role="img" aria-label="{e(y["baslik"])} haritası"></div>
 <script type="application/json" id="harita-veri">{json.dumps(veri, ensure_ascii=False).replace("</", "<\\/")}</script>
-{tumu}
-<h2 id="duraklar-b">{len(D)} durak</h2>
 <ol class="duraklar">{"".join(f'''<li><span class="no" style="background:{e(renk(s))}">{i + 1}</span>
 <div><h3 class="dad">{e(s["ad"])}</h3>{f'<span class="det">{e(s["etiket"])}</span>' if s.get("etiket") else ""}<p class="dmet">{e(s.get("metin", ""))}</p></div>
 <a class="git" target="_blank" rel="noopener" href="{e(gm(s["ad"] + sehir))}">Haritada aç ↗</a></li>''' for i, s in enumerate(D))}</ol>
@@ -1070,32 +1147,22 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
                 parcalar.append(f"<{t_}>" + "".join(f"<li>{e(x)}</li>" for x in m) + f"</{t_}>")
             else:
                 parcalar.append("<p>" + e(m).replace("\n", "<br>") + "</p>")
-        ek_html = self.markdown_html(y["ek"])[0] if y.get("ek") else ""  # ek/<slug>.md: Instagram metnini genişleten rehber bölümü
+        ek_html, ek_toc = self.markdown_html(y["ek"]) if y.get("ek") else ("", [])  # ek/<slug>.md: Instagram metnini genişleten rehber bölümü
         parcalar.append(ek_html)
         if v.get("soru"):
             parcalar.append(f'<p class="soru">{e(v["soru"])}</p>')
 
-        krt, ks = self.kirinti([("Ana sayfa", ""), (y["konu"], f'kategori/{y["kat"]}/'), (y["baslik"], yol)])
-        govde = f"""{krt}
-<article class="yazi-sayfa">
-{self.yazi_basligi(y)}
-{self.paylas(y, yol)}
-<div class="duzen">
-  <div class="vid">{medya}</div>
-  <div>
-    {harita}
-    <div class="yazi">{"".join(parcalar)}</div>
-    {f'<p class="kredi">{e(v["fotograf_kredisi"])}</p>' if v.get("fotograf_kredisi") else ""}
-    {self.cta()}
-  </div>
-</div>
-</article>
-{self.yazi_sonu(y)}
-{f'<script src="{self.yol("site/harita.js")}?v={self.surum}" defer></script>' if harita else ""}
+        metin = "".join(parcalar)
+        kelime = len(re.sub(r"<[^>]+>", " ", harita + metin).split())
+        govde, ks = self.detay(y, yol, medya=medya, medya_cls="dikey" if y["video"] else "kare", kelime=kelime, toc=ek_toc,
+                               govde=f"""{harita}
+<div class="yazi">{metin}</div>
+{f'<p class="kredi">{e(v["fotograf_kredisi"])}</p>' if v.get("fotograf_kredisi") else ""}""",
+                               sonra=f"""{f'<script src="{self.yol("site/harita.js")}?v={self.surum}" defer></script>' if harita else ""}
 {f'<script src="{self.yol("site/galeri.js")}?v={self.surum}" defer></script>' if len(y["slaytlar"]) > 1 else ""}
-<script src="{self.yol("site/paylas.js")}?v={self.surum}" defer></script>"""
+<script src="{self.yol("site/paylas.js")}?v={self.surum}" defer></script>""")
 
-        m = self.makale_sema(y, yol, acik)
+        m = self.makale_sema(y, yol, acik, kelime)
         if yerler:
             m["mentions"] = yerler
         vid = None
@@ -1182,11 +1249,15 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
                     f'<div class="islem"><button type="button" class="goster" aria-label="{e(s["ad"])}: haritada göster" title="Haritada göster" hidden>{ikon_pin}</button>'
                     f'<a class="dis" target="_blank" rel="noopener" href="{e(gm(s["ad"] + ", " + y["sehir"]))}" aria-label="{e(s["ad"])}: Google Haritalar\'da aç" title="Google Haritalar\'da aç">{ikon_dis}</a></div></li>')
         liste = "".join(
-            (f'<section class="gun" data-gun="{g}" style="--g:{renk(g)}"><h3 class="gun-bas"><i></i>{gad(g)}<span>{len(ss)} durak</span></h3>' if cok else '<section class="gun">')
+            (f'<section class="gun" data-gun="{g}" style="--g:{renk(g)}"><h3 class="gun-bas"><i></i>{gad(g)}<span>{len(ss)} durak</span>'
+             + (f'<a class="gun-rota" target="_blank" rel="noopener" href="{e(rota_linki([s["konum"] for _, s in ss]))}">{IKON_ROTA}Bu günün rotası</a>' if len(ss) > 1 else "")
+             + '</h3>' if cok else '<section class="gun">')
             + '<ol class="rota-liste">' + "".join(satir(i, s) for i, s in ss) + "</ol></section>"
             for g, ss in gruplar)
+        tum = rota_linki([s["konum"] for s in D])
+        tumu = f'<a class="btn rota-btn" target="_blank" rel="noopener" href="{e(tum)}">{IKON_ROTA}Tüm rotayı Google Haritalar\'da aç</a>' if tum else ""
         return f"""<section aria-labelledby="duraklar-b" class="harita-bolum rota">
-<h2 id="duraklar-b">{e(baslik)}</h2>
+<div class="hb-bas"><h2 id="duraklar-b">{e(baslik)}</h2>{tumu}</div>
 {sekmeler}
 <div id="harita" role="img" aria-label="{e(y["baslik"])} haritası"></div>
 <script type="application/json" id="harita-veri">{json.dumps(veri, ensure_ascii=False).replace("</", "<\\/")}</script>
@@ -1197,35 +1268,27 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
         ay, k = self.ay, y["kendi"]
         govde_html, toc = self.markdown_html(k.get("body"))
         kelime = len(re.sub(r"<[^>]+>", " ", govde_html).split())
-        icindekiler = ""
-        if len(toc) >= 3:
-            icindekiler = '<nav class="icindekiler" aria-label="İçindekiler"><p class="k">İçindekiler</p><ul>' + "".join(
-                f'<li><a href="#{t["id"]}">{e(html.unescape(t["name"]))}</a></li>' for t in toc) + "</ul></nav>"
-        krt, ks = self.kirinti([("Ana sayfa", ""), (y["konu"], f'kategori/{y["kat"]}/'), (y["baslik"], yol)])
+        # "Kısaca ...:" kalın paragrafı ve hemen altındaki liste yan panele taşınır (yazının özeti)
+        kisaca = ""
+        km = re.search(r"<p><strong>(Kısaca[^<]*?):?</strong></p>\s*(<ul>.*?</ul>)", govde_html, re.S)
+        if km:
+            kisaca = f'<p class="k">{e(html.unescape(km.group(1)).rstrip(":"))}</p>{km.group(2)}'
+            govde_html = govde_html.replace(km.group(0), "", 1)
         kapak = ""
         if y["kapak"]:
             boy = f' width="{y["kapak_wh"][0]}" height="{y["kapak_wh"][1]}"' if y["kapak_wh"] else ""
-            kapak = f'<figure class="kapak"><img src="{e(y["kapak"])}"{boy} alt="{e(y["kapak_alt"])}" fetchpriority="high"></figure>'
+            kapak = f'<img src="{e(y["kapak"])}"{boy} alt="{e(y["kapak_alt"])}" fetchpriority="high">'
         if y["duraklar"]:
             hb = self.harita_bolumu(y)
             if "<p>[harita]</p>" in govde_html:
                 govde_html = govde_html.replace("<p>[harita]</p>", '</div>' + hb + '<div class="yazi">', 1)
             else:
                 govde_html = '</div>' + hb + '<div class="yazi">' + govde_html
-        govde = f"""{krt}
-<article class="makale">
-{self.yazi_basligi(y, kelime)}
-{self.paylas(y, yol)}
-{kapak}
-{icindekiler}
-<div class="yazi">{govde_html}</div>
-{f'<p class="etiketler">' + "".join(f"<span>#{e(x)}</span>" for x in y["etiketler"]) + "</p>" if y["etiketler"] else ""}
-{self.cta()}
-</article>
-{self.yazi_sonu(y)}
-{f'<script src="{self.yol("site/harita.js")}?v={self.surum}" defer></script>' if y["duraklar"] else ""}
+        govde, ks = self.detay(y, yol, medya=kapak, medya_cls="genis", kelime=kelime, kisaca=kisaca, toc=toc,
+                               govde=f'<div class="yazi">{govde_html}</div>'.replace('<div class="yazi"></div>', ""),
+                               sonra=f"""{f'<script src="{self.yol("site/harita.js")}?v={self.surum}" defer></script>' if y["duraklar"] else ""}
 {f'<script src="{self.yol("site/buyut.js")}?v={self.surum}" defer></script>' if "<figure" in govde_html else ""}
-<script src="{self.yol("site/paylas.js")}?v={self.surum}" defer></script>"""
+<script src="{self.yol("site/paylas.js")}?v={self.surum}" defer></script>""")
         m = self.makale_sema(y, yol, acik, kelime)
         if y["duraklar"]:
             m["mentions"] = [{"@type": "Place", "name": s["ad"], "geo": {"@type": "GeoCoordinates", "latitude": s["konum"][1], "longitude": s["konum"][0]},

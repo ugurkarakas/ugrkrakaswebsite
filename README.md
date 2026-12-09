@@ -38,6 +38,10 @@ Bir yazı birden fazla kategoride olabilir; ilki ana kategoridir (adres yolu ve 
 - Instagram içerikleri: `icerik/<slug>.json` içine `"site": {"konu": ["Yeme-İçme"]}`; yoksa `ayarlar.json` → `konu_eslesme`, o da yoksa `seri_konu` tahmini
 - Yeni kategori eklemek için `konular` listesine ve `.pages.yml` içindeki iki listeye eklenir.
 
+## Yazı sayfası düzeni
+
+Yazı beyaz bir kartta, yanında masaüstünde yapışkan bir panel durur (mobilde başlığın altına iner): **Kısaca** kutusu (kendi yazılarındaki "**Kısaca …:**" kalın paragrafı ve altındaki liste buraya taşınır), **Bu yazıda** (3+ H2 başlıkta), ülkenin vize sayfası varsa **vize kutusu** ve paylaş butonları. Başlığın altında bilgi kartları: konum, okuma süresi, yazı türü, vize. Haritalı yazılarda "Tüm rotayı Google Haritalar'da aç" butonu, gün gün rotalarda her günün kendi rota bağlantısı var (Google en fazla ~10 nokta aldığı için daha uzun rotalar örneklenir).
+
 ## Google önizlemesi
 
 Panelde isteğe bağlı **Google başlığı** ve **Google açıklaması** alanları var; boşsa başlık ve kısa özet kullanılır. Instagram içerikleri için `"site": {"seo_baslik": "...", "seo_aciklama": "..."}`.
