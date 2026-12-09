@@ -589,3 +589,22 @@ a.bk:hover{background:color-mix(in srgb,var(--tema,var(--vurgu)) 12%,var(--zemin
 .yazi figure.tek.dikey{max-width:420px;margin-inline:auto}
 .yazi figure.tek figcaption{text-align:center}
 @media (max-width:600px){.yazi figure.tek{margin:24px 0}.yazi figure.tek.dikey{max-width:84%}}
+/* Ana sayfa şeridi: kompakt, bölünmüş kart (masaüstünde solda metin, sağda görsel) */
+@media (min-width:761px){
+  .sw-slayt{height:clamp(340px,44vh,420px);background:var(--zemin);border:1px solid var(--cizgi);border-radius:22px;opacity:.5}
+  .sw-slayt.duz{background:var(--zemin)}
+  .sw-gor{inset:10px 10px 10px auto;width:56%;border-radius:16px;overflow:hidden}
+  .sw-slayt:after{display:none}
+  .sw-metin{top:0;bottom:0;right:auto;width:44%;max-width:none;justify-content:center;color:var(--ink);padding:36px 40px;gap:10px}
+  .sw-metin .ust-bilgi{color:var(--ink2);text-shadow:none}
+  .sw-metin .cip{background:color-mix(in srgb,var(--tema) 12%,var(--zemin));color:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .sw-metin .cip i{box-shadow:none}
+  .sw-baslik{font-size:clamp(26px,2.5vw,36px);line-height:1.12;-webkit-line-clamp:3}
+  .sw-baslik a{color:var(--ink)}
+  .sw-ozet{color:var(--ink2);font-size:16px}
+  .sw-alt{color:var(--ink3)}
+  .sw-oku{background:var(--ink);color:var(--zemin)}
+  .sw-oku:hover{box-shadow:0 8px 20px rgba(0,0,0,.15)}
+  .sw-kontrol{margin-top:14px}
+}
+@media (max-width:760px){.sw-slayt{height:clamp(340px,54vh,440px);border-radius:20px}.sw-baslik{font-size:clamp(25px,7vw,32px)}.sw-ozet{-webkit-line-clamp:2;font-size:15px}}
