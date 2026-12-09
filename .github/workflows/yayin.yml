@@ -36,7 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: İçerik deposunu çek (yalnızca veri dosyaları)
+      - name: İçerik deposunu çek (veri dosyaları + siteye kopyalanan görseller; videolar gelmez)
         uses: actions/checkout@v4
         with:
           repository: ugurkarakas/ugrkrakas-social
@@ -48,6 +48,9 @@ jobs:
             icerik/
             site/ekstra.json
             site/vize/
+            site/kucuk/
+            post/*.jpg
+            carousel/
 
       - uses: actions/setup-python@v5
         with:

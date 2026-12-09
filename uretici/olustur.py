@@ -6,7 +6,8 @@
 
 İçerik iki kaynaktan gelir:
   1. ugrkrakas-social (Instagram içerikleri): takvim.csv, icerik/<slug>.json, site/ekstra.json ve dosya listesi.
-     Görsel ve videolar o deponun Pages adresinden (ayarlar.json > veri_url) gösterilir.
+     Görseller (post/, carousel/, site/kucuk/) veri klasöründe varsa sitenin kendi adresine (/medya/) kopyalanır;
+     yoksa ve videolar için o deponun Pages adresi (ayarlar.json > veri_url) kullanılır.
      Bir içerik, takvimdeki paylaşım saati gelince (İstanbul) yayına girer; `taslak` olanlar hiç görünmez.
   2. Bu depodaki yazilar/<slug>.md (Pages CMS paneli). Görseller gorseller/ -> /gorseller/ (küçültülerek).
   3. Vize rehberi: ugrkrakas-social/site/vize/<slug>.json -> vize/<slug>/ (uretici/vize.py). Takvime bağlı değil.
@@ -48,6 +49,12 @@ def kisalt(s, n):
     if len(s) <= n:
         return s
     return s[: n - 1].rsplit(" ", 1)[0].rstrip(",.:;—-") + "…"
+
+
+def sayfa_basligi(b, ad, maks=62):
+    """Google ~60 karakterden sonrasını keser; sığmıyorsa site adını at, asıl başlık görünsün."""
+    tam = f"{b} | {ad}"
+    return tam if len(tam) <= maks else b
 
 
 def tarih_tr(d):
@@ -123,7 +130,7 @@ def dosya_listesi(veri):
         return {str(p.relative_to(veri)).replace(os.sep, "/") for p in veri.rglob("*") if p.is_file()}
 
 
-def sosyal_yazilar(veri, ay, simdi):
+def sosyal_yazilar(veri, ay, simdi, cikti=None):
     dosyalar = dosya_listesi(veri)
     gorunur = {}
     with open(veri / "takvim.csv", encoding="utf-8") as f:
@@ -146,6 +153,18 @@ def sosyal_yazilar(veri, ay, simdi):
         pass
 
     V = ay["veri_url"]
+
+    def M(yol):
+        """Görseli kendi alan adından ver (görsel arama, Discover ve hız için); dosya yoksa veri deposunun adresi."""
+        kaynak = veri / yol
+        if cikti is None or not kaynak.is_file():
+            return V + yol
+        hedef = cikti / "medya" / yol
+        if not hedef.exists():
+            hedef.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(kaynak, hedef)
+        return ay["site_url"] + "medya/" + yol
+
     liste = []
     for slug, t in gorunur.items():
         p = veri / "icerik" / f"{slug}.json"
@@ -161,10 +180,10 @@ def sosyal_yazilar(veri, ay, simdi):
             "slug": slug, "v": v, "tarih": t, "guncel": t, "seri": seri, **konu_alanlari(konular_bul(ay, slug, v, seri)), "baslik": tek(v["baslik"]),
             "seo_baslik": tek((v.get("site") or {}).get("seo_baslik")), "seo_aciklama": tek((v.get("site") or {}).get("seo_aciklama")),
             "ozet": v.get("alt_baslik") or "", "konum": v.get("konum") or "", "dest": destinasyon(v.get("konum"), ay),
-            "kapak": V + kapak if kapak else None, "kapak_wh": POST,
-            "kucuk": V + kucuk if kucuk else None, "kucuk_wh": KUCUK, "kapak_alt": tek(v["baslik"]),
+            "kapak": M(kapak) if kapak else None, "kapak_wh": POST,
+            "kucuk": M(kucuk) if kucuk else None, "kucuk_wh": KUCUK, "kapak_alt": tek(v["baslik"]),
             "video": V + f"reels/{slug}.mp4" if v.get("tur") == "reels" and f"reels/{slug}.mp4" in dosyalar else None,
-            "slaytlar": [V + f for f in sorted(x for x in dosyalar if re.fullmatch(rf"carousel/{re.escape(slug)}/\d+\.jpg", x))] if v.get("tur") == "carousel" else [],
+            "slaytlar": [M(f) for f in sorted(x for x in dosyalar if re.fullmatch(rf"carousel/{re.escape(slug)}/\d+\.jpg", x))] if v.get("tur") == "carousel" else [],
             "etiketler": re.findall(r"#(\w+)", v.get("ilk_yorum") or ""), "kendi": None,
             "duraklar": [{"ad": s["ad"], "gun": None, "etiket": s.get("etiket", ""), "metin": s.get("metin", ""), "konum": s["konum"],
                           "renk": ((v["harita"].get("kategoriler") or {}).get(s.get("kat"), {}) or {}).get("renk", "#A9561A")}
@@ -288,7 +307,14 @@ def aciklama(y):
         return kisalt(y["seo_aciklama"], 160)
     if y["kendi"]:
         return kisalt(y["ozet"] or y["baslik"], 158)
-    ilk = next((m if isinstance(m, str) else " ".join(m) for t, m in paragraflar(y["v"]) if t in ("p", "ol", "ul")), "")
+    ilk = ""
+    for t, m in paragraflar(y["v"]):
+        m = tek(m if isinstance(m, str) else " ".join(m))
+        if t not in ("p", "ol", "ul") or len(m) < 25 or m.startswith("📍"):
+            continue  # yalnızca konum satırı gibi kısa paragraflar açıklamayı boşa harcamasın
+        ilk = (ilk + " " + m).strip()
+        if len(ilk) >= 110:
+            break
     s = y["ozet"].strip()
     if s and not s.endswith((".", "!", "?", ":")):
         s += "."
@@ -660,7 +686,9 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
     def destinasyon(self, k, ad):
         liste = [y for y in self.yazilar if y["dest"] and slugla(y["dest"]) == k]
         yerler = sorted({y["konum"].split(",")[0].strip() for y in liste if "," in y["konum"]})
-        acik = f"{ad} gezi rehberi: " + (", ".join(yerler) + " için " if yerler else "") + f"rotalar, haritalar ve öneriler. {len(liste)} yazı."
+        vize_var = bool(self.vize and self.vize.ulke_baglantisi(k))
+        acik = f"{ad} gezi rehberi: " + (", ".join(yerler) + " için " if yerler else "") + "rotalar, haritalar ve pratik bilgiler" \
+            + (f"; {ad} vize rehberi de burada" if vize_var else "") + f". {len(liste)} yazı."
         # tek yazılı ülke sayfaları ince içerik sayılmasın diye dizine eklenmez (yazının kendisi eklenir)
         self.liste_sayfasi(yol=f"destinasyon/{k}/", ust="Ülke", baslik_h1=f"{ad} gezi rehberi", acik=acik, liste=liste, aktif="destinasyon", ad_kirinti=ad,
                            title=f"{ad} Gezi Rehberi ve Rotaları · {self.ay['site_adi']}", index=len(liste) >= 2,
@@ -690,7 +718,7 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
                 f'<li><time datetime="{y["tarih"].isoformat() if y["tarih"] else ""}">{y["tarih"].day if y["tarih"] else ""}</time><a href="{self.yol("blog/" + y["slug"] + "/")}">{e(y["baslik"])}</a><span>{e(y["konu"])}{" · " + e(y["konum"]) if y["konum"] else ""}</span></li>'
                 for y in liste) + "</ul>"
         govde = f'{krt}<section class="giris kucuk"><p class="k">Arşiv</p><h1>Tüm yazılar</h1><p class="alt">{len(self.yazilar)} yazı, en yeniden eskiye.</p></section>{h}'
-        self.yaz("arsiv/index.html", self.sayfa(yol="arsiv/", baslik=f"Tüm yazılar · {self.ay['site_adi']} Seyahat Blogu", aciklama=f"{self.ay['site_adi']} seyahat blogundaki tüm yazılar, tarihe göre.",
+        self.yaz("arsiv/index.html", self.sayfa(yol="arsiv/", baslik=f"Tüm yazılar · {self.ay['site_adi']} Seyahat Blogu", aciklama=f"{self.ay['site_adi']} seyahat blogundaki tüm yazılar, en yeniden eskiye: gezi rotaları, haritalı rehberler, yeme-içme durakları ve vize bilgileri.",
                                                 govde=govde, sema=[ks], aktif="arsiv"))
 
     def hakkimda(self):
@@ -1037,11 +1065,16 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
             m["video"] = {"@type": "VideoObject", "name": y["baslik"], "description": acik, "thumbnailUrl": [y["kapak"]] if y["kapak"] else [],
                           "uploadDate": y["tarih"].isoformat(), "contentUrl": y["video"], "embedUrl": self.tam(yol), "inLanguage": "tr-TR"}
             vid = y
-        baslik = f'{y["baslik"]} · {y["konum"]}' if y["konum"] and y["konum"].split(",")[0].lower() not in y["baslik"].lower() else y["baslik"]
-        if len(baslik) > 58:
-            baslik = y["baslik"]
+        baslik = y["baslik"]
+        if y["konum"] and y["konum"].split(",")[0].lower() not in y["baslik"].lower():
+            # aranan yer adı başlıkta kalsın: önce "Şehir, Ülke", sığmazsa yalnızca şehir; o da sığmazsa yalnızca başlık
+            for k in (y["konum"], y["konum"].split(",")[0].strip()):
+                aday = f'{y["baslik"]} · {k}'
+                if len(sayfa_basligi(aday, ay["kisa_ad"])) > len(aday):
+                    baslik = aday
+                    break
 
-        self.yaz(yol + "index.html", self.sayfa(yol=yol, baslik=y["seo_baslik"] or f"{baslik} | {ay['kisa_ad']}", aciklama=acik, govde=govde, gorsel=y["kapak"], gorsel_wh=y["kapak_wh"],
+        self.yaz(yol + "index.html", self.sayfa(yol=yol, baslik=y["seo_baslik"] or sayfa_basligi(baslik, ay["kisa_ad"]), aciklama=acik, govde=govde, gorsel=y["kapak"], gorsel_wh=y["kapak_wh"],
                                                gorsel_alt=y["kapak_alt"], tur="article", ek_bas=self.ek_meta(y) + ek_bas, sema=[ks, m], aktif=y["kat"], lcp=lcp, tema=self.renk(y["kat"]),
                                                sitemap=(y["guncel"], y["kapak"], vid)))
 
@@ -1160,7 +1193,7 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
             m["mentions"] = [{"@type": "Place", "name": s["ad"], "geo": {"@type": "GeoCoordinates", "latitude": s["konum"][1], "longitude": s["konum"][0]},
                               "address": {"@type": "PostalAddress", "addressLocality": y["sehir"], **({"addressCountry": y["dest"]} if y["dest"] else {})}} for s in y["duraklar"]]
         faq = faq_sema(govde_html)
-        self.yaz(yol + "index.html", self.sayfa(yol=yol, baslik=y["seo_baslik"] or f"{y['baslik']} | {ay['kisa_ad']}", aciklama=acik, govde=govde, gorsel=y["kapak"], gorsel_wh=y["kapak_wh"],
+        self.yaz(yol + "index.html", self.sayfa(yol=yol, baslik=y["seo_baslik"] or sayfa_basligi(y["baslik"], ay["kisa_ad"]), aciklama=acik, govde=govde, gorsel=y["kapak"], gorsel_wh=y["kapak_wh"],
                                                gorsel_alt=y["kapak_alt"], tur="article", ek_bas=self.ek_meta(y), sema=[ks, m] + ([faq] if faq else []), aktif=y["kat"], lcp=y["kapak"], tema=self.renk(y["kat"]),
                                                sitemap=(y["guncel"], y["kapak"], None)))
 
@@ -1259,7 +1292,7 @@ def main():
 
     kendi = kendi_yazilar(ay, simdi, gor)
     ayni = {y["slug"] for y in kendi}
-    yazilar = sorted(kendi + [y for y in sosyal_yazilar(Path(g.veri), ay, simdi) if y["slug"] not in ayni],
+    yazilar = sorted(kendi + [y for y in sosyal_yazilar(Path(g.veri), ay, simdi, cikti) if y["slug"] not in ayni],
                      key=lambda y: (y["tarih"] or ESKI, y["slug"]), reverse=True)
     if not yazilar:
         sys.exit("Yayında yazı yok; site üretilmedi.")
@@ -1287,6 +1320,11 @@ def main():
         s.vize.uret()
     s.ekler(simdi, g.indexnow)
     s.makine_okunur()
+    # Cloudflare Pages önbellek kuralları: tekrar gelen ziyaretçide görseller ve stil yeniden indirilmesin (hız / Core Web Vitals)
+    (cikti / "_headers").write_text(
+        "/medya/*\n  Cache-Control: public, max-age=604800\n"
+        "/gorseller/*\n  Cache-Control: public, max-age=604800\n"
+        "/site/*\n  Cache-Control: public, max-age=2592000\n", encoding="utf-8")
     print(f"{len(yazilar)} yazı ({len(kendi)} kendi), {len(s.kategoriler)} kategori, {len(s.destinasyonlar)} ülke, {len(vizeler)} vize sayfası -> {cikti}")
 
 
