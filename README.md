@@ -7,6 +7,7 @@ Arama motoruna uygun, statik bir seyahat blogu. Her yazı kendi adresinde (`blog
 ## İçerik iki yerden gelir
 
 1. **Instagram içerikleri:** [ugrkrakas-social](https://github.com/ugurkarakas/ugrkrakas-social) deposundan (`takvim.csv`, `icerik/<slug>.json`, `site/ekstra.json`). Bir içerik, takvimdeki paylaşım saati gelince (İstanbul; sabah 10:00, öğle 13:00, akşam 20:00) en geç bir saat içinde siteye girer; `taslak` olanlar girmez. Görseller (`post/`, `carousel/`, `site/kucuk/`) derlemede sitenin kendi adresine (`/medya/`) kopyalanır; videolar o deponun Pages adresinden gösterilir, bu yüzden o deponun Pages yayını açık kalmalı.
+1b. **Instagram içeriklerine ek metin:** `ek/<slug>.md` varsa (Markdown, H2/H3), o içeriğin site sayfasında Instagram metninin altına eklenir. "Sık sorulanlar" H2 bölümünden FAQPage şeması çıkar. Kısa kalan video sayfalarını gerçek bir rehbere çevirmek için kullanılır (AdSense "düşük değerli içerik" sorunu).
 2. **Kendi yazıların:** bu depodaki `yazilar/<slug>.md` (YAML ön bilgi + Markdown), görselleri `gorseller/`. Panelden yazılır.
 
 ## Vize rehberi
