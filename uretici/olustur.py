@@ -1439,7 +1439,9 @@ def main():
     (cikti / "_headers").write_text(
         "/medya/*\n  Cache-Control: public, max-age=604800\n"
         "/gorseller/*\n  Cache-Control: public, max-age=604800\n"
-        "/site/*\n  Cache-Control: public, max-age=2592000\n", encoding="utf-8")
+        "/site/*\n  Cache-Control: public, max-age=2592000\n"
+        # Search Console: akışlar ve makine verileri arama sonuçlarına girmesin
+        "/feed.xml\n  X-Robots-Tag: noindex\n/feed.json\n  X-Robots-Tag: noindex\n/api/*\n  X-Robots-Tag: noindex\n", encoding="utf-8")
     print(f"{len(yazilar)} yazı ({len(kendi)} kendi), {len(s.kategoriler)} kategori, {len(s.destinasyonlar)} ülke, {len(vizeler)} vize sayfası -> {cikti}")
 
 

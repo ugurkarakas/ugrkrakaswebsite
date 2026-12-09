@@ -563,3 +563,5 @@ a.bk:hover{background:color-mix(in srgb,var(--tema,var(--vurgu)) 12%,var(--zemin
 .vliste{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}
 .vliste li,.vliste a>*{min-width:0}
 @media (max-width:600px){.vpop-izgara{grid-template-columns:1fr 1fr;gap:10px}.vpop-izgara a{padding:14px}.vpop-izgara b{font-size:17px}.vpop-izgara small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
+/* Video yazıları mobilde: video en üstte (Google videonun sayfanın ana içeriği olduğunu görsün) */
+@media (max-width:900px){.detay.video{grid-template-areas:"yan" "bas" "govde"}.detay.video .d-yan{margin:0 0 14px}}
