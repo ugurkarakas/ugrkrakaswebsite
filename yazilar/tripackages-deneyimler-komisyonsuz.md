@@ -17,7 +17,7 @@ etiketler:
   - turizm
   - vize danışmanlığı
   - seyahat platformu
-tarih: '2026-12-09T22:00'
+tarih: '2026-12-09T15:45'
 guncellendi: ''
 seo_baslik: "Tripackages'ta Tur ve Deneyimler Komisyonsuz Listeleniyor"
 seo_aciklama: "Tripackages deneyimler bölümü: tur ve aktivite işletmeleri için ücretsiz, komisyonsuz listeleme; gezginler için anında rezervasyon ve danışman pazaryeri."
@@ -78,7 +78,7 @@ Pazaryerindeki başlıca hizmetler:
 
 Danışmanlar İstanbul, Ankara, İzmir, Antalya ve Bursa başta olmak üzere birçok şehirde hizmet veriyor.
 
-Vize başvurusunu kendin yapmak istersen, bu sitedeki [Schengen vizesi nasıl alınır?](/blog/schengen-vizesi-nasil-alinir-2027/) rehberi ve ülke ülke [vize rehberi](/vize/) adım adım yol gösteriyor.
+Vize başvurusunu kendin yapmak istersen, bu sitedeki ülke ülke [vize rehberi](/vize/) adım adım yol gösteriyor; örneğin [Fransa vizesi](/vize/fransa-vizesi/).
 
 ## Sık sorulanlar
 
