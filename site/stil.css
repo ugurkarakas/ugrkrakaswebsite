@@ -583,3 +583,9 @@ a.bk:hover{background:color-mix(in srgb,var(--tema,var(--vurgu)) 12%,var(--zemin
 .sw-desen{position:absolute;inset:0;background:var(--tema)}
 .sw-desen:before{content:"";position:absolute;inset:0;background:#fff;opacity:.14;-webkit-mask:url(img/topo.svg) center/cover no-repeat;mask:url(img/topo.svg) center/cover no-repeat}
 .sw-desen:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.35))}
+/* Yazı içi tek görseller: tam genişlik, dikeyler ortada */
+.yazi figure.tek{margin:32px 0;clear:both}
+.yazi figure.tek img{display:block;width:100%;height:auto;border-radius:16px}
+.yazi figure.tek.dikey{max-width:420px;margin-inline:auto}
+.yazi figure.tek figcaption{text-align:center}
+@media (max-width:600px){.yazi figure.tek{margin:24px 0}.yazi figure.tek.dikey{max-width:84%}}
