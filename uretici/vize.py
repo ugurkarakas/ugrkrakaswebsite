@@ -206,7 +206,7 @@ q.addEventListener('input',uygula);f.addEventListener('click',function(e){var b=
         komsu = [x for x in self.liste if x is not v and ((grup and x.get("grup") == grup) or (not grup and x.get("bolge") == v.get("bolge")))]
         komsu = sorted(komsu, key=lambda x: (not x.get("populer"), slugla(x["ulke"])))[:12]
         dk = self.dest_k(v)
-        gezi = f'<a class="btn ikinci" href="{s.yol("destinasyon/" + dk + "/")}">{e(v["ulke"])} gezi yazıları →</a>' if dk else ""
+        gezi = f'<a class="btn ikinci" href="{s.dest_yol(dk)}">{e(v["ulke"])} gezi {"yazıları" if s.dizinde(dk) else "yazısı"} →</a>' if dk else ""
         diger = ""
         if komsu:
             diger = (f'<section aria-labelledby="diger" class="vdiger"><h2 id="diger" class="bolum">{e(grup + " ülkeleri" if grup else (v.get("bolge") or "Bölgedeki") + " vizeleri")}</h2>'
