@@ -111,6 +111,13 @@ h2{font-family:var(--serif);font-weight:600;font-size:28px;letter-spacing:-.01em
 .vkutu{position:relative;overflow:hidden;border-radius:var(--r);background:#000;height:min(640px,calc(100vh - 150px));height:min(640px,calc(100svh - 150px));max-width:100%;aspect-ratio:9/16;margin:0 auto;isolation:isolate}
 .vkutu:before{content:"";position:absolute;inset:-30px;background:var(--poster) center/cover;filter:blur(28px) brightness(.65) saturate(1.2);z-index:-1}
 .vkutu video{width:100%;height:100%;object-fit:contain;background:transparent}
+/* yazı sayfasında video yerine kapak + oynat düğmesi (site/video.js) */
+.voynat{display:block;position:relative;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;color:#fff}
+.voynat img{width:100%;height:100%;object-fit:contain}
+.voynat-ikon{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(0,0,0,.55);box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .15s,background .15s}
+.voynat-ikon:after{content:"";position:absolute;left:29px;top:22px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent #fff}
+.voynat:hover .voynat-ikon,.voynat:focus-visible .voynat-ikon{transform:scale(1.08);background:rgba(0,0,0,.7)}
+.voynat:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 @media (max-width:860px){.vid{position:static;max-width:420px;margin:0 auto;width:100%}.vkutu{height:auto;width:100%;max-height:80svh}}
 .vid>img{border-radius:var(--r);width:100%;height:auto}
 /* çoklu görsel (carousel) */
@@ -556,7 +563,7 @@ a.bk:hover{background:color-mix(in srgb,var(--tema,var(--vurgu)) 12%,var(--zemin
 .icindekiler.satir li+li{margin-top:0}.icindekiler.satir li{margin-bottom:6px}
 .icindekiler.satir li::marker{color:var(--tema,var(--vurgu));font-weight:700}
 @media (max-width:900px){.yan-video .vkutu{max-height:75svh;max-width:420px}.icindekiler.satir ol{columns:1}}
-@media (max-width:600px){.yan-video .vkutu{border-radius:20px;width:auto;max-width:100%;height:min(58svh,500px);max-height:none;aspect-ratio:9/16;margin:0 auto}.yan-video .vkutu video{position:absolute;inset:0;width:100%;height:100%}.detay.video .video-link{display:none}}
+@media (max-width:600px){.yan-video .vkutu{border-radius:20px;width:auto;max-width:100%;height:min(58svh,500px);max-height:none;aspect-ratio:9/16;margin:0 auto}.yan-video .vkutu video,.yan-video .vkutu .voynat{position:absolute;inset:0;width:100%;height:100%}.detay.video .video-link{display:none}}
 .icindekiler.satir{margin-bottom:6px}.icindekiler.satir+.harita-bolum,.icindekiler.satir+.yazi{margin-top:26px}
 /* mobil düzeltmeler */
 .vliste{grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))}

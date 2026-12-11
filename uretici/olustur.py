@@ -377,6 +377,17 @@ class Site:
                 g.setdefault(k, [y[ad], 0])[1] += 1
         return sorted(g.items(), key=lambda kv: (sira.index(kv[1][0]) if kv[1][0] in sira else 99, -kv[1][1], kv[0]))
 
+    def dest_yol(self, k, haric=None):
+        """Ülke bağlantısı. Tek yazılı ülke sayfaları noindex olduğu için (ince içerik) onlara bağlantı verilmez:
+        Google bu sayfaları bulup "noindex ile hariç tutuldu" diye raporlamasın. Onların yerine doğrudan o tek yazıya gidilir."""
+        n = dict(self.destinasyonlar).get(k, [None, 0])[1]
+        if n >= 2:
+            return self.yol("destinasyon/" + k + "/")
+        y = next((x for x in self.yazilar if x["dest"] and slugla(x["dest"]) == k), None)
+        return self.yol("blog/" + y["slug"] + "/") if y and y is not haric else None
+
+    dizinde = lambda self, k: dict(self.destinasyonlar).get(k, [None, 0])[1] >= 2
+
     renk = lambda self, k: self.konu.get(k, {}).get("renk", "#A9561A")
     yol = lambda self, p="": self.base + p
     tam = lambda self, p="": self.url + p
@@ -700,7 +711,7 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
         if not D:
             return ""
         return '<section aria-labelledby="ulkeler" class="ulke-serit"><h2 id="ulkeler" class="bolum">Ülkelere göre</h2><div class="ulkeler">' + "".join(
-            f'<a href="{self.yol("destinasyon/" + k + "/")}">{e(ad)} <span>{n}</span></a>' for k, (ad, n) in D) + "</div></section>"
+            f'<a href="{self.dest_yol(k)}">{e(ad)} <span>{n}</span></a>' for k, (ad, n) in D) + "</div></section>"
 
     def liste_sayfasi(self, *, yol, ust, baslik_h1, acik, liste, aktif, ad_kirinti, title, index=True, ek=""):
         krt, ks = self.kirinti([("Ana sayfa", ""), (ad_kirinti, yol)])
@@ -783,12 +794,12 @@ iz.scrollLeft=merkez(sl[0]);sl[0].classList.add('aktif')})();</script>"""
         kartlar = ""
         for k, (ad, n) in self.destinasyonlar:
             y = next(x for x in self.yazilar if x["dest"] and slugla(x["dest"]) == k)
-            kartlar += f'<a class="ulke-kart" href="{self.yol("destinasyon/" + k + "/")}"><span class="gor">{self.resim(y)}</span><b>{e(ad)}</b><span>{n} yazı</span></a>'
+            kartlar += f'<a class="ulke-kart" href="{self.dest_yol(k)}"><span class="gor">{self.resim(y)}</span><b>{e(ad)}</b><span>{n} yazı</span></a>'
         govde = f"""{krt}<section class="giris kucuk"><p class="k">Ülkeler</p><h1>Gezdiğim yerler</h1><p class="alt">Ülke ülke rotalar, haritalar ve yoldan yazılar.</p></section>
 <div class="izgara ulke-izgara">{kartlar}</div>"""
         sema = [ks, {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Gezdiğim yerler", "url": self.tam("destinasyon/"), "inLanguage": "tr-TR",
                      "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": ad, "url": self.tam("destinasyon/" + k + "/")}
-                                                                            for i, (k, (ad, n)) in enumerate(self.destinasyonlar)]}}]
+                                                                            for i, (k, (ad, n)) in enumerate([d for d in self.destinasyonlar if self.dizinde(d[0])])]}}]
         self.yaz("destinasyon/index.html", self.sayfa(yol="destinasyon/", baslik=f"Ülkelere göre seyahat rehberleri · {self.ay['site_adi']}",
                                                       aciklama="Ülke ülke seyahat rehberleri: rotalar, haritalar, deneyimler ve yoldan yazılar.", govde=govde, sema=sema, aktif="destinasyon"))
 
@@ -1068,7 +1079,7 @@ const ilk=new URLSearchParams(location.search).get('q');if(ilk){{kutu.value=ilk;
         k = []
         if y["konum"]:
             k.append(kart("M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11ZM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z", "Konum", e(y["konum"]),
-                          self.yol("destinasyon/" + slugla(y["dest"]) + "/") if y["dest"] else None))
+                          self.dest_yol(slugla(y["dest"]), haric=y) if y["dest"] else None))
         k.append(kart("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2", "Okuma süresi", self.okuma(kelime).replace(" okuma", "")))
         k.append(kart("M4 6h16M4 12h16M4 18h10", "Yazı türü", e(y["seri"])))
         vs = self.vize_sayfasi(y)
@@ -1213,7 +1224,7 @@ const ilk=new URLSearchParams(location.search).get('q');if(ilk){{kutu.value=ilk;
              f"Her yazının sade Markdown hali yazı adresinin sonuna `index.md` eklenerek alınabilir; tüm metinler tek dosyada: {self.tam('llms-full.txt')}", "",
              "## Yazılar", ""]
         s += [f"- [{y['baslik']}]({self.tam('blog/' + y['slug'] + '/index.md')}): {aciklama(y)}" for y in Y]
-        s += ["", "## Ülkeler", ""] + [f"- [{ad}]({self.tam('destinasyon/' + k + '/')}): {n} yazı" for k, (ad, n) in self.destinasyonlar]
+        s += ["", "## Ülkeler", ""] + [f"- [{ad}]({self.tam('destinasyon/' + k + '/')}): {n} yazı" for k, (ad, n) in self.destinasyonlar if self.dizinde(k)]
         s += ["", "## Kategoriler", ""] + [f"- [{ad}]({self.tam('kategori/' + k + '/')}): {self.konu[k]['aciklama']}" for k, (ad, n) in self.kategoriler]
         if self.vize and self.vize.liste:
             s += self.vize.llms()
@@ -1238,7 +1249,7 @@ const ilk=new URLSearchParams(location.search).get('q');if(ilk){{kutu.value=ilk;
         def kayit(y):
             k = {"slug": y["slug"], "url": self.tam("blog/" + y["slug"] + "/"), "markdown": self.tam("blog/" + y["slug"] + "/index.md"), "baslik": y["baslik"],
                  "ozet": y["ozet"] or None, "aciklama": aciklama(y), "kategori": y["konular"], "tur": y["seri"], "kategori_url": self.tam("kategori/" + y["kat"] + "/"),
-                 "konum": y["konum"] or None, "ulke": y["dest"], "ulke_url": self.tam("destinasyon/" + slugla(y["dest"]) + "/") if y["dest"] else None,
+                 "konum": y["konum"] or None, "ulke": y["dest"], "ulke_url": self.tam("destinasyon/" + slugla(y["dest"]) + "/") if y["dest"] and self.dizinde(slugla(y["dest"])) else None,
                  "yayin": y["tarih"].isoformat() if y["tarih"] else None, "guncelleme": y["guncel"].isoformat() if y["guncel"] else None,
                  "kapak": y["kapak"], "video": y["video"], "gorseller": y["slaytlar"] or None, "etiketler": y["etiketler"] or None,
                  "kaynak": "blog" if y["kendi"] else "instagram"}
@@ -1265,7 +1276,11 @@ const ilk=new URLSearchParams(location.search).get('q');if(ilk){{kutu.value=ilk;
                 (f'<button class="ok onceki" type="button" aria-label="Önceki görsel" hidden>‹</button><button class="ok sonraki" type="button" aria-label="Sonraki görsel">›</button><div class="noktalar" aria-hidden="true">' + "<i></i>" * n + "</div>" if n > 1 else "") + "</div>"
             lcp = y["slaytlar"][0]
         elif y["video"]:
-            medya = f'<div class="vkutu" style="--poster:url(\'{e(y["kapak"])}\')"><video controls playsinline preload="none" poster="{e(y["kapak"])}" src="{e(y["video"])}" width="1080" height="1920" aria-label="{e(y["baslik"])} videosu"></video></div>'
+            # Yazı sayfasında <video> öğesi yok: Google videoyu burada bulursa "Video, izleme sayfasında yer almıyor" diye
+            # raporluyor (video yazının ana içeriği değil). Kapak + oynat düğmesi; tıklayınca video aynı yerde açılır (site/video.js).
+            # Videonun dizine girdiği yer izleme sayfası: blog/<slug>/video/.
+            medya = (f'<div class="vkutu" style="--poster:url(\'{e(y["kapak"])}\')"><button class="voynat" type="button" data-video="{e(y["video"])}" aria-label="{e(y["baslik"])} videosunu oynat">'
+                     f'<img src="{e(y["kapak"])}" width="1080" height="1920" alt="{e(y["kapak_alt"] or y["baslik"])}" fetchpriority="high" decoding="async"><span class="voynat-ikon" aria-hidden="true"></span></button></div>')
             lcp = y["kapak"]
         elif y["kapak"]:
             medya = f'<img src="{e(y["kapak"])}" width="{POST[0]}" height="{POST[1]}" alt="{e(y["kapak_alt"])}" fetchpriority="high">'
@@ -1315,6 +1330,7 @@ const ilk=new URLSearchParams(location.search).get('q');if(ilk){{kutu.value=ilk;
 {f'<p class="kredi">{e(v["fotograf_kredisi"])}</p>' if v.get("fotograf_kredisi") else ""}""",
                                sonra=f"""{f'<script src="{self.yol("site/harita.js")}?v={self.surum}" defer></script>' if harita else ""}
 {f'<script src="{self.yol("site/galeri.js")}?v={self.surum}" defer></script>' if len(y["slaytlar"]) > 1 else ""}
+{f'<script src="{self.yol("site/video.js")}?v={self.surum}" defer></script>' if y["video"] and not y["slaytlar"] else ""}
 <script src="{self.yol("site/paylas.js")}?v={self.surum}" defer></script>""")
 
         m = self.makale_sema(y, yol, acik, kelime)

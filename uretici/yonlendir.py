@@ -25,9 +25,18 @@ for p in kaynak.rglob("*.html"):
     yol = p.relative_to(kaynak).as_posix()
     if yol == "404.html":
         continue
-    url = yeni + (yol[: -len("index.html")] if yol.endswith("index.html") else yol)
     c = hedef / yol
     c.parent.mkdir(parents=True, exist_ok=True)
+    if yol == "rota.html":
+        # eski Instagram bağlantıları (rota.html?r=<slug>): yeni sitedeki rota.html'e değil, doğrudan yazıya git.
+        # Cloudflare Pages /rota.html'i /rota'ya yönlendirdiği için arada iki yönlendirme ve bir noindex sayfası daha oluyordu.
+        c.write_text(f"""<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><title>Taşındı · ugrkrakas.com</title><meta name="robots" content="noindex">
+<script>var r=new URLSearchParams(location.search).get('r');location.replace({yeni!r}+(r&&/^[a-z0-9-]+$/.test(r)?'blog/'+r+'/':''))</script></head>
+<body><p>Site yeni adresine taşındı: <a href="{html.escape(yeni)}">{html.escape(yeni)}</a></p></body></html>
+""", encoding="utf-8")
+        adet += 1
+        continue
+    url = yeni + (yol[: -len("index.html")] if yol.endswith("index.html") else yol)
     c.write_text(sayfa(url), encoding="utf-8")
     adet += 1
 
