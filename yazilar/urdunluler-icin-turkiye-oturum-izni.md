@@ -17,7 +17,8 @@ tarih: '2026-12-09T21:05'
 guncellendi: ''
 seo_baslik: "Ürdünlüler İçin Türkiye Oturum İzni 2027: Şartlar ve Başvuru"
 seo_aciklama: "Ürdün vatandaşları için Türkiye oturum izni: 90/180 gün vizesiz kalış, kısa dönem, öğrenci ve aile izni, 200.000$ ev alarak oturum, yatırımcı izni, vatandaşlık ve SSS."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 Ürdün vatandaşları Türkiye'ye vizesiz gelebiliyor; İstanbul ve Bursa'da okuyan, iş kuran ve ev alan Ürdünlülerin sayısı artıyor. Kısa ziyaretler kolay, ama 90 günden uzun kalmak isteyenlerin ikamet izni alması gerekiyor. Bu yazıda Ürdün vatandaşlarına özel noktaları topladım. Genel başvuru adımları [Türkiye oturum izni rehberinde](/blog/turkiye-oturum-izni-rehberi-2027/).
 

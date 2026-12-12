@@ -17,7 +17,8 @@ tarih: '2026-12-09T20:59'
 guncellendi: ''
 seo_baslik: "Ukraynalılar İçin Türkiye Oturum İzni 2027 Rehberi"
 seo_aciklama: "Ukrayna vatandaşları için Türkiye oturum izni: 90/180 gün vizesiz kalış, kısa dönem, aile, öğrenci ve insani ikamet izni, ev alarak oturum, vatandaşlık ve SSS."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 2022'den beri Türkiye, savaştan uzaklaşan Ukraynalılar için önemli bir durak oldu. Antalya, İstanbul ve Alanya'da yaşayan Ukraynalıların büyük kısmı vizesiz kalış süresinin ardından ikamet iznine geçmek zorunda kaldı. Bu yazıda Ukrayna vatandaşlarına özel noktaları topladım. Genel başvuru adımları [Türkiye oturum izni rehberinde](/blog/turkiye-oturum-izni-rehberi-2027/).
 

@@ -95,32 +95,6 @@ Uzatma başvurusunu, mevcut izninin bitmesine **60 gün kala** başlayıp **izin
 
 Harç tutarları her yıl 1 Ocak'ta güncelleniyor ve 2026'da birkaç kez değişti. En güvenilir tutar, e-İkamet formunu doldurduğunda sistemin senin için hesapladığı tutardır. Buna ek olarak sağlık sigortası, tercüme ve noter giderlerini de bütçene eklemelisin.
 
-## Ülkelere göre oturum izni rehberleri
-
-Başvuru adımları herkes için aynı, ama giriş kuralları, vize muafiyeti süresi ve sık kullanılan izin türleri ülkeye göre değişiyor:
-
-- [Ruslar için Türkiye oturum izni](/blog/ruslar-icin-turkiye-oturum-izni/)
-- [İranlılar için Türkiye oturum izni](/blog/iranlilar-icin-turkiye-oturum-izni/)
-- [Azerbaycanlılar için Türkiye oturum izni](/blog/azerbaycanlilar-icin-turkiye-oturum-izni/)
-- [Iraklılar için Türkiye oturum izni](/blog/iraklilar-icin-turkiye-oturum-izni/)
-- [Özbekler için Türkiye oturum izni](/blog/ozbekler-icin-turkiye-oturum-izni/)
-- [Türkmenler için Türkiye oturum izni](/blog/turkmenler-icin-turkiye-oturum-izni/)
-- [Tacikler için Türkiye oturum izni](/blog/tacikler-icin-turkiye-oturum-izni/)
-- [Kazaklar için Türkiye oturum izni](/blog/kazaklar-icin-turkiye-oturum-izni/)
-- [Kırgızlar için Türkiye oturum izni](/blog/kirgizlar-icin-turkiye-oturum-izni/)
-- [Ukraynalılar için Türkiye oturum izni](/blog/ukraynalilar-icin-turkiye-oturum-izni/)
-- [Gürcüler için Türkiye oturum izni](/blog/gurculer-icin-turkiye-oturum-izni/)
-- [Suriyeliler için Türkiye oturum izni](/blog/suriyeliler-icin-turkiye-oturum-izni/)
-- [Afganlar için Türkiye oturum izni](/blog/afganlar-icin-turkiye-oturum-izni/)
-- [Almanlar için Türkiye oturum izni](/blog/almanlar-icin-turkiye-oturum-izni/)
-- [Mısırlılar için Türkiye oturum izni](/blog/misirlilar-icin-turkiye-oturum-izni/)
-- [Faslılar için Türkiye oturum izni](/blog/faslilar-icin-turkiye-oturum-izni/)
-- [Pakistanlılar için Türkiye oturum izni](/blog/pakistanlilar-icin-turkiye-oturum-izni/)
-- [Libyalılar için Türkiye oturum izni](/blog/libyalilar-icin-turkiye-oturum-izni/)
-- [Ürdünlüler için Türkiye oturum izni](/blog/urdunluler-icin-turkiye-oturum-izni/)
-- [Lübnanlılar için Türkiye oturum izni](/blog/lubnanlilar-icin-turkiye-oturum-izni/)
-- [Yemenliler için Türkiye oturum izni](/blog/yemenliler-icin-turkiye-oturum-izni/)
-
 ## Sık sorulanlar
 
 ### Türkiye'de vizesiz kaç gün kalabilirim?

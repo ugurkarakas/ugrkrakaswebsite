@@ -17,7 +17,8 @@ tarih: '2026-12-09T20:59'
 guncellendi: ''
 seo_baslik: "Almanlar İçin Türkiye Oturum İzni 2027: Mavi Kart ve İkamet"
 seo_aciklama: "Almanya vatandaşları için Türkiye oturum izni: kimlikle 90/180 gün giriş, emekliler için ikamet, ev alarak oturum, Mavi Kart, 2024 çifte vatandaşlık reformu ve SSS."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 Almanya vatandaşlarının Türkiye ile bağı iki türlü: Bir yanda Antalya ve Ege kıyılarında kışı ya da emekliliği geçiren Almanlar, diğer yanda Alman vatandaşlığına geçmiş Türkiye kökenli gurbetçiler. Her iki grup için de sorular benzer: Türkiye'de ne kadar kalabilirim, ikamet izni gerekiyor mu, Türk vatandaşlığını nasıl geri alırım? Bu yazıda Almanya vatandaşlarına özel noktaları topladım. Genel başvuru adımları [Türkiye oturum izni rehberinde](/blog/turkiye-oturum-izni-rehberi-2027/).
 

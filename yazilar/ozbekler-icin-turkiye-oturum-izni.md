@@ -17,7 +17,8 @@ tarih: '2026-12-09T20:45'
 guncellendi: ''
 seo_baslik: "Özbekler İçin Türkiye Oturum İzni 2027: Şartlar ve Başvuru"
 seo_aciklama: "Özbekistan vatandaşları için Türkiye oturum izni: vizesiz kalış süresi, kısa dönem, öğrenci ve aile ikamet izni, çalışma izni, ev alarak oturum, vatandaşlık ve SSS."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 Özbekistan, Türkiye'de ikamet izniyle yaşayan yabancılar arasında hızla büyüyen topluluklardan biri. İçişleri Bakanlığı verilerine göre Türkiye'de geçerli ikamet izniyle kayıtlı Özbek sayısı 58 bini aştı. Öğrenciler, çalışanlar ve aileleriyle gelenler en çok aynı soruları soruyor: Vizesiz ne kadar kalabilirim, hangi izne başvurmalıyım? Bu yazıda Özbekistan vatandaşlarına özel noktaları topladım. Genel başvuru adımları [Türkiye oturum izni rehberinde](/blog/turkiye-oturum-izni-rehberi-2027/).
 

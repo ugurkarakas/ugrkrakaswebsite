@@ -128,6 +128,10 @@ content:
         label: Taslak (yayınlama)
         type: boolean
         default: false
+      - name: yonlendir
+        label: Taslaktayken yönlendir
+        type: string
+        description: Taslak yazının eski adresi buraya geçici olarak yönlenir (ör. /blog/turkiye-oturum-izni-rehberi-2027/). Yayındaki yazılarda boş bırak.
       - name: body
         label: Yazı
         type: rich-text

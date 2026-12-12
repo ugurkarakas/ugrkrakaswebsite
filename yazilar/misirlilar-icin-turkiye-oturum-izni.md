@@ -17,7 +17,8 @@ tarih: '2026-12-09T21:05'
 guncellendi: ''
 seo_baslik: "Mısırlılar İçin Türkiye Oturum İzni 2027: Vize ve İkamet"
 seo_aciklama: "Mısır vatandaşları için Türkiye oturum izni: vize ve e-vize şartları, vizeden ikamet iznine geçiş, öğrenci, aile izni, 200.000$ ev alarak oturum, vatandaşlık ve SSS."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 Mısır, Türkiye'ye göç eden ülkeler arasında hızla yükseliyor: TÜİK verilerine göre 2025'te Türkiye'ye gelen yabancıların yüzde 6,1'i Mısır vatandaşıydı ve Mısır bu listede dördüncü sırada yer aldı. Öğrenciler, iş insanları ve aileler en çok İstanbul'a yerleşiyor. Bu yazıda Mısır vatandaşlarına özel noktaları topladım. Genel başvuru adımları [Türkiye oturum izni rehberinde](/blog/turkiye-oturum-izni-rehberi-2027/).
 

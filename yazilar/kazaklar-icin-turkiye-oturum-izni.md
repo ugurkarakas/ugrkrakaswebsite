@@ -17,7 +17,8 @@ tarih: '2026-12-09T20:45'
 guncellendi: ''
 seo_baslik: "Kazaklar İçin Türkiye Oturum İzni 2027: Şartlar ve Başvuru"
 seo_aciklama: "Kazakistan vatandaşları için Türkiye oturum izni: 90/180 gün vizesiz kalış, kısa dönem ikamet, 200.000$ ev alarak oturum, yatırımcı izni, öğrenci, aile izni ve SSS."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 Kazakistan ile Türkiye arasında seyahat son yıllarda iki yönlü de kolaylaştı. Kazakistan vatandaşları Türkiye'ye vizesiz geliyor; Antalya'da tatil yapan, İstanbul'da okuyan ya da ev alıp yerleşen Kazakların sayısı artıyor. Peki 90 günden uzun kalmak isteyen biri ne yapmalı? Bu yazıda Kazakistan vatandaşlarına özel noktaları topladım. Genel başvuru adımları [Türkiye oturum izni rehberinde](/blog/turkiye-oturum-izni-rehberi-2027/).
 

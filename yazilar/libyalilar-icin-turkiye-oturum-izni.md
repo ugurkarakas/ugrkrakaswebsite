@@ -17,7 +17,8 @@ tarih: '2026-12-09T21:05'
 guncellendi: ''
 seo_baslik: "Libyalılar İçin Türkiye Oturum İzni 2027: Vize ve İkamet"
 seo_aciklama: "Libya vatandaşları için Türkiye oturum izni: yaşa bağlı vize muafiyeti, vize başvurusu, ev alarak oturum, tedavi, öğrenci ve aile izni, vatandaşlık ve sık sorulanlar."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 Libya vatandaşları Türkiye'ye en çok tedavi, öğrenim ve ev almak için geliyor; İstanbul, Antalya ve Mersin Libyalı ailelerin sık tercih ettiği şehirler. Türkiye'nin Libya vatandaşlarına uyguladığı vize kuralı yaşa göre değişiyor. Bu yazıda Libya vatandaşlarına özel noktaları topladım. Genel başvuru adımları [Türkiye oturum izni rehberinde](/blog/turkiye-oturum-izni-rehberi-2027/).
 

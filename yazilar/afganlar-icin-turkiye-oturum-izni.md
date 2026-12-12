@@ -17,7 +17,8 @@ tarih: '2026-12-09T20:59'
 guncellendi: ''
 seo_baslik: "Afganlar İçin Türkiye Oturum İzni 2027: Vize ve İkamet"
 seo_aciklama: "Afganistan vatandaşları için Türkiye oturum izni: vize şartı, öğrenci, aile ve kısa dönem ikamet izni, yatırımcı oturumu, çalışma izni, belge tasdiki, vatandaşlık ve SSS."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 Afganistan vatandaşları için Türkiye'de düzenli olarak yaşamanın yolu, doğru vizeyle gelip doğru ikamet iznine başvurmaktan geçiyor. Türkiye'de düzensiz göçe yönelik denetimler yoğun: 2026'nın ilk sekiz ayında 25 binden fazla Afganistan vatandaşı yakalandı. Bu yüzden süreci baştan yasal yoldan planlamak her zamankinden önemli. Bu yazıda Afganistan vatandaşlarına özel noktaları topladım. Genel başvuru adımları için [Türkiye oturum izni rehberine](/blog/turkiye-oturum-izni-rehberi-2027/) bak.
 

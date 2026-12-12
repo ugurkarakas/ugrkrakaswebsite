@@ -17,7 +17,8 @@ tarih: '2026-12-09T20:59'
 guncellendi: ''
 seo_baslik: "Suriyeliler İçin Türkiye Oturum İzni 2027: Geçici Koruma ve İkamet"
 seo_aciklama: "Suriye vatandaşları için Türkiye'de geçici koruma ve ikamet izni farkı, başvurulabilecek izinler, harç muafiyeti, gönüllü geri dönüş süreci, vatandaşlık ve SSS."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 Türkiye'deki Suriyelilerin büyük çoğunluğu ikamet izniyle değil, **geçici koruma** statüsüyle yaşıyor. Bu iki statü birbirinden farklı haklar ve yükümlülükler getiriyor ve son iki yılda hem geri dönüşler hem de düzenlemeler nedeniyle tablo hızla değişti. Bu yazıda Suriye vatandaşlarının bilmesi gereken temel noktaları sade bir dille topladım. Genel ikamet izni adımları için [Türkiye oturum izni rehberine](/blog/turkiye-oturum-izni-rehberi-2027/) bakabilirsin.
 

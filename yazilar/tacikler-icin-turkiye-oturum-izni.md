@@ -17,7 +17,8 @@ tarih: '2026-12-09T20:45'
 guncellendi: ''
 seo_baslik: "Tacikler İçin Türkiye Oturum İzni 2027: Vize ve İkamet"
 seo_aciklama: "Tacikistan vatandaşları için Türkiye oturum izni: 2024'te kalkan vize muafiyeti, vize başvurusu, pasaport geçerliliği, ikamet izni türleri, çalışma ve vatandaşlık, SSS."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 Tacikistan vatandaşları bir süre Türkiye'ye üç aya kadar vizesiz gelebiliyordu. 2024'te bu muafiyet kaldırıldı ve artık normal pasaport sahiplerinin Türkiye'ye girmeden önce vize alması gerekiyor. Bu değişiklik, Türkiye'de yaşamak isteyen Tacikler için planlamayı daha önemli hale getirdi. Bu yazıda Tacikistan vatandaşlarına özel kuralları topladım. Genel başvuru adımları [Türkiye oturum izni rehberinde](/blog/turkiye-oturum-izni-rehberi-2027/).
 

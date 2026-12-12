@@ -17,7 +17,8 @@ tarih: '2026-12-09T20:40'
 guncellendi: ''
 seo_baslik: "Iraklılar İçin Türkiye Oturum İzni 2027: Vize ve İkamet"
 seo_aciklama: "Irak vatandaşları için Türkiye oturum izni: Türkiye vizesi nasıl alınır, vizeden sonra ikamet izni, 200.000$ ev alarak oturum, öğrenci, aile izni, vatandaşlık ve SSS."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 Irak vatandaşları Türkiye'de ev sahibi, öğrenci ve yatırımcı olarak en kalabalık gruplardan birini oluşturuyor. Özellikle İstanbul'un batı ilçelerinde çok sayıda Iraklı aile yaşıyor. Rusya, İran veya Azerbaycan'dan farklı olarak Irak vatandaşları Türkiye'ye **vizeyle** giriyor; bu da süreci biraz değiştiriyor. Genel başvuru adımları için [Türkiye oturum izni rehberine](/blog/turkiye-oturum-izni-rehberi-2027/) bak.
 

@@ -17,7 +17,8 @@ tarih: '2026-12-09T20:40'
 guncellendi: ''
 seo_baslik: "Ruslar İçin Türkiye Oturum İzni 2027: Şartlar ve Ücretler"
 seo_aciklama: "Rusya vatandaşları için Türkiye oturum izni: 60 gün vizesiz kalış kuralı, kısa dönem ikamet, ev alarak oturum, 2026 harç artışı, yatırımcı oturumu ve SSS."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 Rusya, Türkiye'de ikamet izniyle yaşayan yabancılar arasında en kalabalık gruplardan biri. Antalya, İstanbul ve Alanya'da yaşayan Rus vatandaşlarının en çok sorduğu sorular hep aynı: Vizesiz ne kadar kalabilirim, hangi izne başvurmalıyım, ücretler neden bu kadar arttı? Bu yazıda Rusya vatandaşlarına özel noktaları topladım. Genel başvuru adımları için [Türkiye oturum izni rehberine](/blog/turkiye-oturum-izni-rehberi-2027/) bak.
 
