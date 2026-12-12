@@ -17,7 +17,8 @@ tarih: '2026-12-09T21:05'
 guncellendi: ''
 seo_baslik: "Faslılar İçin Türkiye Oturum İzni 2027: Aile İzni ve Vatandaşlık"
 seo_aciklama: "Fas vatandaşları için Türkiye oturum izni: 90 gün vizesiz kalış, aile ikamet izni, öğrenci izni, Türk vatandaşıyla evlilik ve vatandaşlık, belgeler ve sık sorulanlar."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 Fas vatandaşları Türkiye'ye vizesiz gelebiliyor ve Türkiye'de özellikle aile bağıyla yaşayan Faslıların sayısı dikkat çekiyor: aile ikamet izniyle Türkiye'de bulunan yabancılar sıralamasında Fas 9 binden fazla kişiyle öne çıkan ülkeler arasında. Bu yazıda Fas vatandaşlarına özel noktaları, özellikle aile izni ve evlilik yoluyla vatandaşlığı topladım. Genel başvuru adımları [Türkiye oturum izni rehberinde](/blog/turkiye-oturum-izni-rehberi-2027/).
 

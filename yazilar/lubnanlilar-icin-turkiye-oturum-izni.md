@@ -17,7 +17,8 @@ tarih: '2026-12-09T21:05'
 guncellendi: ''
 seo_baslik: "Lübnanlılar İçin Türkiye Oturum İzni 2027: Şartlar ve Başvuru"
 seo_aciklama: "Lübnan vatandaşları için Türkiye oturum izni: 90/180 gün vizesiz kalış, kısa dönem, aile ve öğrenci izni, 200.000$ ev alarak oturum, yatırımcı izni, vatandaşlık ve SSS."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 Lübnan'daki ekonomik kriz ve güvenlik sorunları, son yıllarda Türkiye'yi Lübnanlı aileler için yakın ve ulaşılabilir bir yaşam alternatifi haline getirdi. Lübnan vatandaşları Türkiye'ye vizesiz gelebiliyor; uzun kalmak isteyenlerin ise ikamet izni alması gerekiyor. Bu yazıda Lübnan vatandaşlarına özel noktaları topladım. Genel başvuru adımları [Türkiye oturum izni rehberinde](/blog/turkiye-oturum-izni-rehberi-2027/).
 

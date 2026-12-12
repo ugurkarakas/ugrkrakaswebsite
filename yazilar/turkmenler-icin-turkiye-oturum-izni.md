@@ -17,7 +17,8 @@ tarih: '2026-12-09T20:45'
 guncellendi: ''
 seo_baslik: "Türkmenler İçin Türkiye Oturum İzni 2027: Vize ve İkamet"
 seo_aciklama: "Türkmenistan vatandaşları için Türkiye oturum izni: vize şartı, vizeden ikamet iznine geçiş, ikamet harcı muafiyeti, öğrenci, aile ve çalışma izni, vatandaşlık ve SSS."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 Türkmenistan vatandaşları için Türkiye'ye gelmek eskisi kadar kolay değil: 2022'de vize muafiyeti kaldırıldı ve artık Türkiye'ye girmeden önce vize almak gerekiyor. Öte yandan Türkiye'ye yerleştikten sonra Türkmen vatandaşlarının önemli bir avantajı var: ikamet izni harcından muaflar. Bu yazıda Türkmenistan vatandaşlarına özel kuralları topladım. Genel başvuru adımları için [Türkiye oturum izni rehberine](/blog/turkiye-oturum-izni-rehberi-2027/) bak.
 

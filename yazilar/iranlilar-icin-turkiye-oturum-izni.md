@@ -17,7 +17,8 @@ tarih: '2026-12-09T20:40'
 guncellendi: ''
 seo_baslik: "İranlılar İçin Türkiye Oturum İzni 2027: Şartlar ve Başvuru"
 seo_aciklama: "İran vatandaşları için Türkiye oturum izni: 90 gün vizesiz kalış, kısa dönem ikamet, 200.000$ ev alarak oturum, öğrenci ve aile izni, para transferi ve SSS."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 İran vatandaşları Türkiye'ye hem turist hem de öğrenci, yatırımcı ve aile olarak en sık gelen gruplardan biri. Van, İstanbul, Ankara ve Antalya'da kalabalık bir İranlı topluluk yaşıyor. Bu yazıda İran vatandaşlarına özel noktaları topladım; başvuru adımlarının tamamı için [Türkiye oturum izni rehberine](/blog/turkiye-oturum-izni-rehberi-2027/) bakabilirsin.
 

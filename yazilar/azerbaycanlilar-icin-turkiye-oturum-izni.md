@@ -17,7 +17,8 @@ tarih: '2026-12-09T20:40'
 guncellendi: ''
 seo_baslik: "Azerbaycanlılar İçin Türkiye Oturum İzni 2027 Rehberi"
 seo_aciklama: "Azerbaycan vatandaşları için Türkiye oturum izni: kimlik kartıyla 90 gün vizesiz kalış, ikamet izni için pasaport şartı, öğrenci, aile, ev alarak oturum ve SSS."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 "İki devlet, tek millet" sözü seyahatte de karşılık buluyor: Azerbaycan vatandaşları Türkiye'ye pasaport bile göstermeden, yalnızca yeni tip kimlik kartıyla gelebiliyor. Ancak Türkiye'de uzun süre yaşamak istediğinde işin içine ikamet izni giriyor ve burada kimlik kartı yetmiyor. Bu yazıda Azerbaycan vatandaşlarına özel kuralları topladım. Genel başvuru adımları [Türkiye oturum izni rehberinde](/blog/turkiye-oturum-izni-rehberi-2027/).
 

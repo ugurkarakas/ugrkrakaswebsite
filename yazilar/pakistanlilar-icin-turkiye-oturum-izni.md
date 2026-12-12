@@ -17,7 +17,8 @@ tarih: '2026-12-09T21:05'
 guncellendi: ''
 seo_baslik: "Pakistanlılar İçin Türkiye Oturum İzni 2027: Vize ve İkamet"
 seo_aciklama: "Pakistan vatandaşları için Türkiye oturum izni: Schengen/ABD/İngiltere vizesiyle şartlı e-vize, konsolosluk vizesi, öğrenci, aile ve çalışma izni, vatandaşlık ve SSS."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 Pakistan ile Türkiye arasındaki yakın ilişkiye rağmen Pakistan vatandaşlarının Türkiye'ye vizesiz giriş hakkı yok. Öğrenci, iş insanı ve aile olarak Türkiye'ye gelen Pakistanlıların ilk adımı doğru vizeyi almak. Bu yazıda Pakistan vatandaşlarına özel noktaları topladım. Genel başvuru adımları [Türkiye oturum izni rehberinde](/blog/turkiye-oturum-izni-rehberi-2027/).
 

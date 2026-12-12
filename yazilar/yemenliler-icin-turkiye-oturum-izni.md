@@ -17,7 +17,8 @@ tarih: '2026-12-09T21:05'
 guncellendi: ''
 seo_baslik: "Yemenliler İçin Türkiye Oturum İzni 2027: Vize ve İkamet"
 seo_aciklama: "Yemen vatandaşları için Türkiye oturum izni: vize şartı ve başvurusu, vizeden ikamet iznine geçiş, öğrenci, aile ve tedavi izni, belgeler, vatandaşlık ve SSS."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 Yemen'deki savaş nedeniyle Türkiye, Yemenli öğrenciler, hastalar ve aileler için önemli bir durak oldu. Ancak Yemen vatandaşları Türkiye'ye vizesiz giremiyor ve süreç birçok ülkeye göre daha fazla belge gerektiriyor. Bu yazıda Yemen vatandaşlarına özel noktaları topladım. Genel başvuru adımları [Türkiye oturum izni rehberinde](/blog/turkiye-oturum-izni-rehberi-2027/).
 

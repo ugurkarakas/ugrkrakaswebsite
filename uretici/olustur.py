@@ -258,6 +258,19 @@ class Gorseller:
         return self.ay["site_url"] + ("gorseller/k/" if kucuk and a in self.boyut else "gorseller/") + quote(a or str(yol).lstrip("/"))
 
 
+def taslak_yonlendirmeler():
+    """yazilar/<slug>.md içinde taslak: true ve yonlendir: '/blog/...' olanlar için (slug, hedef) listesi."""
+    import yaml
+    sonuc = []
+    for p in sorted((KOK / "yazilar").glob("*.md")):
+        m = re.match(r"^---\s*\n(.*?)\n---", p.read_text(encoding="utf-8"), re.S)
+        v = (yaml.safe_load(m.group(1)) or {}) if m else {}
+        hedef = str(v.get("yonlendir") or "").strip()
+        if v.get("taslak") and re.fullmatch(r"/[a-z0-9/_-]*", hedef):
+            sonuc.append((p.stem, hedef))
+    return sonuc
+
+
 def kendi_yazilar(ay, simdi, gor):
     import yaml
     liste = []
@@ -1639,6 +1652,10 @@ def main():
         "/site/*\n  Cache-Control: public, max-age=2592000\n"
         # Search Console: akışlar ve makine verileri arama sonuçlarına girmesin
         "/feed.xml\n  X-Robots-Tag: noindex\n/feed.json\n  X-Robots-Tag: noindex\n/api/*\n  X-Robots-Tag: noindex\n", encoding="utf-8")
+    # Yayından geçici olarak alınan yazılar (taslak: true + yonlendir: /hedef/): eski adres hedefe geçici (302) yönlensin, 404 vermesin
+    yon = taslak_yonlendirmeler()
+    if yon:
+        (cikti / "_redirects").write_text("".join(f"/blog/{a}/ {b} 302\n/blog/{a}/* {b} 302\n" for a, b in yon), encoding="utf-8")
     print(f"{len(yazilar)} yazı ({len(kendi)} kendi), {len(s.kategoriler)} kategori, {len(s.destinasyonlar)} ülke, {len(vizeler)} vize sayfası -> {cikti}")
 
 

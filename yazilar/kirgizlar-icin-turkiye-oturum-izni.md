@@ -17,7 +17,8 @@ tarih: '2026-12-09T20:59'
 guncellendi: ''
 seo_baslik: "Kırgızlar İçin Türkiye Oturum İzni 2027: Şartlar ve Başvuru"
 seo_aciklama: "Kırgızistan vatandaşları için Türkiye oturum izni: 90 gün vizesiz kalış, kısa dönem, öğrenci ve aile ikamet izni, çalışma izni, Türk vatandaşlığı ve sık sorulanlar."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 Kırgızistan, Orta Asya'da Türkiye'ye en kolay gelinebilen ülkelerden biri: Kırgız vatandaşları Türkiye'ye vize almadan girebiliyor. Kırgız öğrenciler Türk üniversitelerinde kalabalık bir grup oluşturuyor; iş ve aile bağıyla Türkiye'ye yerleşenlerin sayısı da artıyor. Bu yazıda Kırgızistan vatandaşlarına özel noktaları topladım. Genel başvuru adımları [Türkiye oturum izni rehberinde](/blog/turkiye-oturum-izni-rehberi-2027/).
 

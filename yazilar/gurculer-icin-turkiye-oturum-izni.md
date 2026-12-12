@@ -17,7 +17,8 @@ tarih: '2026-12-09T20:59'
 guncellendi: ''
 seo_baslik: "Gürcüler İçin Türkiye Oturum İzni 2027: Şartlar ve Başvuru"
 seo_aciklama: "Gürcistan vatandaşları için Türkiye oturum izni: kimlik kartıyla vizesiz giriş, 90 gün kuralı, ikamet izni için pasaport, aile, öğrenci ve çalışma izni, vatandaşlık ve SSS."
-taslak: false
+taslak: true
+yonlendir: /blog/turkiye-oturum-izni-rehberi-2027/
 ---
 Sarp sınır kapısı, Türkiye ile Gürcistan arasında her gün binlerce kişinin geçtiği bir kapı. Gürcistan vatandaşları Türkiye'ye vize ve pasaport olmadan, yalnızca kimlik kartıyla gelebiliyor. Karadeniz'de mevsimlik iş, İstanbul'da aile ve okul için Türkiye'de uzun süre kalmak isteyen Gürcülerin ise ikamet izni alması gerekiyor. Bu yazıda Gürcistan vatandaşlarına özel kuralları topladım. Genel başvuru adımları [Türkiye oturum izni rehberinde](/blog/turkiye-oturum-izni-rehberi-2027/).
 
