@@ -183,7 +183,10 @@ def sosyal_yazilar(veri, ay, simdi, cikti=None):
         return ay["site_url"] + "medya/" + yol
 
     liste = []
+    gizli = ay.get("gizli_icerik") or {}
     for slug, t in gorunur.items():
+        if slug in gizli:
+            continue  # sitede geçici olarak gösterilmiyor; eski adres _redirects ile hedefe yönleniyor
         p = veri / "icerik" / f"{slug}.json"
         if not p.exists():
             continue
@@ -1368,7 +1371,8 @@ const ilk=new URLSearchParams(location.search).get('q');if(ilk){{kutu.value=ilk;
                                                sitemap=(y["guncel"], y["kapak"], vid)))
 
     def video_sayfasi(self, y, yol, acik):
-        """Videonun ana içerik olduğu izleme sayfası: blog/<slug>/video/."""
+        """Videonun ana içerik olduğu izleme sayfası: blog/<slug>/video/.
+        noindex: sayfada video dışında birkaç cümle var; AdSense "düşük değerli içerik" saymasın diye arama ve site haritası dışında."""
         ay, vyol = self.ay, yol + "video/"
         krt, ks = self.kirinti([("Ana sayfa", ""), (y["konu"], f'kategori/{y["kat"]}/'), (y["baslik"], yol), ("Video", vyol)])
         t = y["tarih"]
@@ -1391,7 +1395,7 @@ const ilk=new URLSearchParams(location.search).get('q');if(ilk){{kutu.value=ilk;
                 "inLanguage": "tr-TR", "author": {"@id": self.tam("hakkimda/#kisi")}, "isPartOf": {"@type": "BlogPosting", "url": self.tam(yol), "headline": y["baslik"]}}
         self.yaz(vyol + "index.html", self.sayfa(yol=vyol, baslik=sayfa_basligi(f'{y["baslik"]} (video)', ay["kisa_ad"]), aciklama=aciklama_v, govde=govde,
                                                 gorsel=y["kapak"], gorsel_wh=y["kapak_wh"], gorsel_alt=y["kapak_alt"], tur="video.other", sema=[ks, sema],
-                                                aktif=y["kat"], lcp=y["kapak"], tema=self.renk(y["kat"]), sitemap=(y["guncel"], y["kapak"], y)))
+                                                aktif=y["kat"], lcp=y["kapak"], tema=self.renk(y["kat"]), index=False))
 
     def markdown_html(self, metin):
         import markdown
@@ -1653,7 +1657,7 @@ def main():
         # Search Console: akışlar ve makine verileri arama sonuçlarına girmesin
         "/feed.xml\n  X-Robots-Tag: noindex\n/feed.json\n  X-Robots-Tag: noindex\n/api/*\n  X-Robots-Tag: noindex\n", encoding="utf-8")
     # Yayından geçici olarak alınan yazılar (taslak: true + yonlendir: /hedef/): eski adres hedefe geçici (302) yönlensin, 404 vermesin
-    yon = taslak_yonlendirmeler()
+    yon = taslak_yonlendirmeler() + [(a, b) for a, b in (ay.get("gizli_icerik") or {}).items() if re.fullmatch(r"/[a-z0-9/_-]*", str(b))]
     if yon:
         (cikti / "_redirects").write_text("".join(f"/blog/{a}/ {b} 302\n/blog/{a}/* {b} 302\n" for a, b in yon), encoding="utf-8")
     print(f"{len(yazilar)} yazı ({len(kendi)} kendi), {len(s.kategoriler)} kategori, {len(s.destinasyonlar)} ülke, {len(vizeler)} vize sayfası -> {cikti}")
