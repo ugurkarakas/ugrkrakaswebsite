@@ -1,6 +1,6 @@
 ---
 baslik: "Pasaport ücretleri 2027: 6 aylık, 1, 2, 3 ve 10 yıllık harç ve defter bedeli"
-ozet: "2027'de pasaport çıkarmak kaç TL? Süreye göre beklenen harçlar, defter bedeli, öğrenci ve yeşil pasaport durumu, randevu ve başvuru adımları."
+ozet: "2027'de pasaport çıkarmak kaç TL? Süreye göre resmî harçlar, defter bedeli, öğrenci ve yeşil pasaport durumu, randevu ve başvuru adımları."
 kapak: /gorseller/pasaport-ucretleri-2027.jpg
 kapak_alt: "Pasaport ücretleri 2027 rehberi kapak görseli"
 kart: /gorseller/pasaport-ucretleri-2027-kart.jpg
@@ -17,33 +17,33 @@ etiketler:
   - 2027
   - seyahat hazırlığı
 tarih: '2026-12-09T14:35'
-guncellendi: ''
+guncellendi: '2027-01-01T11:07'
 seo_baslik: "Pasaport Ücretleri 2027: Harç ve Defter Bedeli Ne Kadar?"
 seo_aciklama: "2027 pasaport ücretleri: 6 aylık, 1, 2, 3 ve 10 yıllık pasaport harcı, defter bedeli, öğrenci ve yeşil pasaport durumu, randevu ve başvuru adımları."
 taslak: false
 ---
-Pasaport çıkarmayı ya da yenilemeyi düşünüyorsan ocak ayı önemli bir eşik: pasaport harçları her yıl 1 Ocak'ta yeniden değerleme oranıyla artıyor. 2027 için oran **%27,83** olarak açıklandı. Bu rehberde süreye göre beklenen harçları, defter bedelini, kimlerin harç ödemediğini ve başvurunun adım adım nasıl yapıldığını bulacaksın.
+Pasaport çıkarmayı ya da yenilemeyi düşünüyorsan ocak ayı önemli bir eşik: pasaport harçları her yıl 1 Ocak'ta yeniden değerleme oranıyla artıyor. 2027 tarifesi 31 Aralık 2026'da Resmî Gazete'de yayımlandı. Bu rehberde süreye göre 2027 harçlarını, defter bedelini, kimlerin harç ödemediğini ve başvurunun adım adım nasıl yapıldığını bulacaksın.
 
 **Kısaca:**
 
-- 2027'de **10 yıllık pasaport harcının yaklaşık 17.143 TL** olması bekleniyor. Defter bedeliyle toplam **yaklaşık 18.870 TL**.
-- **6 aylık pasaport harcı yaklaşık 3.588 TL** olacak.
-- Harcın yanında ayrıca **defter bedeli** ödeniyor. 2026'da 1.351 TL olan bedelin yaklaşık **1.727 TL** olması bekleniyor.
+- 2027'de **10 yıllık pasaport harcı 17.142,50 TL**. Defter bedeliyle toplam **18.869,50 TL**.
+- **6 aylık pasaport harcı 3.587,50 TL**.
+- Harcın yanında ayrıca **defter bedeli** ödeniyor. 2026'da 1.351 TL olan bedel 2027'de **1.727 TL**.
 - **Öğrenciler harç ödemiyor**, sadece defter bedeli ödüyor.
 - Harcı yılbaşından önce ödemek, zamlı tarifeden kaçmanın yolu olabilir. Ayrıntılar aşağıda.
 
-## 2027 pasaport harçları (beklenen)
+## 2027 pasaport harçları
 
-| Pasaport süresi | 2026 harcı | 2027 harcı (beklenen) |
+| Pasaport süresi | 2026 harcı | 2027 harcı |
 | --- | --- | --- |
-| 6 aya kadar | 2.806,50 TL | yaklaşık 3.588 TL |
-| 1 yıllık | 4.103 TL | yaklaşık 5.245 TL |
-| 2 yıllık | 6.698,50 TL | yaklaşık 8.563 TL |
-| 3 yıllık | — | yaklaşık 12.164 TL |
-| 3 yıldan uzun (10 yıllık) | 13.410,40 TL | yaklaşık 17.143 TL |
-| Defter bedeli | 1.351 TL | yaklaşık 1.727 TL |
+| 6 aya kadar | 2.806,50 TL | 3.587,50 TL |
+| 1 yıllık | 4.103 TL | 5.244,80 TL |
+| 2 yıllık | 6.698,50 TL | 8.562,60 TL |
+| 3 yıllık | — | 12.164,30 TL |
+| 3 yıldan uzun (10 yıllık) | 13.410,40 TL | 17.142,50 TL |
+| Defter bedeli | 1.351 TL | 1.727 TL |
 
-Bu tutarlar 2026 tarifesine %27,83 uygulanarak hesaplanmış tahminler. Kesin tutarlar yıl sonunda yayımlanacak resmî tarifeyle netleşecek. Tutarlar belli olunca bu tabloyu güncelleyeceğim.
+Harç tutarları Harçlar Kanunu Genel Tebliği (Seri No: 100), defter bedeli ise Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 103) ile belirlendi. İkisi de 31 Aralık 2026 tarihli, 33477 sayılı Resmî Gazete'nin 5. mükerrer sayısında yayımlandı ve 1 Ocak 2027'den itibaren geçerli.
 
 ## Hangi süreyi seçmeli?
 
@@ -89,5 +89,7 @@ Evet, bazı ülkelere yeni tip çipli kimlik kartıyla gidebiliyorsun. Liste iç
 - Nüfus ve Vatandaşlık İşleri Genel Müdürlüğü, pasaport başvuru işlemleri
 - 492 sayılı Harçlar Kanunu tarifeleri
 - 2027 yeniden değerleme oranı açıklaması (Kasım 2026)
+- [Harçlar Kanunu Genel Tebliği (Seri No: 100), Resmî Gazete, 31 Aralık 2026, sayı 33477 (5. mükerrer)](https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-18.pdf)
+- Muhasebat Genel Müdürlüğü Genel Tebliği (Sıra No: 103), Değerli Kâğıtlar, Resmî Gazete, 31 Aralık 2026, sayı 33477 (5. mükerrer)
 
-*Bilgiler 9 Aralık 2026 itibarıyla. 2027 tutarları resmîleşince güncellenecek.*
+*Bilgiler 1 Ocak 2027 itibarıyla.*
