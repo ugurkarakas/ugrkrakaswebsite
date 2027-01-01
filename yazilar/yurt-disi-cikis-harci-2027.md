@@ -1,6 +1,6 @@
 ---
 baslik: "Yurt dışı çıkış harcı 2027: Ne kadar, nasıl ödenir, kimler muaf?"
-ozet: "2027'de yurt dışı çıkış harcı ne kadar olacak? Beklenen tutar, 10 Ocak kuralı, online ödeme adımları, muafiyetler ve sık yapılan hatalar tek yerde."
+ozet: "2027'de yurt dışı çıkış harcı 1.590 TL oldu. Resmî tutar, 10 Ocak kuralı, online ödeme adımları, muafiyetler ve sık yapılan hatalar tek yerde."
 kapak: /gorseller/yurt-disi-cikis-harci-2027.jpg
 kapak_alt: "Yurt dışı çıkış harcı 2027 rehberi kapak görseli"
 kart: /gorseller/yurt-disi-cikis-harci-2027-kart.jpg
@@ -17,30 +17,30 @@ etiketler:
   - 2027
   - seyahat hazırlığı
 tarih: '2026-12-09T14:30'
-guncellendi: ''
+guncellendi: '2027-01-01T11:07'
 seo_baslik: "Yurt Dışı Çıkış Harcı 2027: Ne Kadar, Nasıl Ödenir?"
-seo_aciklama: "2027 yurt dışı çıkış harcı ne kadar? Beklenen tutar, 10 Ocak kuralı, e-Devlet ve Dijital Vergi Dairesi ile ödeme adımları, muafiyetler ve sık sorulanlar."
+seo_aciklama: "2027 yurt dışı çıkış harcı 1.590 TL. Resmî tutar, 10 Ocak kuralı, e-Devlet ve Dijital Vergi Dairesi ile ödeme adımları, muafiyetler ve sık sorulanlar."
 taslak: false
 ---
-Yurt dışına çıkan her Türk vatandaşının ödemesi gereken çıkış harcı, her yıl ocak ayında yeniden değerleme oranıyla güncelleniyor. 2027 için oran açıklandı, yeni tutar da büyük ölçüde belli. Bu rehberde beklenen tutarı, yılbaşı civarında seyahat edenler için önemli olan **10 Ocak kuralını**, ödemenin nasıl yapılacağını ve kimlerin muaf olduğunu bulacaksın.
+Yurt dışına çıkan her Türk vatandaşının ödemesi gereken çıkış harcı, her yıl ocak ayında yeniden değerleme oranıyla güncelleniyor. 2027 tutarı 31 Aralık 2026'da Resmî Gazete'de yayımlandı: **1.590 TL**. Bu rehberde resmî tutarı, yılbaşı civarında seyahat edenler için önemli olan **10 Ocak kuralını**, ödemenin nasıl yapılacağını ve kimlerin muaf olduğunu bulacaksın.
 
 **Kısaca:**
 
 - 2026'da yurt dışı çıkış harcı **1.250 TL**.
-- 2027 için yeniden değerleme oranı **%27,83** olarak açıklandı. Ayrı bir karar çıkmazsa harcın **yaklaşık 1.598 TL** olması bekleniyor.
+- **1 Ocak 2027'den itibaren** yurt dışı çıkış harcı **1.590 TL**.
 - Harcı 2026'da ödeyip **en geç 10 Ocak 2027'de** yurt dışına çıkarsan aradaki farkı ödemezsin.
 - Harç her çıkışta ayrı ayrı ödeniyor. 7 yaşından küçük çocuklar ve yurt dışında oturma izni olanlar muaf.
 
 ## 2027 yurt dışı çıkış harcı ne kadar?
 
-Harç tutarı, Hazine ve Maliye Bakanlığı'nın her yıl ilan ettiği yeniden değerleme oranıyla artırılıyor. 2027 için bu oran %27,83 olarak belirlendi.
+Harç tutarı, Hazine ve Maliye Bakanlığı'nın her yıl ilan ettiği yeniden değerleme oranıyla artırılıyor. 2027 için bu oran %27,83 olarak belirlendi. Bu oranla hesaplanan 1.597,88 TL, 10 liraya kadar olan kesirler dikkate alınmadığı için **1.590 TL** olarak uygulanıyor.
 
 | Yıl | Yurt dışı çıkış harcı |
 | --- | --- |
 | 2026 | 1.250 TL |
-| 2027 (beklenen) | yaklaşık 1.598 TL |
+| 2027 | 1.590 TL |
 
-Cumhurbaşkanının harç tutarını farklı belirleme yetkisi var. Bu yüzden kesin tutar, yıl sonunda Resmî Gazete'de yayımlanacak düzenlemeyle netleşecek. Tutar kesinleştiğinde bu yazıyı güncelleyeceğim.
+Yeni tutar, Gelir İdaresi Başkanlığı'nın Yurt Dışına Çıkış Harcı Uygulama Genel Tebliğinde Değişiklik Yapılmasına Dair Tebliğ (Seri No: 2) ile belirlendi ve 31 Aralık 2026 tarihli, 33477 sayılı Resmî Gazete'nin 5. mükerrer sayısında yayımlandı. 1 Ocak 2027'den itibaren geçerli.
 
 ## 10 Ocak kuralı: Yılbaşında seyahat edenler dikkat
 
@@ -99,5 +99,6 @@ Hayır. Pasaport harcı pasaport çıkarırken bir kez ödeniyor. Çıkış harc
 - Gelir İdaresi Başkanlığı, Yurt Dışına Çıkış Harcı rehberi (gib.gov.tr)
 - 5597 sayılı Yurt Dışına Çıkış Harcı Hakkında Kanun
 - 2027 yeniden değerleme oranı açıklaması (Kasım 2026)
+- [Yurt Dışına Çıkış Harcı Uygulama Genel Tebliğinde Değişiklik Yapılmasına Dair Tebliğ (Seri No: 2), Resmî Gazete, 31 Aralık 2026, sayı 33477 (5. mükerrer)](https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-9.pdf)
 
-*Bilgiler 9 Aralık 2026 itibarıyla. 2027 tutarı resmîleşince güncellenecek.*
+*Bilgiler 1 Ocak 2027 itibarıyla.*
